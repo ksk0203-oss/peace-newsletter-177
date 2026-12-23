@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>평화세상 177호</title>
+<meta name="description" content="사단법인 참된평화를만드는사람들 소식지 평화세상 통권 제177호 (2026년 11-12월)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+:root {
+  --bg: #FFFDF8;
+  --fg: #2C2C2C;
+  --accent: #1B5E20;
+  --accent2: #B71C1C;
+  --gold: #C6922A;
+  --gold-light: #F5E6C4;
+  --cream: #FFF8EE;
+  --green-light: #E8F5E9;
+  --red-light: #FFEBEE;
+  --border: #E0D5C5;
+  --muted: #6B5B4F;
+  --card-bg: #FFFFFF;
+  --snow: #F0F4F8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1A1A;
+    --fg: #E8E0D8;
+    --accent: #66BB6A;
+    --accent2: #EF5350;
+    --gold: #FFD54F;
+    --gold-light: #3E3520;
+    --cream: #252218;
+    --green-light: #1B2E1B;
+    --red-light: #2E1B1B;
+    --border: #3D3530;
+    --muted: #A89888;
+    --card-bg: #242424;
+    --snow: #222830;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1A1A;
+  --fg: #E8E0D8;
+  --accent: #66BB6A;
+  --accent2: #EF5350;
+  --gold: #FFD54F;
+  --gold-light: #3E3520;
+  --cream: #252218;
+  --green-light: #1B2E1B;
+  --red-light: #2E1B1B;
+  --border: #3D3530;
+  --muted: #A89888;
+  --card-bg: #242424;
+  --snow: #222830;
+  color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+h1, h2, h3, h4 { font-family: 'Noto Serif KR', serif; text-wrap: balance; }
+h2 { font-size: 1.5em; color: var(--accent); margin: 2.5em 0 0.8em; border-bottom: 2px solid var(--border); padding-bottom: 0.4em; }
+h3 { font-size: 1.15em; color: var(--accent2); margin: 1.8em 0 0.5em; }
+h4 { font-size: 1em; color: var(--muted); margin: 1.3em 0 0.4em; }
+p { margin: 0.6em 0; }
+a { color: var(--accent); text-decoration: none; }
+.cover {
+  text-align: center; padding: 3em 1em 2em;
+  background: linear-gradient(180deg, var(--accent) 0%, #2E7D32 60%, var(--accent2) 100%);
+  color: #fff; border-radius: 0 0 2em 2em;
+  margin: 0 -16px; padding-left: 16px; padding-right: 16px;
+  position: relative; overflow: hidden;
+}
+.cover::before { content: '✦ ✦ ✦'; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 0.7em; letter-spacing: 1em; opacity: 0.5; }
+.cover-org { font-size: 0.8em; letter-spacing: 0.3em; opacity: 0.85; margin-bottom: 0.3em; }
+.cover-title { font-family: 'Noto Serif KR', serif; font-size: 2.8em; font-weight: 900; margin: 0.1em 0; line-height: 1.2; }
+.cover-issue { font-size: 0.95em; opacity: 0.8; margin-top: 0.3em; }
+.cover-xmas { margin-top: 1.2em; font-size: 1.8em; line-height: 1; }
+.cover-verse { margin-top: 1em; font-family: 'Noto Serif KR', serif; font-size: 0.85em; opacity: 0.8; font-style: italic; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.snowflakes { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; }
+.snowflake { position: absolute; color: rgba(255,255,255,0.25); font-size: 1.2em; animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; } 100% { transform: translateY(100%) rotate(360deg); opacity: 0; } }
+.toc { background: var(--cream); border-radius: 12px; padding: 1.5em; margin: 2em 0; border: 1px solid var(--border); }
+.toc-title { font-family: 'Noto Serif KR', serif; font-size: 1.1em; font-weight: 700; color: var(--accent); margin-bottom: 0.8em; display: flex; align-items: center; gap: 0.5em; }
+.toc ol { margin: 0; padding-left: 1.5em; }
+.toc li { margin: 0.35em 0; font-size: 0.92em; }
+.toc a { color: var(--fg); border-bottom: 1px dotted var(--border); }
+.toc a:hover { color: var(--accent); }
+.divider { text-align: center; margin: 2.5em 0; color: var(--accent); font-size: 0.9em; letter-spacing: 0.5em; }
+.divider-xmas { color: var(--accent2); }
+.author { font-size: 0.85em; color: var(--muted); margin-bottom: 1.2em; font-style: italic; }
+.quote-block { border-left: 3px solid var(--gold); padding: 0.8em 1.2em; margin: 1.2em 0; background: var(--gold-light); border-radius: 0 8px 8px 0; font-family: 'Noto Serif KR', serif; font-size: 0.95em; }
+.img-placeholder { background: var(--snow); border: 1px dashed var(--border); border-radius: 8px; padding: 2em 1em; text-align: center; margin: 1.2em 0; color: var(--muted); font-size: 0.85em; }
+.img-placeholder .icon { font-size: 2em; margin-bottom: 0.3em; display: block; }
+.timeline { margin: 1em 0; }
+.timeline-item { display: flex; gap: 1em; margin: 0.8em 0; align-items: flex-start; }
+.timeline-date { min-width: 70px; font-weight: 700; font-size: 0.85em; color: var(--accent); flex-shrink: 0; }
+.timeline-dot { width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; margin-top: 0.6em; flex-shrink: 0; }
+.timeline-text { font-size: 0.92em; }
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5em; margin: 1.5em 0; }
+.card-xmas { border-color: var(--accent2); border-width: 2px; }
+.donor-grid { display: flex; flex-wrap: wrap; gap: 0.3em 0.8em; font-size: 0.85em; color: var(--muted); margin: 0.5em 0 1em; }
+.donor-grid span { white-space: nowrap; }
+.footer { background: var(--accent); color: #fff; border-radius: 1em 1em 0 0; padding: 2em 1.5em; margin: 3em -16px 0; }
+.footer h3 { color: var(--gold); margin-top: 0; }
+.footer p { font-size: 0.88em; opacity: 0.9; }
+.bank-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5em; margin: 0.8em 0; font-size: 0.88em; }
+.bank-item { background: rgba(255,255,255,0.1); padding: 0.5em 0.8em; border-radius: 6px; }
+.classroom-sub { font-family: 'Noto Serif KR', serif; font-weight: 700; color: var(--accent); margin: 1.5em 0 0.4em; }
+.board-section { margin: 1em 0; }
+.board-role { font-weight: 700; color: var(--accent); font-size: 0.9em; }
+.board-names { font-size: 0.88em; color: var(--muted); margin-bottom: 0.6em; }
+.holly { text-align: center; margin: 2em 0; font-size: 1.2em; color: var(--accent); }
+@media (max-width: 500px) {
+  .cover-title { font-size: 2em; }
+  .bank-list { grid-template-columns: 1fr; }
+  .timeline-item { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="snowflakes" aria-hidden="true">
+    <span class="snowflake" style="left:10%;animation-duration:8s;font-size:1em">❄</span>
+    <span class="snowflake" style="left:25%;animation-duration:12s;font-size:1.5em;animation-delay:2s">❅</span>
+    <span class="snowflake" style="left:50%;animation-duration:10s;font-size:0.8em;animation-delay:4s">❆</span>
+    <span class="snowflake" style="left:75%;animation-duration:9s;font-size:1.2em;animation-delay:1s">❄</span>
+    <span class="snowflake" style="left:90%;animation-duration:11s;font-size:1em;animation-delay:3s">❅</span>
+  </div>
+  <div class="cover-org">사단법인 참된평화를만드는사람들 · PEACEMAKE</div>
+  <div class="cover-title">평화세상</div>
+  <div class="cover-issue">통권 제177호 · 2026. 11-12.</div>
+  <div class="cover-xmas">🎄 ✦ 🕯️</div>
+  <div class="cover-verse">
+    "평화를 위하여 일하는 사람은 행복하다.<br>
+    그들은 하나님의 자녀가 될 것이다!"<br>
+    — 마태복음 5:9
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-title">🌿 목차</div>
+  <ol>
+    <li><a href="#opening">소식지를 열며 — 우리가 걸어온 길, 우리가 걸어갈 길</a></li>
+    <li><a href="#letter">이사장의 감사 편지 — 여러분의 마음이 우리의 힘입니다</a></li>
+    <li><a href="#kazakhstan">카자흐스탄 평화기행을 다녀와서</a></li>
+    <li><a href="#news">법인 소식</a></li>
+    <li><a href="#peace">평화를 찾아서</a></li>
+    <li><a href="#classroom">평화교실 — 기억은 국경을 넘는다!</a></li>
+    <li><a href="#donors">후원 감사 · 법인이사</a></li>
+    <li><a href="#support">후원 안내</a></li>
+  </ol>
+</nav>
+
+<!-- 1. 소식지를 열며 -->
+<section id="opening">
+  <h2>🕊️ 소식지를 열며</h2>
+  <h3>우리가 걸어온 길, 우리가 걸어갈 길</h3>
+  <p class="author">김주용 목사 | 사무총장</p>
+  <p>올해를 돌아보며 감사의 마음을 전합니다.</p>
+  <p>지난 한 해 동안 법인은 평화교실, 평화기행, 대림절 묵상집 발간, 고려인 석탄 나눔과 장학사업 등을 이어왔습니다. 특별히 올해에는 카자흐스탄 평화기행을 통해 고려인 동포들의 삶을 직접 만날 수 있었고, 김동우 작가님을 모셔서 국외 독립운동 사적지를 기록하는 작업에 대한 깊은 이야기를 나눌 수 있었습니다.</p>
+  <p>돌아보면 하나하나의 사역이 여러분의 기도와 후원이 아니었다면 불가능했을 일들이었습니다. 늘 함께해 주시는 여러분께 진심으로 감사드립니다.</p>
+  <p>새해에도 한인 디아스포라를 위한 나눔과 연대, 평화를 만들어가는 연구와 교육, 그리고 한국교회가 평화의 사역에 함께할 수 있도록 돕는 일을 계속 이어가겠습니다.</p>
+  <div class="quote-block">
+    평화를 만들어 가는 일은 혼자서 할 수 없는 일입니다.<br>
+    함께 걸어가는 한 걸음 한 걸음이 모여 길이 됩니다.
+  </div>
+  <p>성탄의 기쁨과 새해의 소망이 여러분의 가정에 가득하기를 기도합니다.</p>
+</section>
+
+<div class="divider divider-xmas">🎄 · ✦ · 🎄</div>
+
+<!-- 2. 이사장의 감사 편지 -->
+<section id="letter">
+  <h2>✉️ 이사장의 감사 편지</h2>
+  <h3>여러분의 마음이 우리의 힘입니다</h3>
+  <p class="author">이은태 목사 | 이사장</p>
+  <p>사랑하는 후원자 여러분, 평화와 은혜가 함께하시길 기도합니다.</p>
+  <p>올해도 변함없이 법인의 사역에 함께해 주셔서 깊이 감사드립니다. 여러분의 기도와 후원이 없었다면 카자흐스탄 고려인 동포들에게 석탄을 보내는 일도, 독립운동가 후손들에게 장학금을 전하는 일도, 평화기행과 평화교실을 운영하는 일도 가능하지 않았을 것입니다.</p>
+  <p>저는 법인의 이사장으로서 여러분이 보내주시는 한 분 한 분의 마음이 고스란히 현장에 전해지고 있음을 말씀드리고 싶습니다. 먼 이국땅에서 추운 겨울을 보내는 고려인 어르신들의 집에 석탄이 도착할 때, 장학금을 받은 학생이 "감사합니다"라고 인사할 때, 그 순간 여러분의 마음이 함께 전해지는 것입니다.</p>
+  <p>새해에도 작지만 의미 있는 걸음을 함께 걸어가길 소망합니다. 여러분의 가정에 하나님의 평화와 기쁨이 넘치기를 기도합니다.</p>
+  <div class="quote-block">
+    여러분의 마음 하나하나가 모여 평화의 길이 됩니다.<br>
+    감사합니다. 그리고 사랑합니다.
+  </div>
+</section>
+
+<div class="holly" aria-hidden="true">🌟 · · · 🌟</div>
+
+<!-- 3. 카자흐스탄 평화기행 -->
+<section id="kazakhstan">
+  <h2>🌏 카자흐스탄 평화기행을 다녀와서</h2>
+  <h3>"우리의 여정은 끝났지만, 우리의 기억은 이제 시작되었습니다."</h3>
+  <p class="author">소재웅 목사 (훈훈책방 대표)</p>
+  <p>카자흐스탄 평화기행이라는 이름 아래, 우리 일행은 알마티와 우슈토베를 중심으로 고려인 동포들의 삶과 역사를 만나는 여정을 시작했다. 고려인 역사 기념관에서 박희진 선교사님의 안내를 받으며 강제이주의 역사를 배웠고, 오랜 세월이 지나도 자신들의 뿌리를 기억하며 살아가는 고려인 동포들을 만났다.</p>
+  <div class="img-placeholder"><span class="icon">📷</span>고려인 기념관에서 설명 중인 박희진 선교사님 ▲</div>
+  <p>우슈토베에서는 고려인 1세대들이 강제이주 당시 머물렀던 토굴 터를 찾아갔다. 1937년, 연해주에서 열차에 실려 온 사람들이 아무것도 없는 벌판에 내려 가장 먼저 한 일은 땅을 파서 살 곳을 만드는 것이었다. 한겨울의 추위를 토굴 속에서 견뎌야 했던 그들의 삶 앞에서 우리 일행은 한동안 말을 잇지 못했다.</p>
+  <div class="img-placeholder"><span class="icon">📷</span>유독 오래 머물렀던, 어느 고려인의 무덤 ▲</div>
+  <p>공동묘지를 방문했을 때, 오래된 무덤들 사이에서 한글이 새겨진 묘비를 발견했다. 이국땅에서 삶을 마감한 사람들이 묘비에 한글로 자신의 이름을 남겼다는 것. 그것은 우리의 역사가 그 먼 곳에까지 흩어져 있다는 사실을 조용히, 그러나 분명하게 말해 주고 있었다.</p>
+  <p>고려문화원에서는 고려인 사회의 현재를 만나는 시간을 가졌다. 고려인 사회에서 발행하는 한인일보를 만들고 있는 분들, 한국어 교육에 힘쓰는 분들, 고려인들의 역사를 기록하고 보존하려는 분들과 이야기를 나누었다.</p>
+  <div class="img-placeholder"><span class="icon">📷</span>고려문화원에서 양질의 대화를 마치고 ▲</div>
+  <div class="quote-block">
+    우리의 여정은 끝났지만 우리의 기억은 이제 시작되었습니다.<br>
+    잊지 않겠다는 약속이 연대의 첫걸음이 됩니다.
+  </div>
+</section>
+
+<div class="divider">· · · ✦ · · ·</div>
+
+<!-- 4. 법인 소식 -->
+<section id="news">
+  <h2>📋 법인 소식</h2>
+  <div class="timeline">
+    <div class="timeline-item"><span class="timeline-date">9. 2.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (1) 세례</span></div>
+    <div class="timeline-item"><span class="timeline-date">9. 23.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (2) 성찬</span></div>
+    <div class="timeline-item"><span class="timeline-date">10. 7.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 김동우 작가 초청 북토크 "기억은 국경을 넘는다!"</span></div>
+    <div class="timeline-item"><span class="timeline-date">10. 7.</span><span class="timeline-dot"></span><span class="timeline-text">법인이사회 — 카자흐스탄 평화기행 보고 외</span></div>
+    <div class="timeline-item"><span class="timeline-date">10. 28.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (1)</span></div>
+    <div class="timeline-item"><span class="timeline-date">11. 4.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (2)</span></div>
+    <div class="timeline-item"><span class="timeline-date">11. 18.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (3)</span></div>
+    <div class="timeline-item"><span class="timeline-date">11. 25.</span><span class="timeline-dot"></span><span class="timeline-text">카자흐스탄 고려인 석탄 나눔 사업</span></div>
+    <div class="timeline-item"><span class="timeline-date">12. 1.</span><span class="timeline-dot"></span><span class="timeline-text">대림절 묵상집 발간 및 배포</span></div>
+  </div>
+</section>
+
+<div class="divider divider-xmas">❄ · ✦ · ❄</div>
+
+<!-- 5. 평화를 찾아서 -->
+<section id="peace">
+  <h2>🧭 평화를 찾아서</h2>
+  <p class="author">나선진 | 배낭여행 작가</p>
+  <p>카자흐스탄 평화기행에 참여하기 전, 나는 이미 중앙아시아를 여행한 적이 있었다. 그때의 여행은 혼자였고 목적지도 정해져 있지 않았다. 차른 계곡의 웅장한 절벽 앞에 섰을 때, 망기스타우 사막에서 끝없이 펼쳐진 모래를 바라보았을 때, 나는 자연 앞에서 사람이 얼마나 작은 존재인지를 깨달았다.</p>
+  <div class="img-placeholder"><span class="icon">🏔️</span>차른 계곡(협곡) · 망기스타우 사막 ▲</div>
+  <p>파미르 고원에서 만난 목동들은 해발 4,000m가 넘는 곳에서 소와 양을 돌보며 살고 있었다. 전기도 수도도 없는 곳이었지만 그들의 표정에는 평화가 있었다. 적은 것으로도 충분한 삶. 나는 그곳에서 평화라는 것이 무엇인지 처음으로 생각하게 되었다.</p>
+  <p>이후 나는 세계 곳곳을 여행하며 사람들의 삶 속에서 평화의 의미를 찾으려 했다. 인도 갠지스강의 화장터에서 삶과 죽음의 경계를 보았고, 남수단에서는 내전의 상흔 속에서도 아이들이 웃으며 뛰어노는 모습을 만났다.</p>
+  <div class="quote-block">
+    평화는 거창한 것이 아니었다. 돌아올 수 있는 집이 있고, 기다려 주는 사람이 있으며, 내일을 걱정하지 않아도 되는 하루. 그것이 평화였다.
+  </div>
+  <p>카자흐스탄에서 고려인 동포들을 만났을 때, 나는 여행 작가로서가 아니라 같은 뿌리를 가진 한 사람으로서 그들의 이야기에 귀를 기울였다. 강제이주의 역사를 처음 가까이에서 들었고, 그들이 이국땅에서 어떻게 살아왔는지를 알게 되었다. 나의 여행이 단순한 풍경 감상을 넘어 사람들의 이야기를 듣고 기억하는 일이 될 수 있음을 깨달았다.</p>
+</section>
+
+<div class="holly" aria-hidden="true">🎄 ✦ 🎄</div>
+
+<!-- 6. 평화교실 -->
+<section id="classroom">
+  <h2>📖 평화교실</h2>
+  <h3>"기억은 국경을 넘는다!" — 김동우 작가 초청 북토크</h3>
+  <p class="author">정리: 김주용 사무총장</p>
+  <div class="card">
+    <p>2026년 10월 화요 평화교실에서는 사진작가 김동우 씨를 초청하여 북토크를 진행했습니다. 김동우 작가는 20여 년간 세계 각지의 한인 디아스포라와 국외 독립운동 사적지를 사진으로 기록해 온 인물로, 최근 『뭉우리돌의 광야 — 중앙아시아 고려인의 발자취를 찾아서』를 출간했습니다.</p>
+  </div>
+  <p class="classroom-sub">Ⅰ. 프롤로그 — 경계에 선 사진가</p>
+  <p>작가는 자신을 사진가와 작가 사이에 선 사람으로 소개했다. 처음에는 사진 작업으로 시작했지만 현장의 이야기를 사진만으로 전달하기에는 한계가 있었다. 그래서 사진과 글을 함께 쓰는 작가로서의 길을 걷게 되었다. 이번 책 『뭉우리돌의 광야』는 사진집이자 글로 쓴 기록이기도 하다.</p>
+  <p class="classroom-sub">Ⅱ. '뭉우리돌을 찾아서' 프로젝트</p>
+  <p>작가는 2000년대 초반부터 국외 독립운동 사적지를 찾아다니기 시작했다. '뭉우리돌을 찾아서' 프로젝트는 세계 곳곳에 흩어져 있는 한인 독립운동의 흔적을 기록하는 작업이다. '뭉우리돌'은 여러 개의 돌이 모여 하나의 큰 바위를 이루는 돌을 뜻하며, 흩어져 있는 독립운동의 역사를 하나로 연결하고자 하는 의미를 담고 있다.</p>
+  <p class="classroom-sub">Ⅲ. 인도에서 발견한 한인 독립운동의 흔적</p>
+  <p>작가는 인도에서 대한민국 임시정부의 승인을 받았던 한인 사회의 흔적을 찾아갔다. 당시 인도에 거주하던 한인들이 독립운동 자금을 모으고 임시정부에 보냈던 역사가 있었다. 작가는 인도 각지를 돌아다니며 한인들이 거주했던 장소와 관련 자료를 찾아냈다.</p>
+  <p class="classroom-sub">Ⅳ. 하와이의 한인 이민사</p>
+  <p>작가는 하와이의 한인 이민사를 사진으로 기록했다. 1903년 첫 이민부터 사탕수수 농장에서 노동하며 독립운동 자금을 모았던 한인들의 이야기. 하와이에는 대한인국민회 하와이지방총회를 비롯한 여러 독립운동 관련 유적이 남아 있다.</p>
+  <p class="classroom-sub">Ⅴ. 무덤이 말해 주는 역사</p>
+  <p>작가는 국외 각지에서 발견한 한인들의 무덤을 보여주었다. 이국땅에 묻힌 사람들의 묘비에는 한글로 이름이 새겨져 있었다. 고향으로 돌아가지 못하고 머나먼 땅에서 삶을 마감한 사람들. 그들의 무덤은 역사책에 기록되지 않은 이야기를 조용히 전하고 있었다.</p>
+  <p class="classroom-sub">Ⅵ. 미국 본토와 쿠바의 한인들</p>
+  <p>미국 본토에서도 한인 독립운동의 흔적이 남아 있다. 샌프란시스코와 로스앤젤레스를 중심으로 활동했던 독립운동가들의 사적지를 찾아다녔다. 멕시코 에네켄 농장을 거쳐 쿠바로 이주한 한인들의 이야기도 담겼다. 그들은 멀리 떨어진 카리브해의 섬에서도 독립운동 자금을 모으고 보냈다.</p>
+  <p class="classroom-sub">Ⅶ. 고려인 강제이주의 역사</p>
+  <p>1937년, 소련 극동 지역에 살던 고려인들이 중앙아시아로 강제이주 당했다. 약 17만 명의 사람들이 화물열차에 실려 한 달 넘는 여정 끝에 카자흐스탄과 우즈베키스탄의 황무지에 내려졌다. 작가는 그 열차의 경로를 따라가며 고려인들이 어떤 환경에서 새 삶을 시작했는지를 기록했다.</p>
+  <p class="classroom-sub">Ⅷ. 잊힌 이름을 찾아 다시 세우다</p>
+  <p>작가는 홍범도 장군의 이야기를 기록한 고려극장의 극작가 태장춘의 무덤을 찾아 나섰다. 오랜 조사 끝에 우슈토베 공동묘지에서 그의 묘비를 발견했다. 작가는 SNS를 통해 사람들에게 알리고 함께 힘을 모아 새로운 묘비를 세웠다. 잊혀 있던 한 사람의 이름을 다시 세우는 일에 여러 사람이 참여한 것이다.</p>
+  <p class="classroom-sub">Ⅸ. 고려인의 일상과 문화를 기록하다</p>
+  <p>작가의 작업은 독립운동 사적지에만 머물지 않는다. 고려인들이 직접 그림을 그려 만들었던 종이 화투, 고려극장의 배우 김진의 무덤에 새겨진 춘향전의 한 구절 — "떠나더라도 아주 떠나는 것이 아니며, 떠났다고 해서 잊는 것은 아니라는" 의미의 글. 작가는 그 문구가 고려인들이 고향의 우리에게 전하는 이야기처럼 느껴졌다고 했다.</p>
+  <p class="classroom-sub">Ⅹ–Ⅻ. 작가와의 대화, 그리고 기억의 의미</p>
+  <p>강연 후 참석자들과의 대화에서는 사진가에게 빛의 의미, 디아스포라의 풍경, 기록자가 느끼는 무력감, 기억의 연대, 고려인과 조선족의 언어와 정체성에 이르기까지 깊은 이야기가 이어졌다.</p>
+  <p>작가는 무력감에도 불구하고 이 작업을 계속하는 이유에 대해 "아무도 찾아오지 않는 장소들, 돌보는 사람이 없는 무덤들의 외로움을 외면할 수 없었다"고 말했다. 70~80대가 되어서도 한 가지 작업을 꾸준히 이어온 사람으로 기억되고 싶다고 했다.</p>
+  <div class="card card-xmas">
+    <p>마지막 영상에서 작가는 중국 깊은 산속 동굴에서 발견한 태극기와 '대한독립' 글자, 네 사람의 이름을 보여주었다. 사람의 발길이 닿기 어려운 곳에서도 나라의 독립을 염원했던 사람들. 오랜 세월이 흐른 뒤 그들의 흔적을 찾아온 한 사람의 사진가. 그 만남을 통해 잊혀 가던 역사는 다시 오늘을 살아가는 우리에게 다가왔다.</p>
+  </div>
+  <div class="quote-block">
+    기억은 국경을 넘는다. 그리고 그 기억이 우리의 연대와 실천으로 이어질 때, 평화 또한 국경을 넘어 확장될 수 있을 것이다.
+  </div>
+</section>
+
+<div class="divider divider-xmas">🌟 · 🎄 · 🌟</div>
+
+<!-- 7. 후원 감사 · 법인이사 -->
+<section id="donors">
+  <h2>🙏 후원 감사</h2>
+  <p><strong>사단법인 참된 평화를 만드는 사람들을 후원해 주셔서 고맙습니다.</strong></p>
+  <p style="font-size:0.9em; color:var(--muted);">(2026년 3월 후원해 주신 개인과 교회 명단)</p>
+
+  <h4>법인이사</h4>
+  <p style="font-size:0.88em;">이은태 목사(이사장, 제광교회 원로목사), 이근복 목사(한국기독교목회지원네트워크 원장), 임규일 목사(만성교회 은퇴목사), 임대식 목사(평화교회 원로목사), 고현영 목사(수송교회), 김종언 목사(황지교회), 홍인식 목사(스페인개신교대학교 교수), 홍은해 목사(부평소망교회)</p>
+
+  <h4>후원이사 및 기관 회원</h4>
+  <div class="donor-grid">
+    <span>강내교회</span><span>낮은예수마을교회</span><span>등대선교회</span><span>만성교회</span>
+    <span>부평소망교회</span><span>부전교회</span><span>분당가나안교회</span><span>생명살림교회</span>
+    <span>서귀포교회</span><span>수원성교회</span><span>새빛교회</span><span>제주 행복한 집</span>
+    <span>오륙선교회</span><span>운천제일교회</span><span>울산교회</span><span>의정부동부교회</span>
+    <span>제광교회</span><span>제주한림교회</span><span>참좋은우리교회</span><span>포항양학교회</span>
+    <span>파평교회</span><span>평화교회(김재욱)</span><span>평화교회(김주용)</span><span>황지교회 여전도회</span>
+    <span>필그림선교교회(미국)</span><span>만남의교회(미국)</span>
+  </div>
+
+  <h4>개인/기업 회원</h4>
+  <div class="donor-grid">
+    <span>구자남</span><span>권수옥</span><span>김석주</span><span>김영미</span><span>김정순</span>
+    <span>김충호</span><span>김혜란</span><span>배순옥</span><span>변금숙</span><span>신계화</span>
+    <span>안홍철</span><span>이고은</span><span>이명신</span><span>장신애</span><span>전은희</span>
+    <span>정정훈</span><span>정진구</span><span>조영부</span><span>최상남</span><span>최성숙</span>
+    <span>최종우</span><span>한덕수</span><span>홍성심</span><span>홍정옥</span><span>황선탁</span>
+    <span>(주)애드스틸</span><span>(주)시터피아</span>
+  </div>
+
+  <h4>CMS 자동이체 정기회원</h4>
+  <div class="donor-grid" style="font-size:0.8em;">
+    <span>강경민</span><span>강길종</span><span>강수연</span><span>강성민</span><span>강익수</span>
+    <span>고대현</span><span>고현</span><span>고은희</span><span>고연자</span><span>고인숙</span>
+    <span>김경종</span><span>김경원</span><span>김광정</span><span>김미자</span><span>김동미</span>
+    <span>김동옥</span><span>김명신</span><span>김민탁</span><span>김병철</span><span>김복희</span>
+    <span>김봉민</span><span>김삼곤</span><span>김상순</span><span>김석련</span><span>김성식</span>
+    <span>김수경</span><span>김응희</span><span>김영실</span><span>김용진</span><span>김은희</span>
+    <span>김예선</span><span>김진심</span><span>김정옥</span><span>김재숙</span><span>김호남</span>
+    <span>김형숙</span><span>김태희</span><span>모연섭</span><span>문지혜</span><span>박금미</span>
+    <span>박명자</span><span>박성훈</span><span>박영심</span><span>박정주</span><span>박원하</span>
+    <span>박종대</span><span>박지현</span><span>박찬임</span><span>박희경</span><span>부혜영</span>
+    <span>소현정</span><span>송복임</span><span>신성조</span><span>신성은</span><span>신재필</span>
+    <span>안갑식</span><span>안성기</span><span>양광신</span><span>양선화</span><span>양옥희</span>
+    <span>양유진</span><span>엄진용</span><span>오성철</span><span>오웅진</span><span>오치덕</span>
+    <span>유인순</span><span>유희석</span><span>윤미경</span><span>윤성실</span><span>윤무진</span>
+    <span>이남희</span><span>이도숙</span><span>이미숙</span><span>이선경</span><span>이성덕</span>
+    <span>이성철</span><span>이승우</span><span>이은성</span><span>이화자</span><span>이혜린</span>
+    <span>이혜은</span><span>전유진</span><span>전은순</span><span>정순자</span><span>정연희</span>
+    <span>조영랑</span><span>진민경</span><span>진영순</span><span>주혜주</span><span>최인덕</span>
+    <span>허종윤</span><span>한정훈</span><span>한현지</span><span>현혜경</span><span>홍금희</span>
+    <span>홍동희</span><span>홍은실</span><span>홍인선</span><span>황철희</span><span>황희영</span>
+  </div>
+  <p style="font-size:0.8em; color:var(--muted);">* 명단 누락 및 잘못 기재된 경우 연락 주시기 바랍니다.</p>
+
+  <h4>함께 하는 사람들</h4>
+  <div class="board-section">
+    <p class="board-role">이사장</p>
+    <p class="board-names">이은태 (제주제광교회 원로목사)</p>
+    <p class="board-role">부이사장</p>
+    <p class="board-names">이근복 (한국기독교목회지원네트워크 원장) · 홍은해 (부평소망교회 담임목사)</p>
+    <p class="board-role">법인이사</p>
+    <p class="board-names">고현영 (수송교회) · 임광빈 (의주로교회) · 임규일 (만성교회 원로) · 임대식 (평화교회 원로) · 홍인식 (스페인개신교대학교 교수) · 김종언 (황지교회) · 홍상태 (생명살림교회)</p>
+    <p class="board-role">법인감사</p>
+    <p class="board-names">이대성 목사(사업) · 한정훈 공인회계사(회계)</p>
+    <p class="board-role">사무총장</p>
+    <p class="board-names">김주용 목사</p>
+    <p class="board-role">연구실장</p>
+    <p class="board-names">홍상태 목사</p>
+    <p class="board-role">사무간사</p>
+    <p class="board-names">김성국 목사</p>
+    <p class="board-role">법인연구원</p>
+    <p class="board-names">고현영 목사 · 이대성 목사 · 홍인식 목사</p>
+  </div>
+</section>
+
+<!-- 8. 후원 안내 -->
+<footer class="footer" id="support">
+  <h3>🕯️ 후원 안내 — 평화를 함께 만들어 가는 길</h3>
+  <p>평화를 위해 일하고 기도하는 일은 주님께서 기뻐하는 사역입니다. 사단법인 참된평화를만드는사람들은 세계 곳곳에 흩어져 살고 있는 동포들(한인 디아스포라)과 한국교회를 위해 평화를 만드는 사역을 하고 있습니다.</p>
+  <p><strong>🔹 북한 나눔사업</strong> — 라진-선봉 지역 쌀, 국수, 오리, 토끼 지원<br>
+  <strong>🔹 고려인 후원사업</strong> — 석탄 지원, 독립운동가 후손 장학금, 청소년 교류<br>
+  <strong>🔹 한국교회 사업</strong> — 평화교실, 설교준비 모임, 대림절·사순절 묵상집</p>
+  <p><strong>후원 방법</strong></p>
+  <p>● 정기후원 — 은행 계좌 자동이체<br>
+  ● 일시후원 — 누구나 언제든 참여 가능<br>
+  ● 물품후원 — 한인 디아스포라 이웃에게 필요한 물품 지원<br>
+  ● 자원봉사 — 우편 발송 작업 외</p>
+  <p><strong>후원계좌</strong></p>
+  <div class="bank-list">
+    <div class="bank-item">국민은행 008601-04-045572</div>
+    <div class="bank-item">우리은행 1005-301-334416</div>
+    <div class="bank-item">하나은행 630-006855-634</div>
+    <div class="bank-item">신한은행 100-024-463530</div>
+    <div class="bank-item">우체국 010793-01-006674</div>
+    <div class="bank-item">농협 027-01-518587</div>
+  </div>
+  <p>예금주 / <strong>(사)참된평화를만드는사람들</strong></p>
+  <p style="margin-top:1.5em; opacity:0.7; font-size:0.82em;">
+    기부금영수증 — CMS 기부금영수증은 예금주 명의로 발급됩니다.<br>
+    우편발송을 원하시는 경우 법인으로 신청해 주시기 바랍니다.
+  </p>
+  <p style="margin-top:1.5em; text-align:center; font-size:0.85em;">
+    정기 후원자가 되시면: 소식지 우편 발송 · 기부금영수증 · 행사 참여 · 연말 후원기념품
+  </p>
+  <p style="margin-top:2em; text-align:center; font-size:0.8em; opacity:0.6;">
+    사단법인 참된평화를만드는사람들 · PEACEMAKE<br>
+    평화세상 통권 제177호 · 2026. 11-12.
+  </p>
+</footer>
+
+</body>
+</html>
