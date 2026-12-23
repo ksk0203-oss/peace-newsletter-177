@@ -88,13 +88,26 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ── 유틸리티 바 ── */
 .utility-bar {
-  max-width: 680px; margin: 0 auto; padding: 10px 24px;
-  display: flex; justify-content: flex-end; gap: 14px;
-  font-size: 11.5px; font-weight: 500; letter-spacing: 0.3px; color: var(--text-gray);
-  background: transparent;
+  max-width: 680px; margin: 0 auto; padding: 0;
+  display: flex; align-items: stretch;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--forest-900) 60%, var(--forest-700));
+  overflow: hidden;
 }
-.utility-bar a { color: var(--text-gray); text-decoration: none; }
-.utility-bar a:hover { color: var(--terracotta); }
+.utility-bar .ub-issue {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  padding: 11px 20px; color: rgba(255,255,255,0.85);
+  font-family: 'Noto Serif KR'; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+}
+.utility-bar .ub-issue .ub-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); }
+.utility-bar .ub-donate {
+  display: flex; align-items: center; gap: 5px;
+  padding: 11px 22px; color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #c49b2e, #b8860b);
+  font-family: 'Noto Sans KR'; font-size: 12.5px; font-weight: 700; letter-spacing: 1px;
+  transition: filter 0.15s;
+}
+.utility-bar .ub-donate:hover { filter: brightness(1.15); }
 
 /* ── 이메일 래퍼 ── */
 .email-wrap {
@@ -172,53 +185,58 @@ body.dark-mode .email-wrap { box-shadow: 0 12px 44px rgba(0,0,0,0.5); }
 .cover-illust {
   position: relative; max-width: 560px; margin: 30px auto 0; padding-bottom: 30px;
 }
-.cover-illust svg {
-  display: block; width: 100%; height: auto; border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+.cover-illust img {
+  display: block; width: 100%; height: auto;
 }
 
-/* ── 목차 ── */
-.index-box { padding: 32px 28px 28px; }
+/* ── 목차 (카드 그리드) ── */
+.index-box { padding: 32px 20px 28px; }
 .index-label {
   font-family: 'Noto Sans KR'; font-size: 11px; font-weight: 700;
-  letter-spacing: 4px; color: var(--terracotta);
-  margin-bottom: 16px;
+  letter-spacing: 4px; color: var(--terracotta); text-align: center;
+  margin-bottom: 20px;
 }
 body.dark-mode .index-label { color: #e8c47a; }
-.index-list { list-style: none; }
-.index-list li + li { border-top: 1px solid var(--border-light); }
-.index-list a {
-  display: flex; align-items: center; gap: 14px;
-  padding: 13px 4px; text-decoration: none; color: inherit;
-  transition: background 0.15s;
+.index-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
 }
-.index-list a:hover { background: var(--sage-light); }
+@media (max-width: 480px) { .index-grid { grid-template-columns: 1fr; gap: 8px; } }
+.index-card {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 14px; text-decoration: none; color: inherit;
+  border-radius: 10px; border: 1px solid var(--border-light);
+  background: var(--off-white); transition: box-shadow 0.15s, transform 0.15s;
+}
+.index-card:hover { box-shadow: 0 4px 16px rgba(30,45,61,0.1); transform: translateY(-2px); }
+body.dark-mode .index-card { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
 .index-num {
-  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, #3d6b8a, #1e2d3d); color: #fff;
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--forest-700), var(--forest-900)); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Noto Serif KR'; font-size: 14px; font-weight: 700;
+  font-family: 'Noto Serif KR'; font-size: 13px; font-weight: 700;
 }
 .index-num.alt {
-  background: linear-gradient(135deg, #e8dcc4, #c8b88a); color: #1e2d3d;
+  background: linear-gradient(135deg, #dac58a, var(--terracotta)); color: #fff;
 }
-body.dark-mode .index-num.alt { background: var(--sage); color: var(--forest-900); }
+body.dark-mode .index-num.alt { background: linear-gradient(135deg, #e8c47a, #c49b2e); }
 .index-text { flex: 1; min-width: 0; }
 .index-title {
-  display: block; font-family: 'Noto Serif KR'; font-size: 16px; font-weight: 700;
-  color: var(--forest-900); line-height: 1.5; word-break: keep-all;
+  display: block; font-family: 'Noto Serif KR'; font-size: 14px; font-weight: 700;
+  color: var(--forest-900); line-height: 1.45; word-break: keep-all;
 }
 body.dark-mode .index-title { color: #ECEEE0; }
 .index-sub {
-  display: block; font-size: 12.5px; color: var(--text-gray); margin-top: 2px;
-  line-height: 1.5;
+  display: block; font-size: 11.5px; color: var(--text-gray); margin-top: 3px;
+  line-height: 1.4;
 }
-.index-arrow {
-  flex-shrink: 0; font-size: 16px; color: var(--terracotta);
-  transition: transform 0.15s;
+
+/* ── 사진 ── */
+.photo-single { margin: 20px 0; }
+.photo-caption {
+  display: block; text-align: center; margin-top: 6px;
+  font-size: 12px; color: var(--text-gray); font-style: italic;
 }
-.index-list a:hover .index-arrow { transform: translateX(4px); }
-body.dark-mode .index-arrow { color: #e8c47a; }
+.photo-grid img, .photo-single img { cursor: zoom-in; }
 
 /* ── 오너먼트 디바이더 ── */
 .ornament-divider {
@@ -322,26 +340,6 @@ body.dark-mode .pullquote p { color: #ECEEE0; }
 .photo-caption {
   display: block; margin-top: 8px; font-size: 12.5px; color: var(--text-gray);
   text-align: center; line-height: 1.5;
-}
-.photo-placeholder {
-  margin: 24px 0; padding: 36px 20px; text-align: center;
-  border-radius: 10px; border: 2px dashed var(--border-light);
-  background: linear-gradient(135deg, var(--sage-light) 0%, var(--terracotta-light) 100%);
-}
-.photo-placeholder .ph-icon { display: block; font-size: 36px; margin-bottom: 10px; }
-.photo-placeholder .ph-text { font-size: 13px; color: var(--text-gray); font-style: italic; }
-.photo-grid-placeholder {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0;
-}
-.ph-card {
-  padding: 28px 12px; text-align: center;
-  border-radius: 8px; border: 2px dashed var(--border-light);
-  background: linear-gradient(135deg, var(--sage-light), var(--terracotta-light));
-}
-.ph-card .ph-icon { display: block; font-size: 28px; margin-bottom: 8px; }
-.ph-card .ph-label { font-size: 12px; color: var(--text-gray); }
-@media (max-width: 480px) {
-  .photo-grid-placeholder { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .photo-grid { grid-template-columns: 1fr; }
@@ -646,8 +644,8 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
 </div>
 
 <div class="utility-bar">
-  <span>평화세상 177호</span>
-  <a href="#article-08">후원하기</a>
+  <span class="ub-issue"><span class="ub-dot"></span>평화세상 177호</span>
+  <a class="ub-donate" href="#article-08">♥ 후원하기</a>
 </div>
 
 <div class="email-wrap">
@@ -659,83 +657,22 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="hero-star">✦ ✦ ✦</div>
     <div class="hero-xmas">"평화를 위하여 일하는 사람은 행복하다.<br>그들은 하나님의 자녀가 될 것이다!"<br>— 마태복음 5:9</div>
     <div class="cover-illust">
-      <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="겨울 평화 일러스트">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e3a55"/>
-            <stop offset="100%" stop-color="#2c5577"/>
-          </linearGradient>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e8c47a"/>
-            <stop offset="100%" stop-color="#c49b2e"/>
-          </linearGradient>
-          <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e8e4dc" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#fff" stop-opacity="0.9"/>
-          </linearGradient>
-        </defs>
-        <rect width="560" height="320" rx="8" fill="url(#skyGrad)"/>
-        <!-- stars -->
-        <circle cx="60" cy="40" r="1.8" fill="#e8c47a" opacity="0.7"/>
-        <circle cx="140" cy="25" r="1.2" fill="#fff" opacity="0.5"/>
-        <circle cx="250" cy="50" r="2" fill="#e8c47a" opacity="0.6"/>
-        <circle cx="380" cy="30" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="460" cy="55" r="1.8" fill="#e8c47a" opacity="0.5"/>
-        <circle cx="510" cy="20" r="1.3" fill="#fff" opacity="0.6"/>
-        <circle cx="90" cy="70" r="1" fill="#fff" opacity="0.3"/>
-        <circle cx="420" cy="68" r="1.4" fill="#e8c47a" opacity="0.4"/>
-        <!-- moon -->
-        <circle cx="460" cy="75" r="28" fill="#e8c47a" opacity="0.15"/>
-        <circle cx="460" cy="75" r="20" fill="#e8c47a" opacity="0.1"/>
-        <!-- mountains -->
-        <polygon points="0,220 80,130 160,190 220,120 320,200 400,140 480,180 560,110 560,320 0,320" fill="#1a2e42" opacity="0.6"/>
-        <polygon points="0,260 100,170 200,230 280,160 380,220 480,160 560,200 560,320 0,320" fill="#1e3450" opacity="0.7"/>
-        <!-- snow on mountains -->
-        <polyline points="80,130 90,140 100,132 110,142 120,135" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-        <polyline points="220,120 230,132 240,125 250,135 260,128" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <polyline points="400,140 410,150 420,143 430,153 440,146" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-        <!-- ground snow -->
-        <ellipse cx="280" cy="295" rx="300" ry="40" fill="url(#snowGrad)"/>
-        <!-- dove -->
-        <g transform="translate(240,100) scale(0.9)" opacity="0.85">
-          <path d="M40,30 Q20,10 10,25 Q0,35 15,40 Q10,50 25,48 Q22,55 35,50 Q40,58 50,48 Q62,55 60,42 Q72,38 65,28 Q70,18 55,20 Q48,10 40,30Z" fill="#fff" opacity="0.9"/>
-          <path d="M55,25 Q70,15 85,20 Q75,22 65,28" fill="#fff" opacity="0.7"/>
-          <circle cx="30" cy="30" r="2" fill="#1e2d3d"/>
-          <path d="M22,32 L16,34" stroke="#c49b2e" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- olive branch -->
-          <path d="M48,48 Q60,65 75,70" fill="none" stroke="#6b8f5e" stroke-width="1.2"/>
-          <ellipse cx="58" cy="58" rx="4" ry="2" transform="rotate(-30,58,58)" fill="#7aa66b"/>
-          <ellipse cx="65" cy="63" rx="4" ry="2" transform="rotate(-20,65,63)" fill="#7aa66b"/>
-          <ellipse cx="72" cy="68" rx="3.5" ry="1.8" transform="rotate(-10,72,68)" fill="#7aa66b"/>
-        </g>
-        <!-- snowflakes -->
-        <g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" stroke-linecap="round">
-          <g transform="translate(100,160)"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/></g>
-          <g transform="translate(440,200)"><line x1="0" y1="-7" x2="0" y2="7"/><line x1="-6" y1="-3.5" x2="6" y2="3.5"/><line x1="-6" y1="3.5" x2="6" y2="-3.5"/></g>
-          <g transform="translate(180,250)"><line x1="0" y1="-5" x2="0" y2="5"/><line x1="-4.3" y1="-2.5" x2="4.3" y2="2.5"/><line x1="-4.3" y1="2.5" x2="4.3" y2="-2.5"/></g>
-          <g transform="translate(360,170)"><line x1="0" y1="-5" x2="0" y2="5"/><line x1="-4.3" y1="-2.5" x2="4.3" y2="2.5"/><line x1="-4.3" y1="2.5" x2="4.3" y2="-2.5"/></g>
-          <g transform="translate(70,230) scale(0.8)"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/></g>
-          <g transform="translate(500,140) scale(0.7)"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/></g>
-        </g>
-        <!-- text -->
-        <text x="280" y="275" text-anchor="middle" fill="url(#goldGrad)" font-family="'Noto Serif KR', serif" font-size="15" font-weight="600" letter-spacing="3">평 화 의 겨 울</text>
-        <text x="280" y="300" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="'Noto Sans KR', sans-serif" font-size="10" letter-spacing="2">WINTER OF PEACE · 2026</text>
-      </svg>
+      <img src="images/177/cover.jpg" alt="평화의 겨울 — 카자흐스탄 평화기행" style="width:100%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.35)">
     </div>
   </div>
 
   <div class="index-box">
     <div class="index-label">이번 호 목차</div>
-    <ul class="index-list">
-      <li><a href="#article-01"><span class="index-num">01</span><span class="index-text"><span class="index-title">우리가 걸어온 길, 우리가 걸어갈 길</span><span class="index-sub">《평화세상》을 열며 · 김주용 사무총장</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-02"><span class="index-num">02</span><span class="index-text"><span class="index-title">여러분의 마음이 우리의 힘입니다</span><span class="index-sub">이사장의 감사 편지 · 이은태 이사장</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-03"><span class="index-num">03</span><span class="index-text"><span class="index-title">카자흐스탄 평화기행을 다녀와서</span><span class="index-sub">소재웅 목사 · 훈훈책방 대표</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-04"><span class="index-num">04</span><span class="index-text"><span class="index-title">법인 소식</span><span class="index-sub">2026년 9월–12월 주요 일정</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-05"><span class="index-num">05</span><span class="index-text"><span class="index-title">평화를 찾아서</span><span class="index-sub">나선진 · 배낭여행 작가</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-06"><span class="index-num">06</span><span class="index-text"><span class="index-title">평화교실 — 기억은 국경을 넘는다!</span><span class="index-sub">김동우 작가 초청 북토크 · 정리 김주용 사무총장</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-07"><span class="index-num">07</span><span class="index-text"><span class="index-title">후원해 주셔서 감사합니다</span><span class="index-sub">후원자 명단 및 함께 하는 사람들</span></span><span class="index-arrow">→</span></a></li>
-      <li><a href="#article-08"><span class="index-num alt">✦</span><span class="index-text"><span class="index-title">후원 안내 · 지난 호 보기</span><span class="index-sub">평화를 함께 만들어 가는 길</span></span><span class="index-arrow">→</span></a></li>
-    </ul>
+    <div class="index-grid">
+      <a class="index-card" href="#article-01"><span class="index-num">01</span><span class="index-text"><span class="index-title">우리가 걸어온 길, 우리가 걸어갈 길</span><span class="index-sub">여는 글 · 김주용</span></span></a>
+      <a class="index-card" href="#article-02"><span class="index-num">02</span><span class="index-text"><span class="index-title">여러분의 마음이 우리의 힘입니다</span><span class="index-sub">감사 편지 · 이은태</span></span></a>
+      <a class="index-card" href="#article-03"><span class="index-num">03</span><span class="index-text"><span class="index-title">카자흐스탄 평화기행을 다녀와서</span><span class="index-sub">소재웅 목사</span></span></a>
+      <a class="index-card" href="#article-04"><span class="index-num">04</span><span class="index-text"><span class="index-title">법인 소식</span><span class="index-sub">9월–12월 주요 일정</span></span></a>
+      <a class="index-card" href="#article-05"><span class="index-num">05</span><span class="index-text"><span class="index-title">평화를 찾아서</span><span class="index-sub">나선진 · 배낭여행 작가</span></span></a>
+      <a class="index-card" href="#article-06"><span class="index-num">06</span><span class="index-text"><span class="index-title">기억은 국경을 넘는다!</span><span class="index-sub">김동우 작가 북토크</span></span></a>
+      <a class="index-card" href="#article-07"><span class="index-num">07</span><span class="index-text"><span class="index-title">후원해 주셔서 감사합니다</span><span class="index-sub">후원자 명단</span></span></a>
+      <a class="index-card" href="#article-08"><span class="index-num alt">✦</span><span class="index-text"><span class="index-title">후원 안내 · 지난 호 보기</span><span class="index-sub">함께 만드는 평화</span></span></a>
+    </div>
   </div>
 
 
@@ -815,23 +752,20 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
   <div class="body-copy">
     <p class="body-text"><span class="drop-cap">카</span>자흐스탄 평화기행이라는 이름 아래, 우리 일행은 알마티와 우슈토베를 중심으로 고려인 동포들의 삶과 역사를 만나는 여정을 시작했다. 고려인 역사 기념관에서 박희진 선교사님의 안내를 받으며 강제이주의 역사를 배웠고, 오랜 세월이 지나도 자신들의 뿌리를 기억하며 살아가는 고려인 동포들을 만났다.</p>
 
-    <div class="photo-placeholder">
-      <span class="ph-icon">🕊️</span>
-      <span class="ph-text">카자흐스탄 알마티에서의 평화기행</span>
-    </div>
+    <div class="photo-single"><img src="images/177/kz-charyn.jpg" alt="카자흐스탄 차른 계곡" style="width:100%;border-radius:6px"><span class="photo-caption">카자흐스탄 차른 계곡의 웅장한 풍경</span></div>
 
     <p class="body-text">우슈토베에서는 고려인 1세대들이 강제이주 당시 머물렀던 토굴 터를 찾아갔다. 1937년, 연해주에서 열차에 실려 온 사람들이 아무것도 없는 벌판에 내려 가장 먼저 한 일은 땅을 파서 살 곳을 만드는 것이었다. 한겨울의 추위를 토굴 속에서 견뎌야 했던 그들의 삶 앞에서 우리 일행은 한동안 말을 잇지 못했다.</p>
 
-    <div class="photo-grid-placeholder">
-      <div class="ph-card"><span class="ph-icon">🏔️</span><span class="ph-label">알마티 근교 침볼락</span></div>
-      <div class="ph-card"><span class="ph-icon">📖</span><span class="ph-label">고려문화원 역사교실</span></div>
+    <div class="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0">
+      <div><img src="images/177/kz-history-class.jpg" alt="고려인 역사교실" style="width:100%;border-radius:6px"><span class="photo-caption">고려인 역사교실 단체사진</span></div>
+      <div><img src="images/177/kz-cemetery.jpg" alt="고려인 공동묘지" style="width:100%;border-radius:6px"><span class="photo-caption">한글이 새겨진 묘비</span></div>
     </div>
 
     <p class="body-text">공동묘지를 방문했을 때, 오래된 무덤들 사이에서 한글이 새겨진 묘비를 발견했다. 이국땅에서 삶을 마감한 사람들이 묘비에 한글로 자신의 이름을 남겼다는 것. 그것은 우리의 역사가 그 먼 곳에까지 흩어져 있다는 사실을 조용히, 그러나 분명하게 말해 주고 있었다.</p>
 
-    <div class="photo-grid-placeholder">
-      <div class="ph-card"><span class="ph-icon">🏘️</span><span class="ph-label">우슈토베 방문</span></div>
-      <div class="ph-card"><span class="ph-icon">🎉</span><span class="ph-label">카자흐스탄 법인 현판식</span></div>
+    <div class="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0">
+      <div><img src="images/177/kz-newspaper.jpg" alt="한인일보" style="width:100%;border-radius:6px"><span class="photo-caption">고려인 한인일보</span></div>
+      <div><img src="images/177/kz-memorial.jpg" alt="고려인 기념묘지" style="width:100%;border-radius:6px"><span class="photo-caption">고려인 기념 묘역</span></div>
     </div>
 
     <p class="body-text">고려문화원에서는 고려인 사회의 현재를 만나는 시간을 가졌다. 고려인 사회에서 발행하는 한인일보를 만들고 있는 분들, 한국어 교육에 힘쓰는 분들, 고려인들의 역사를 기록하고 보존하려는 분들과 이야기를 나누었다.</p>
@@ -864,6 +798,12 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="tl-row"><span class="tl-year">11. 25.</span><span class="tl-desc">카자흐스탄 고려인 석탄 나눔 사업</span></div>
     <div class="tl-row"><span class="tl-year">12. 1.</span><span class="tl-desc">대림절 묵상집 발간 및 배포</span></div>
   </div>
+  <div class="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 28px 20px">
+    <div><img src="images/177/news-ecumenical.jpg" alt="에큐메니칼 송년의 밤" style="width:100%;border-radius:6px"><span class="photo-caption">에큐메니칼 송년의 밤</span></div>
+    <div><img src="images/177/news-kcmc-gathering.jpg" alt="한국기독교회 총연합" style="width:100%;border-radius:6px"><span class="photo-caption">한국기독교회 총연합</span></div>
+    <div><img src="images/177/news-coal-support.jpg" alt="고려인 석탄지원" style="width:100%;border-radius:6px"><span class="photo-caption">고려인 석탄 나눔 사업</span></div>
+    <div><img src="images/177/news-study.jpg" alt="평화교실 연구모임" style="width:100%;border-radius:6px"><span class="photo-caption">화요 평화교실 연구모임</span></div>
+  </div>
 
 
   <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
@@ -884,7 +824,12 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
   </div>
   <div class="body-copy">
     <p class="body-text"><span class="drop-cap">카</span>자흐스탄 평화기행에 참여하기 전, 나는 이미 중앙아시아를 여행한 적이 있었다. 그때의 여행은 혼자였고 목적지도 정해져 있지 않았다. 차른 계곡의 웅장한 절벽 앞에 섰을 때, 망기스타우 사막에서 끝없이 펼쳐진 모래를 바라보았을 때, 나는 자연 앞에서 사람이 얼마나 작은 존재인지를 깨달았다.</p>
+    <div class="photo-single" style="margin:20px 0"><img src="images/177/peace-river.jpg" alt="강변의 목동들" style="width:100%;border-radius:6px"><span class="photo-caption">적은 것으로도 충분한 삶 — 강변의 풍경</span></div>
     <p class="body-text">파미르 고원에서 만난 목동들은 해발 4,000m가 넘는 곳에서 소와 양을 돌보며 살고 있었다. 전기도 수도도 없는 곳이었지만 그들의 표정에는 평화가 있었다. 적은 것으로도 충분한 삶. 나는 그곳에서 평화라는 것이 무엇인지 처음으로 생각하게 되었다.</p>
+    <div class="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0">
+      <div><img src="images/177/peace-varanasi.jpg" alt="인도 바라나시" style="width:100%;border-radius:6px"><span class="photo-caption">인도 바라나시의 갠지스강</span></div>
+      <div><img src="images/177/peace-village.jpg" alt="절벽 위의 마을" style="width:100%;border-radius:6px"><span class="photo-caption">평화가 깃든 마을</span></div>
+    </div>
     <p class="body-text">이후 나는 세계 곳곳을 여행하며 사람들의 삶 속에서 평화의 의미를 찾으려 했다. 인도 갠지스강의 화장터에서 삶과 죽음의 경계를 보았고, 남수단에서는 내전의 상흔 속에서도 아이들이 웃으며 뛰어노는 모습을 만났다.</p>
     <div class="pullquote"><p>평화는 거창한 것이 아니었다. 돌아올 수 있는 집이 있고, 기다려 주는 사람이 있으며, 내일을 걱정하지 않아도 되는 하루. 그것이 평화였다.</p></div>
     <p class="body-text">카자흐스탄에서 고려인 동포들을 만났을 때, 나는 여행 작가로서가 아니라 같은 뿌리를 가진 한 사람으로서 그들의 이야기에 귀를 기울였다. 강제이주의 역사를 처음 가까이에서 들었고, 그들이 이국땅에서 어떻게 살아왔는지를 알게 되었다. 나의 여행이 단순한 풍경 감상을 넘어 사람들의 이야기를 듣고 기억하는 일이 될 수 있음을 깨달았다.</p>
@@ -910,6 +855,13 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
   </div>
   <div class="body-copy">
     <p class="body-text">2026년 10월 화요 평화교실에서는 사진작가 김동우 씨를 초청하여 북토크를 진행했습니다. 김동우 작가는 20여 년간 세계 각지의 한인 디아스포라와 국외 독립운동 사적지를 사진으로 기록해 온 인물로, 최근 『뭉우리돌의 광야 — 중앙아시아 고려인의 발자취를 찾아서』를 출간했습니다.</p>
+
+    <div class="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0">
+      <div><img src="images/177/booktalk-room.jpg" alt="북토크 현장" style="width:100%;border-radius:6px"><span class="photo-caption">평화교실 북토크 현장</span></div>
+      <div><img src="images/177/booktalk-speaker.jpg" alt="김동우 작가 강연" style="width:100%;border-radius:6px"><span class="photo-caption">김동우 작가 강연</span></div>
+      <div><img src="images/177/booktalk-books.jpg" alt="뭉우리돌의 광야" style="width:100%;border-radius:6px"><span class="photo-caption">『뭉우리돌의 광야』</span></div>
+      <div><img src="images/177/booktalk-group.jpg" alt="참석자 단체사진" style="width:100%;border-radius:6px"><span class="photo-caption">참석자 단체사진</span></div>
+    </div>
 
     <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅰ. 프롤로그 — 경계에 선 사진가</p>
     <p class="body-text">작가는 자신을 사진가와 작가 사이에 선 사람으로 소개했다. 처음에는 사진 작업으로 시작했지만 현장의 이야기를 사진만으로 전달하기에는 한계가 있었다. 그래서 사진과 글을 함께 쓰는 작가로서의 길을 걷게 되었다.</p>
