@@ -3,405 +3,1196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>평화세상 177호</title>
+<title>평화세상 · 통권 177호</title>
 <meta name="description" content="사단법인 참된평화를만드는사람들 소식지 평화세상 통권 제177호 (2026년 11-12월)">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 <style>
 :root {
-  --bg: #FFFDF8;
-  --fg: #2C2C2C;
-  --accent: #1B5E20;
-  --accent2: #B71C1C;
-  --gold: #C6922A;
-  --gold-light: #F5E6C4;
-  --cream: #FFF8EE;
-  --green-light: #E8F5E9;
-  --red-light: #FFEBEE;
-  --border: #E0D5C5;
-  --muted: #6B5B4F;
-  --card-bg: #FFFFFF;
-  --snow: #F0F4F8;
+  --forest-900: #3f4a22; --forest-700: #5b6a32; --forest-line: #6f7f45;
+  --sage: #c3cba0; --sage-light: #eef0e0;
+  --terracotta: #c4561f; --terracotta-light: #fbeadf;
+  --white: #FFFFFF; --off-white: #fbfaf3; --footer-gray: #eef0e2;
+  --text-black: #1f2314; --text-gray: #5f6350; --border-light: #e3e4d2;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1A1A1A;
-    --fg: #E8E0D8;
-    --accent: #66BB6A;
-    --accent2: #EF5350;
-    --gold: #FFD54F;
-    --gold-light: #3E3520;
-    --cream: #252218;
-    --green-light: #1B2E1B;
-    --red-light: #2E1B1B;
-    --border: #3D3530;
-    --muted: #A89888;
-    --card-bg: #242424;
-    --snow: #222830;
-    color-scheme: dark;
-  }
+body.dark-mode {
+  --white: #252a19; --off-white: #181c10; --footer-gray: #1f2415;
+  --text-black: #eceee0; --text-gray: #aeb39a; --border-light: #3a4026;
+  --sage-light: #2c3320; --terracotta-light: #3b3a22;
 }
-:root[data-theme="dark"] {
-  --bg: #1A1A1A;
-  --fg: #E8E0D8;
-  --accent: #66BB6A;
-  --accent2: #EF5350;
-  --gold: #FFD54F;
-  --gold-light: #3E3520;
-  --cream: #252218;
-  --green-light: #1B2E1B;
-  --red-light: #2E1B1B;
-  --border: #3D3530;
-  --muted: #A89888;
-  --card-bg: #242424;
-  --snow: #222830;
-  color-scheme: dark;
-}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  background: var(--bg);
-  color: var(--fg);
   font-family: 'Noto Sans KR', sans-serif;
-  line-height: 1.8;
-  font-size: 15px;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 16px 60px;
+  color: var(--text-black);
+  background: linear-gradient(180deg, #FBFAF3 0%, #EEF0E2 100%) fixed;
+  line-height: 1.8; font-size: 16px; word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 0;
 }
-h1, h2, h3, h4 { font-family: 'Noto Serif KR', serif; text-wrap: balance; }
-h2 { font-size: 1.5em; color: var(--accent); margin: 2.5em 0 0.8em; border-bottom: 2px solid var(--border); padding-bottom: 0.4em; }
-h3 { font-size: 1.15em; color: var(--accent2); margin: 1.8em 0 0.5em; }
-h4 { font-size: 1em; color: var(--muted); margin: 1.3em 0 0.4em; }
-p { margin: 0.6em 0; }
-a { color: var(--accent); text-decoration: none; }
-.cover {
-  text-align: center; padding: 3em 1em 2em;
-  background: linear-gradient(180deg, var(--accent) 0%, #2E7D32 60%, var(--accent2) 100%);
-  color: #fff; border-radius: 0 0 2em 2em;
-  margin: 0 -16px; padding-left: 16px; padding-right: 16px;
-  position: relative; overflow: hidden;
+body.dark-mode { background: var(--off-white); }
+
+a { color: var(--forest-700); text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ── 사이드 인덱스 탭 ── */
+.index-tabs {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+  z-index: 400; display: flex; flex-direction: column; gap: 8px;
 }
-.cover::before { content: '✦ ✦ ✦'; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 0.7em; letter-spacing: 1em; opacity: 0.5; }
-.cover-org { font-size: 0.8em; letter-spacing: 0.3em; opacity: 0.85; margin-bottom: 0.3em; }
-.cover-title { font-family: 'Noto Serif KR', serif; font-size: 2.8em; font-weight: 900; margin: 0.1em 0; line-height: 1.2; }
-.cover-issue { font-size: 0.95em; opacity: 0.8; margin-top: 0.3em; }
-.cover-xmas { margin-top: 1.2em; font-size: 1.8em; line-height: 1; }
-.cover-verse { margin-top: 1em; font-family: 'Noto Serif KR', serif; font-size: 0.85em; opacity: 0.8; font-style: italic; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
-.snowflakes { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; }
-.snowflake { position: absolute; color: rgba(255,255,255,0.25); font-size: 1.2em; animation: fall linear infinite; }
-@keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; } 100% { transform: translateY(100%) rotate(360deg); opacity: 0; } }
-.toc { background: var(--cream); border-radius: 12px; padding: 1.5em; margin: 2em 0; border: 1px solid var(--border); }
-.toc-title { font-family: 'Noto Serif KR', serif; font-size: 1.1em; font-weight: 700; color: var(--accent); margin-bottom: 0.8em; display: flex; align-items: center; gap: 0.5em; }
-.toc ol { margin: 0; padding-left: 1.5em; }
-.toc li { margin: 0.35em 0; font-size: 0.92em; }
-.toc a { color: var(--fg); border-bottom: 1px dotted var(--border); }
-.toc a:hover { color: var(--accent); }
-.divider { text-align: center; margin: 2.5em 0; color: var(--accent); font-size: 0.9em; letter-spacing: 0.5em; }
-.divider-xmas { color: var(--accent2); }
-.author { font-size: 0.85em; color: var(--muted); margin-bottom: 1.2em; font-style: italic; }
-.quote-block { border-left: 3px solid var(--gold); padding: 0.8em 1.2em; margin: 1.2em 0; background: var(--gold-light); border-radius: 0 8px 8px 0; font-family: 'Noto Serif KR', serif; font-size: 0.95em; }
-.img-placeholder { background: var(--snow); border: 1px dashed var(--border); border-radius: 8px; padding: 2em 1em; text-align: center; margin: 1.2em 0; color: var(--muted); font-size: 0.85em; }
-.img-placeholder .icon { font-size: 2em; margin-bottom: 0.3em; display: block; }
-.timeline { margin: 1em 0; }
-.timeline-item { display: flex; gap: 1em; margin: 0.8em 0; align-items: flex-start; }
-.timeline-date { min-width: 70px; font-weight: 700; font-size: 0.85em; color: var(--accent); flex-shrink: 0; }
-.timeline-dot { width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; margin-top: 0.6em; flex-shrink: 0; }
-.timeline-text { font-size: 0.92em; }
-.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5em; margin: 1.5em 0; }
-.card-xmas { border-color: var(--accent2); border-width: 2px; }
-.donor-grid { display: flex; flex-wrap: wrap; gap: 0.3em 0.8em; font-size: 0.85em; color: var(--muted); margin: 0.5em 0 1em; }
-.donor-grid span { white-space: nowrap; }
-.footer { background: var(--accent); color: #fff; border-radius: 1em 1em 0 0; padding: 2em 1.5em; margin: 3em -16px 0; }
-.footer h3 { color: var(--gold); margin-top: 0; }
-.footer p { font-size: 0.88em; opacity: 0.9; }
-.bank-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5em; margin: 0.8em 0; font-size: 0.88em; }
-.bank-item { background: rgba(255,255,255,0.1); padding: 0.5em 0.8em; border-radius: 6px; }
-.classroom-sub { font-family: 'Noto Serif KR', serif; font-weight: 700; color: var(--accent); margin: 1.5em 0 0.4em; }
-.board-section { margin: 1em 0; }
-.board-role { font-weight: 700; color: var(--accent); font-size: 0.9em; }
-.board-names { font-size: 0.88em; color: var(--muted); margin-bottom: 0.6em; }
-.holly { text-align: center; margin: 2em 0; font-size: 1.2em; color: var(--accent); }
-@media (max-width: 500px) {
-  .cover-title { font-size: 2em; }
-  .bank-list { grid-template-columns: 1fr; }
-  .timeline-item { flex-wrap: wrap; }
+.index-tab {
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  padding: 14px 10px; min-height: 0;
+  font-family: 'Noto Sans KR'; font-size: 13.5px; font-weight: 700;
+  letter-spacing: 2px; color: #fff; text-decoration: none;
+  border-radius: 6px 0 0 6px;
+  transition: transform 0.15s;
+}
+.index-tab:hover { transform: translateX(-4px); }
+.index-tab span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.index-tab .roman { font-family: 'Noto Serif KR'; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.index-tab--01 { background: linear-gradient(160deg, #DA6A2E, #B44B18); }
+.index-tab--02 { background: linear-gradient(160deg, #6A7B3E, #4B5A28); }
+.index-tab--03 { background: linear-gradient(160deg, #4B5A28, #2E3818); }
+.index-tab--04 { background: linear-gradient(160deg, #E38C50, #C4691F); }
+.index-tab--05 { background: linear-gradient(160deg, #92A05A, #6F7F45); }
+.index-tab--06 { background: linear-gradient(160deg, #BC6A3F, #8F4326); }
+.index-tab--07 { background: linear-gradient(160deg, #6A7B3E, #46552A); }
+.index-tab--08 { background: linear-gradient(160deg, #7D8A4A, #566331); }
+
+@media (max-width: 1040px) {
+  .index-tabs {
+    position: sticky; top: 0; z-index: 400;
+    flex-direction: row; transform: none;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; gap: 0;
+    background: var(--forest-900);
+  }
+  .index-tabs::-webkit-scrollbar { display: none; }
+  .index-tab {
+    writing-mode: horizontal-tb; text-orientation: initial;
+    border-radius: 0; white-space: nowrap;
+    padding: 10px 14px; font-size: 12px; letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .index-tab:hover { transform: none; }
+  .index-tab .roman { margin-bottom: 0; margin-right: 4px; font-size: 12px; }
+  .index-tab span { flex-direction: row; gap: 2px; }
+}
+@media (min-width: 1041px) {
+  .index-tabs { gap: 6px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: none; }
+  .index-tabs::-webkit-scrollbar { display: none; }
+  .index-tab { letter-spacing: 1px; padding: 12px 8px; min-height: 0; font-size: 13px; }
+  .index-tab .roman { margin-bottom: 5px; }
+}
+
+/* ── 이메일 래퍼 ── */
+.email-wrap {
+  max-width: 680px; margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 12px 44px rgba(63,74,34,0.16);
+}
+body.dark-mode .email-wrap { box-shadow: 0 12px 44px rgba(0,0,0,0.5); }
+
+.font-sm { zoom: 0.92; }
+.font-lg { zoom: 1.15; }
+
+/* ── 히어로 ── */
+.hero {
+  background: linear-gradient(155deg, #2E3818 0%, #46552A 48%, #6A7B3E 100%);
+  color: #fff; text-align: center;
+  padding: 56px 28px 46px;
+  position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 14% 10%, rgba(240,200,150,0.14) 0, transparent 42%),
+              radial-gradient(circle at 88% 86%, rgba(255,255,255,0.07) 0, transparent 46%);
+}
+.hero-brand {
+  position: relative;
+  font-family: 'Noto Sans KR'; font-size: 11px; font-weight: 700;
+  letter-spacing: 6px; color: rgba(255,255,255,0.65);
+  margin-bottom: 18px;
+}
+.hero-title {
+  position: relative;
+  font-family: 'Noto Serif KR'; font-size: 52px; font-weight: 900;
+  line-height: 1.2; letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+.hero-badge {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Noto Sans KR'; font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.8); letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+.hero-badge .dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--terracotta);
+}
+.hero-xmas {
+  position: relative;
+  margin-top: 20px;
+  font-family: 'Noto Serif KR'; font-size: 14px;
+  color: rgba(255,255,255,0.6); line-height: 1.8;
+  font-style: italic;
+}
+.hero-star {
+  position: relative;
+  margin-top: 14px;
+  font-size: 22px; color: rgba(244,201,164,0.5);
+  letter-spacing: 12px;
+}
+
+/* ── 목차 ── */
+.index-box { padding: 32px 28px 28px; }
+.index-label {
+  font-family: 'Noto Sans KR'; font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; color: var(--terracotta);
+  margin-bottom: 16px;
+}
+.index-list { list-style: none; }
+.index-list li + li { border-top: 1px solid var(--border-light); }
+.index-list a {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 4px; text-decoration: none; color: inherit;
+  transition: background 0.15s;
+}
+.index-list a:hover { background: var(--sage-light); }
+.index-num {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #76884A, #3F4A22); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR'; font-size: 14px; font-weight: 700;
+}
+.index-num.alt {
+  background: linear-gradient(135deg, #DCE2C0, #C3CBA0); color: #3F4A22;
+}
+body.dark-mode .index-num.alt { background: var(--sage); color: var(--forest-900); }
+.index-text { flex: 1; min-width: 0; }
+.index-title {
+  display: block; font-family: 'Noto Serif KR'; font-size: 16px; font-weight: 700;
+  color: var(--forest-900); line-height: 1.5; word-break: keep-all;
+}
+body.dark-mode .index-title { color: #ECEEE0; }
+.index-sub {
+  display: block; font-size: 12.5px; color: var(--text-gray); margin-top: 2px;
+  line-height: 1.5;
+}
+.index-arrow {
+  flex-shrink: 0; font-size: 16px; color: var(--terracotta);
+  transition: transform 0.15s;
+}
+.index-list a:hover .index-arrow { transform: translateX(4px); }
+body.dark-mode .index-arrow { color: #F2A06B; }
+
+/* ── 오너먼트 디바이더 ── */
+.ornament-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 32px 28px;
+}
+.ornament-divider .diamond {
+  width: 8px; height: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, #E0763A, #C4561F);
+  transform: rotate(45deg);
+}
+.ornament-divider .line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, #D3D6B8);
+}
+body.dark-mode .ornament-divider .line { background: var(--border-light); }
+
+/* ── 기사 ── */
+.article { padding: 0 28px; }
+.article-head { display: flex; gap: 18px; align-items: flex-start; padding: 0 0 20px; }
+.article-num {
+  flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #76884A, #3F4A22); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR'; font-size: 20px; font-weight: 700;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.article-num.in-view { opacity: 1; transform: translateY(0); }
+.article-heading { flex: 1; }
+.section-label {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; color: var(--terracotta);
+  text-transform: uppercase; margin-bottom: 6px;
+}
+body.dark-mode .section-label { color: #F2A06B; }
+.article-title {
+  font-family: 'Noto Serif KR'; font-size: 26px; font-weight: 700;
+  line-height: 1.4; color: var(--forest-900);
+  word-break: keep-all; overflow-wrap: break-word;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s ease 0.12s, transform 0.5s ease 0.12s;
+}
+.article-title.in-view { opacity: 1; transform: translateY(0); }
+body.dark-mode .article-title { color: #ECEEE0; }
+.article-subtitle {
+  font-size: 14px; color: var(--text-gray); margin-top: 6px; line-height: 1.5;
+}
+body.dark-mode .article-subtitle { color: #C9D1A6; }
+.article-byline {
+  font-size: 13px; color: var(--text-gray); margin-top: 4px;
+}
+
+/* ── 본문 ── */
+.body-copy { padding: 0 28px 36px; }
+.body-copy p.body-text {
+  font-size: 16px; line-height: 2; color: var(--text-black);
+  margin-top: 18px; word-break: keep-all;
+  padding: 0;
+}
+.drop-cap {
+  float: left; font-family: 'Noto Serif KR'; font-size: 52px; font-weight: 900;
+  color: var(--forest-900); line-height: 0.85; padding: 6px 10px 0 0;
+}
+body.dark-mode .drop-cap { color: #ECEEE0; }
+.pullquote {
+  background: linear-gradient(135deg, #FFF6EE 0%, #FBEADF 100%);
+  border-left: 4px solid var(--terracotta);
+  padding: 20px 24px; margin: 28px 0; border-radius: 0 6px 6px 0;
+}
+body.dark-mode .pullquote { background: var(--terracotta-light); }
+.pullquote p {
+  font-family: 'Noto Serif KR'; font-size: 16.5px; font-weight: 700;
+  line-height: 1.8; color: var(--forest-900);
+}
+body.dark-mode .pullquote p { color: #ECEEE0; }
+
+/* ── 타임라인 ── */
+.timeline-section { padding: 0 28px 36px; }
+.timeline-title {
+  font-family: 'Noto Serif KR'; font-size: 20px; font-weight: 700;
+  color: var(--forest-900); margin-bottom: 20px;
+}
+body.dark-mode .timeline-title { color: #ECEEE0; }
+.tl-row {
+  display: flex; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 15px; line-height: 1.7;
+}
+.tl-year {
+  flex-shrink: 0; width: 72px;
+  font-family: 'Noto Serif KR'; font-weight: 700; color: var(--terracotta);
+}
+.tl-desc { color: var(--text-black); word-break: keep-all; }
+
+/* ── 후원자 ── */
+.donor-section { padding: 0 28px 36px; }
+.sublist-head {
+  font-family: 'Noto Serif KR'; font-size: 16px; font-weight: 700;
+  color: var(--forest-900); margin: 24px 0 8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-light);
+}
+body.dark-mode .sublist-head { color: #ECEEE0; }
+.donor-names {
+  font-size: 14.5px; line-height: 1.9; color: var(--text-gray);
+  word-break: keep-all;
+}
+.donor-names-sm {
+  font-size: 13.5px; line-height: 1.9; color: var(--text-gray);
+  word-break: keep-all;
+}
+.board-row { margin-top: 8px; }
+.board-role {
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  color: var(--terracotta); margin-bottom: 2px;
+}
+.board-desc {
+  font-size: 14.5px; line-height: 1.8; color: var(--text-black);
+}
+
+/* ── QR · 후원 계좌 ── */
+.acct-row {
+  display: flex; gap: 14px; padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14.5px; line-height: 1.7;
+}
+.acct-row span:first-child {
+  flex-shrink: 0; width: 72px;
+  font-weight: 700; color: var(--forest-700);
+}
+body.dark-mode .acct-row span:first-child { color: var(--sage); }
+.acct-row span:last-child { color: var(--text-black); }
+body.dark-mode .acct-row span:last-child { color: #ECEEE0; }
+
+/* ── 닫는 말 ── */
+.closing-section { padding: 20px 28px 36px; text-align: center; }
+.closing-verse {
+  font-family: 'Noto Serif KR'; font-size: 17px; font-weight: 700;
+  line-height: 1.8; color: var(--forest-900); margin-bottom: 12px;
+}
+body.dark-mode .closing-verse { color: #ECEEE0; }
+
+/* ── 푸터 ── */
+.footer-box {
+  background: linear-gradient(180deg, #EEF0E2, #E3E6D2);
+  padding: 36px 28px 28px;
+}
+body.dark-mode .footer-box { background: var(--footer-gray); }
+.footer-mark {
+  font-family: 'Noto Serif KR'; font-size: 15px; font-weight: 700;
+  color: var(--forest-900); margin-bottom: 14px;
+}
+body.dark-mode .footer-mark { color: #ECEEE0; }
+.footer-info { font-size: 13px; line-height: 1.9; color: var(--text-gray); }
+.bottom-bar {
+  background: var(--forest-900); color: rgba(255,255,255,0.7);
+  padding: 18px 28px; font-size: 12px; text-align: center;
+  letter-spacing: 0.5px; line-height: 1.8;
+}
+
+/* ── 의견 폼 ── */
+.opinion-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.opinion-input, .opinion-textarea {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: var(--text-black);
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 8px;
+  padding: 12px 14px; outline: none;
+}
+.opinion-input:focus, .opinion-textarea:focus { border-color: var(--forest-line); }
+.opinion-textarea { resize: vertical; line-height: 1.6; }
+.opinion-submit {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 14.5px; font-weight: 700;
+  color: var(--white); background: var(--forest-900); border: none; border-radius: 8px;
+  padding: 13px; cursor: pointer; letter-spacing: 0.3px;
+}
+.opinion-submit:hover { background: var(--forest-700); }
+body.dark-mode .opinion-submit { color: #fff; }
+.opinion-status { font-size: 13px; color: var(--terracotta); min-height: 16px; }
+.opinion-list { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+.opinion-item { background: var(--sage-light); border-radius: 8px; padding: 16px 18px; }
+.opinion-item-content { font-size: 15px; line-height: 1.75; color: var(--text-black); white-space: pre-wrap; }
+.opinion-item-meta { font-size: 12.5px; color: var(--text-gray); margin-top: 8px; }
+.opinion-empty { font-size: 14px; color: var(--text-gray); text-align: center; padding: 12px 0; }
+.opinion-item-meta .reply-toggle { margin-left: 10px; padding: 2px 10px; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--forest-700); background: transparent; border: 1px solid var(--border-light); border-radius: 999px; cursor: pointer; }
+.opinion-item-meta .reply-toggle:hover { background: var(--forest-700); color: #fff; border-color: var(--forest-700); }
+.reply-list { margin: 12px 0 0 14px; padding-left: 14px; border-left: 2px solid var(--sage); display: flex; flex-direction: column; gap: 10px; }
+.reply-item { padding: 10px 12px; background: var(--sage-light); border-radius: 4px; }
+.reply-item .opinion-item-content { font-size: 14px; }
+.reply-form { margin: 12px 0 2px 14px; display: flex; flex-direction: column; gap: 8px; }
+.reply-form[hidden] { display: none; }
+.opinion-item-meta .delete-btn { margin-left: 8px; padding: 2px 10px; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-gray); background: transparent; border: 1px solid var(--border-light); border-radius: 999px; cursor: pointer; }
+.opinion-item-meta .delete-btn:hover { background: #a8552b; color: #fff; border-color: #a8552b; }
+
+/* ── TTS ── */
+.tts-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 7px 16px;
+  background: var(--sage-light); border: 1px solid var(--sage);
+  border-radius: 999px; cursor: pointer;
+  font-family: 'Noto Sans KR'; font-size: 13px; font-weight: 600; color: var(--forest-900);
+  transition: background 0.15s;
+}
+.tts-btn:hover { background: var(--sage); }
+.tts-btn.playing { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+.tts-btn .tts-icon { font-size: 14px; }
+body.dark-mode .tts-btn:not(.playing) { color: #ECEEE0; }
+.tts-rate {
+  margin-top: 14px; margin-left: 6px;
+  padding: 7px 10px; border-radius: 999px;
+  border: 1px solid var(--sage); background: var(--white);
+  font-family: 'Noto Sans KR'; font-size: 12.5px; font-weight: 600; color: var(--forest-900);
+  cursor: pointer;
+}
+body.dark-mode .tts-rate { color: #ECEEE0; }
+
+/* ── 플로팅 컨트롤 ── */
+.read-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--terracotta); z-index: 900; transition: width 0.05s linear;
+}
+.float-controls {
+  position: fixed; right: 16px; bottom: 16px; z-index: 500;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.float-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--forest-900); color: var(--white);
+  border: none; box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Sans KR'; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+}
+body.dark-mode .float-btn { background: var(--terracotta); }
+.font-controls {
+  display: flex; flex-direction: column; background: var(--forest-900);
+  border-radius: 22px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+body.dark-mode .font-controls { background: var(--terracotta); }
+.font-controls .float-btn { box-shadow: none; border-radius: 0; }
+.font-controls .float-btn + .float-btn { border-top: 1px solid rgba(255,255,255,0.2); }
+.ctrl-toggle { display: none; font-size: 13px; }
+.top-btn {
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.top-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ── 라이트박스 ── */
+.photo-grid img, .photo-single img { cursor: zoom-in; }
+.photo-grid img, .photo-single img {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.photo-grid img.in-view, .photo-single img.in-view {
+  opacity: 1; transform: translateY(0);
+}
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(45,52,22,0.9);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox-overlay.show { display: flex; }
+.lightbox-overlay img { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.lightbox-close {
+  position: absolute; top: 20px; right: 24px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--white); color: var(--forest-900);
+  border: none; font-size: 20px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+/* ── 지난 호 보기 ── */
+.past-issues {
+  margin: 26px 28px 0; padding: 14px 20px 6px;
+  background: linear-gradient(135deg, #DDE4BC 0%, #EEF1DA 100%);
+  border: 1px solid #BFC995; border-left: 5px solid var(--forest-700);
+  border-radius: 4px; box-shadow: 0 4px 12px rgba(63,74,34,0.14);
+}
+body.dark-mode .past-issues { background: var(--sage-light); border-color: var(--border-light); border-left-color: var(--forest-line); box-shadow: none; }
+.pi-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.pi-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 3px; color: #9A3C10; }
+body.dark-mode .pi-kicker { color: #F2A06B; }
+.pi-heading { font-family: 'Noto Serif KR'; font-size: 17px; font-weight: 700; color: var(--forest-900); word-break: keep-all; }
+body.dark-mode .pi-heading { color: #ECEEE0; }
+.pi-list { list-style: none; }
+.pi-list li + li { border-top: 1px solid #BFC995; }
+body.dark-mode .pi-list li + li { border-top-color: var(--border-light); }
+.pi-item {
+  display: flex; align-items: center; gap: 13px; padding: 10px 2px;
+  border-radius: 6px; text-decoration: none; color: inherit; transition: background 0.2s;
+}
+.pi-item:hover { background: rgba(63,74,34,0.09); }
+body.dark-mode .pi-item:hover { background: rgba(255,255,255,0.05); }
+.pi-no { flex-shrink: 0; display: block; width: 70px; height: 40px; filter: drop-shadow(0 2px 3px rgba(47,58,24,0.28)); }
+.pi-no text { font-family: 'Noto Serif KR', serif; font-weight: 700; fill: #fff; }
+.pi-no .pi-ho { font-family: 'Noto Sans KR', sans-serif; font-weight: 500; fill: #DCE2C0; }
+.pi-text { flex: 1; min-width: 0; }
+.pi-text strong { display: block; font-family: 'Noto Serif KR'; font-size: 15.5px; font-weight: 700; color: var(--forest-900); word-break: keep-all; }
+body.dark-mode .pi-text strong { color: #ECEEE0; }
+.pi-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--text-gray); word-break: keep-all; }
+.pi-arrow { flex-shrink: 0; color: var(--terracotta); font-size: 18px; transition: transform 0.2s; }
+body.dark-mode .pi-arrow { color: #F2A06B; }
+.pi-item:hover .pi-arrow { transform: translateX(4px); }
+
+/* ── 반응형 ── */
+@media (max-width: 640px) {
+  .float-btn { width: 40px; height: 40px; }
+  .float-controls .ctrl-toggle { display: flex; }
+  .float-controls:not(.open) #shareBtn,
+  .float-controls:not(.open) #darkBtn,
+  .float-controls:not(.open) .font-controls { display: none; }
+  .hero { padding: 44px 16px 36px; }
+  .hero-title { font-size: 38px; }
+  .article, .body-copy, .index-box, .timeline-section, .donor-section { padding-left: 16px; padding-right: 16px; }
+  .body-copy p.body-text { padding-left: 0; padding-right: 0; }
+  .pullquote { margin-left: 16px; margin-right: 16px; }
+  .ornament-divider { padding-left: 16px; padding-right: 16px; }
+  .article-title { font-size: 22px; }
+  .drop-cap { font-size: 44px; }
+  .tl-row { flex-direction: column; gap: 4px; }
+  .tl-year { width: auto; }
+  .footer-box, .bottom-bar { padding-left: 16px; padding-right: 16px; }
+  .past-issues { margin-left: 16px; margin-right: 16px; padding: 13px 14px 5px; }
+  .closing-section { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ── 인쇄 ── */
+@media print {
+  body.dark-mode { background: #fff !important; color: #1f2314 !important; }
+  .float-controls, .read-progress, .lightbox-overlay, .index-tabs, .tts-btn, .tts-rate, .index-box .index-arrow { display: none !important; }
+  body { padding-bottom: 0 !important; padding-top: 0 !important; }
+  .email-wrap { box-shadow: none !important; max-width: 100% !important; }
+  a[href]::after { content: ""; }
+  .photo-grid img, .photo-single img { opacity: 1 !important; transform: none !important; }
+  .article-title, .article-num { opacity: 1 !important; transform: none !important; }
+  .article, .body-copy, p.body-text { page-break-inside: avoid; }
 }
 </style>
 </head>
 <body>
 
-<!-- COVER -->
-<div class="cover">
-  <div class="snowflakes" aria-hidden="true">
-    <span class="snowflake" style="left:10%;animation-duration:8s;font-size:1em">❄</span>
-    <span class="snowflake" style="left:25%;animation-duration:12s;font-size:1.5em;animation-delay:2s">❅</span>
-    <span class="snowflake" style="left:50%;animation-duration:10s;font-size:0.8em;animation-delay:4s">❆</span>
-    <span class="snowflake" style="left:75%;animation-duration:9s;font-size:1.2em;animation-delay:1s">❄</span>
-    <span class="snowflake" style="left:90%;animation-duration:11s;font-size:1em;animation-delay:3s">❅</span>
-  </div>
-  <div class="cover-org">사단법인 참된평화를만드는사람들 · PEACEMAKE</div>
-  <div class="cover-title">평화세상</div>
-  <div class="cover-issue">통권 제177호 · 2026. 11-12.</div>
-  <div class="cover-xmas">🎄 ✦ 🕯️</div>
-  <div class="cover-verse">
-    "평화를 위하여 일하는 사람은 행복하다.<br>
-    그들은 하나님의 자녀가 될 것이다!"<br>
-    — 마태복음 5:9
-  </div>
+<div class="index-tabs">
+  <a class="index-tab index-tab--01" href="#article-01"><span><span class="roman">Ⅰ</span>여는 글</span></a>
+  <a class="index-tab index-tab--02" href="#article-02"><span><span class="roman">Ⅱ</span>감사 편지</span></a>
+  <a class="index-tab index-tab--03" href="#article-03"><span><span class="roman">Ⅲ</span>평화기행</span></a>
+  <a class="index-tab index-tab--04" href="#article-04"><span><span class="roman">Ⅳ</span>법인 소식</span></a>
+  <a class="index-tab index-tab--05" href="#article-05"><span><span class="roman">Ⅴ</span>평화를 찾아서</span></a>
+  <a class="index-tab index-tab--06" href="#article-06"><span><span class="roman">Ⅵ</span>평화교실</span></a>
+  <a class="index-tab index-tab--07" href="#article-07"><span><span class="roman">Ⅶ</span>후원 감사</span></a>
+  <a class="index-tab index-tab--08" href="#article-08"><span><span class="roman">✦</span>후원 안내</span></a>
 </div>
 
-<!-- TOC -->
-<nav class="toc">
-  <div class="toc-title">🌿 목차</div>
-  <ol>
-    <li><a href="#opening">소식지를 열며 — 우리가 걸어온 길, 우리가 걸어갈 길</a></li>
-    <li><a href="#letter">이사장의 감사 편지 — 여러분의 마음이 우리의 힘입니다</a></li>
-    <li><a href="#kazakhstan">카자흐스탄 평화기행을 다녀와서</a></li>
-    <li><a href="#news">법인 소식</a></li>
-    <li><a href="#peace">평화를 찾아서</a></li>
-    <li><a href="#classroom">평화교실 — 기억은 국경을 넘는다!</a></li>
-    <li><a href="#donors">후원 감사 · 법인이사</a></li>
-    <li><a href="#support">후원 안내</a></li>
-  </ol>
-</nav>
+<div class="email-wrap">
 
-<!-- 1. 소식지를 열며 -->
-<section id="opening">
-  <h2>🕊️ 소식지를 열며</h2>
-  <h3>우리가 걸어온 길, 우리가 걸어갈 길</h3>
-  <p class="author">김주용 목사 | 사무총장</p>
-  <p>올해를 돌아보며 감사의 마음을 전합니다.</p>
-  <p>지난 한 해 동안 법인은 평화교실, 평화기행, 대림절 묵상집 발간, 고려인 석탄 나눔과 장학사업 등을 이어왔습니다. 특별히 올해에는 카자흐스탄 평화기행을 통해 고려인 동포들의 삶을 직접 만날 수 있었고, 김동우 작가님을 모셔서 국외 독립운동 사적지를 기록하는 작업에 대한 깊은 이야기를 나눌 수 있었습니다.</p>
-  <p>돌아보면 하나하나의 사역이 여러분의 기도와 후원이 아니었다면 불가능했을 일들이었습니다. 늘 함께해 주시는 여러분께 진심으로 감사드립니다.</p>
-  <p>새해에도 한인 디아스포라를 위한 나눔과 연대, 평화를 만들어가는 연구와 교육, 그리고 한국교회가 평화의 사역에 함께할 수 있도록 돕는 일을 계속 이어가겠습니다.</p>
-  <div class="quote-block">
-    평화를 만들어 가는 일은 혼자서 할 수 없는 일입니다.<br>
-    함께 걸어가는 한 걸음 한 걸음이 모여 길이 됩니다.
-  </div>
-  <p>성탄의 기쁨과 새해의 소망이 여러분의 가정에 가득하기를 기도합니다.</p>
-</section>
-
-<div class="divider divider-xmas">🎄 · ✦ · 🎄</div>
-
-<!-- 2. 이사장의 감사 편지 -->
-<section id="letter">
-  <h2>✉️ 이사장의 감사 편지</h2>
-  <h3>여러분의 마음이 우리의 힘입니다</h3>
-  <p class="author">이은태 목사 | 이사장</p>
-  <p>사랑하는 후원자 여러분, 평화와 은혜가 함께하시길 기도합니다.</p>
-  <p>올해도 변함없이 법인의 사역에 함께해 주셔서 깊이 감사드립니다. 여러분의 기도와 후원이 없었다면 카자흐스탄 고려인 동포들에게 석탄을 보내는 일도, 독립운동가 후손들에게 장학금을 전하는 일도, 평화기행과 평화교실을 운영하는 일도 가능하지 않았을 것입니다.</p>
-  <p>저는 법인의 이사장으로서 여러분이 보내주시는 한 분 한 분의 마음이 고스란히 현장에 전해지고 있음을 말씀드리고 싶습니다. 먼 이국땅에서 추운 겨울을 보내는 고려인 어르신들의 집에 석탄이 도착할 때, 장학금을 받은 학생이 "감사합니다"라고 인사할 때, 그 순간 여러분의 마음이 함께 전해지는 것입니다.</p>
-  <p>새해에도 작지만 의미 있는 걸음을 함께 걸어가길 소망합니다. 여러분의 가정에 하나님의 평화와 기쁨이 넘치기를 기도합니다.</p>
-  <div class="quote-block">
-    여러분의 마음 하나하나가 모여 평화의 길이 됩니다.<br>
-    감사합니다. 그리고 사랑합니다.
-  </div>
-</section>
-
-<div class="holly" aria-hidden="true">🌟 · · · 🌟</div>
-
-<!-- 3. 카자흐스탄 평화기행 -->
-<section id="kazakhstan">
-  <h2>🌏 카자흐스탄 평화기행을 다녀와서</h2>
-  <h3>"우리의 여정은 끝났지만, 우리의 기억은 이제 시작되었습니다."</h3>
-  <p class="author">소재웅 목사 (훈훈책방 대표)</p>
-  <p>카자흐스탄 평화기행이라는 이름 아래, 우리 일행은 알마티와 우슈토베를 중심으로 고려인 동포들의 삶과 역사를 만나는 여정을 시작했다. 고려인 역사 기념관에서 박희진 선교사님의 안내를 받으며 강제이주의 역사를 배웠고, 오랜 세월이 지나도 자신들의 뿌리를 기억하며 살아가는 고려인 동포들을 만났다.</p>
-  <div class="img-placeholder"><span class="icon">📷</span>고려인 기념관에서 설명 중인 박희진 선교사님 ▲</div>
-  <p>우슈토베에서는 고려인 1세대들이 강제이주 당시 머물렀던 토굴 터를 찾아갔다. 1937년, 연해주에서 열차에 실려 온 사람들이 아무것도 없는 벌판에 내려 가장 먼저 한 일은 땅을 파서 살 곳을 만드는 것이었다. 한겨울의 추위를 토굴 속에서 견뎌야 했던 그들의 삶 앞에서 우리 일행은 한동안 말을 잇지 못했다.</p>
-  <div class="img-placeholder"><span class="icon">📷</span>유독 오래 머물렀던, 어느 고려인의 무덤 ▲</div>
-  <p>공동묘지를 방문했을 때, 오래된 무덤들 사이에서 한글이 새겨진 묘비를 발견했다. 이국땅에서 삶을 마감한 사람들이 묘비에 한글로 자신의 이름을 남겼다는 것. 그것은 우리의 역사가 그 먼 곳에까지 흩어져 있다는 사실을 조용히, 그러나 분명하게 말해 주고 있었다.</p>
-  <p>고려문화원에서는 고려인 사회의 현재를 만나는 시간을 가졌다. 고려인 사회에서 발행하는 한인일보를 만들고 있는 분들, 한국어 교육에 힘쓰는 분들, 고려인들의 역사를 기록하고 보존하려는 분들과 이야기를 나누었다.</p>
-  <div class="img-placeholder"><span class="icon">📷</span>고려문화원에서 양질의 대화를 마치고 ▲</div>
-  <div class="quote-block">
-    우리의 여정은 끝났지만 우리의 기억은 이제 시작되었습니다.<br>
-    잊지 않겠다는 약속이 연대의 첫걸음이 됩니다.
-  </div>
-</section>
-
-<div class="divider">· · · ✦ · · ·</div>
-
-<!-- 4. 법인 소식 -->
-<section id="news">
-  <h2>📋 법인 소식</h2>
-  <div class="timeline">
-    <div class="timeline-item"><span class="timeline-date">9. 2.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (1) 세례</span></div>
-    <div class="timeline-item"><span class="timeline-date">9. 23.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (2) 성찬</span></div>
-    <div class="timeline-item"><span class="timeline-date">10. 7.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 김동우 작가 초청 북토크 "기억은 국경을 넘는다!"</span></div>
-    <div class="timeline-item"><span class="timeline-date">10. 7.</span><span class="timeline-dot"></span><span class="timeline-text">법인이사회 — 카자흐스탄 평화기행 보고 외</span></div>
-    <div class="timeline-item"><span class="timeline-date">10. 28.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (1)</span></div>
-    <div class="timeline-item"><span class="timeline-date">11. 4.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (2)</span></div>
-    <div class="timeline-item"><span class="timeline-date">11. 18.</span><span class="timeline-dot"></span><span class="timeline-text">화요 평화교실 — 한민족 디아스포라 목회 (3)</span></div>
-    <div class="timeline-item"><span class="timeline-date">11. 25.</span><span class="timeline-dot"></span><span class="timeline-text">카자흐스탄 고려인 석탄 나눔 사업</span></div>
-    <div class="timeline-item"><span class="timeline-date">12. 1.</span><span class="timeline-dot"></span><span class="timeline-text">대림절 묵상집 발간 및 배포</span></div>
-  </div>
-</section>
-
-<div class="divider divider-xmas">❄ · ✦ · ❄</div>
-
-<!-- 5. 평화를 찾아서 -->
-<section id="peace">
-  <h2>🧭 평화를 찾아서</h2>
-  <p class="author">나선진 | 배낭여행 작가</p>
-  <p>카자흐스탄 평화기행에 참여하기 전, 나는 이미 중앙아시아를 여행한 적이 있었다. 그때의 여행은 혼자였고 목적지도 정해져 있지 않았다. 차른 계곡의 웅장한 절벽 앞에 섰을 때, 망기스타우 사막에서 끝없이 펼쳐진 모래를 바라보았을 때, 나는 자연 앞에서 사람이 얼마나 작은 존재인지를 깨달았다.</p>
-  <div class="img-placeholder"><span class="icon">🏔️</span>차른 계곡(협곡) · 망기스타우 사막 ▲</div>
-  <p>파미르 고원에서 만난 목동들은 해발 4,000m가 넘는 곳에서 소와 양을 돌보며 살고 있었다. 전기도 수도도 없는 곳이었지만 그들의 표정에는 평화가 있었다. 적은 것으로도 충분한 삶. 나는 그곳에서 평화라는 것이 무엇인지 처음으로 생각하게 되었다.</p>
-  <p>이후 나는 세계 곳곳을 여행하며 사람들의 삶 속에서 평화의 의미를 찾으려 했다. 인도 갠지스강의 화장터에서 삶과 죽음의 경계를 보았고, 남수단에서는 내전의 상흔 속에서도 아이들이 웃으며 뛰어노는 모습을 만났다.</p>
-  <div class="quote-block">
-    평화는 거창한 것이 아니었다. 돌아올 수 있는 집이 있고, 기다려 주는 사람이 있으며, 내일을 걱정하지 않아도 되는 하루. 그것이 평화였다.
-  </div>
-  <p>카자흐스탄에서 고려인 동포들을 만났을 때, 나는 여행 작가로서가 아니라 같은 뿌리를 가진 한 사람으로서 그들의 이야기에 귀를 기울였다. 강제이주의 역사를 처음 가까이에서 들었고, 그들이 이국땅에서 어떻게 살아왔는지를 알게 되었다. 나의 여행이 단순한 풍경 감상을 넘어 사람들의 이야기를 듣고 기억하는 일이 될 수 있음을 깨달았다.</p>
-</section>
-
-<div class="holly" aria-hidden="true">🎄 ✦ 🎄</div>
-
-<!-- 6. 평화교실 -->
-<section id="classroom">
-  <h2>📖 평화교실</h2>
-  <h3>"기억은 국경을 넘는다!" — 김동우 작가 초청 북토크</h3>
-  <p class="author">정리: 김주용 사무총장</p>
-  <div class="card">
-    <p>2026년 10월 화요 평화교실에서는 사진작가 김동우 씨를 초청하여 북토크를 진행했습니다. 김동우 작가는 20여 년간 세계 각지의 한인 디아스포라와 국외 독립운동 사적지를 사진으로 기록해 온 인물로, 최근 『뭉우리돌의 광야 — 중앙아시아 고려인의 발자취를 찾아서』를 출간했습니다.</p>
-  </div>
-  <p class="classroom-sub">Ⅰ. 프롤로그 — 경계에 선 사진가</p>
-  <p>작가는 자신을 사진가와 작가 사이에 선 사람으로 소개했다. 처음에는 사진 작업으로 시작했지만 현장의 이야기를 사진만으로 전달하기에는 한계가 있었다. 그래서 사진과 글을 함께 쓰는 작가로서의 길을 걷게 되었다. 이번 책 『뭉우리돌의 광야』는 사진집이자 글로 쓴 기록이기도 하다.</p>
-  <p class="classroom-sub">Ⅱ. '뭉우리돌을 찾아서' 프로젝트</p>
-  <p>작가는 2000년대 초반부터 국외 독립운동 사적지를 찾아다니기 시작했다. '뭉우리돌을 찾아서' 프로젝트는 세계 곳곳에 흩어져 있는 한인 독립운동의 흔적을 기록하는 작업이다. '뭉우리돌'은 여러 개의 돌이 모여 하나의 큰 바위를 이루는 돌을 뜻하며, 흩어져 있는 독립운동의 역사를 하나로 연결하고자 하는 의미를 담고 있다.</p>
-  <p class="classroom-sub">Ⅲ. 인도에서 발견한 한인 독립운동의 흔적</p>
-  <p>작가는 인도에서 대한민국 임시정부의 승인을 받았던 한인 사회의 흔적을 찾아갔다. 당시 인도에 거주하던 한인들이 독립운동 자금을 모으고 임시정부에 보냈던 역사가 있었다. 작가는 인도 각지를 돌아다니며 한인들이 거주했던 장소와 관련 자료를 찾아냈다.</p>
-  <p class="classroom-sub">Ⅳ. 하와이의 한인 이민사</p>
-  <p>작가는 하와이의 한인 이민사를 사진으로 기록했다. 1903년 첫 이민부터 사탕수수 농장에서 노동하며 독립운동 자금을 모았던 한인들의 이야기. 하와이에는 대한인국민회 하와이지방총회를 비롯한 여러 독립운동 관련 유적이 남아 있다.</p>
-  <p class="classroom-sub">Ⅴ. 무덤이 말해 주는 역사</p>
-  <p>작가는 국외 각지에서 발견한 한인들의 무덤을 보여주었다. 이국땅에 묻힌 사람들의 묘비에는 한글로 이름이 새겨져 있었다. 고향으로 돌아가지 못하고 머나먼 땅에서 삶을 마감한 사람들. 그들의 무덤은 역사책에 기록되지 않은 이야기를 조용히 전하고 있었다.</p>
-  <p class="classroom-sub">Ⅵ. 미국 본토와 쿠바의 한인들</p>
-  <p>미국 본토에서도 한인 독립운동의 흔적이 남아 있다. 샌프란시스코와 로스앤젤레스를 중심으로 활동했던 독립운동가들의 사적지를 찾아다녔다. 멕시코 에네켄 농장을 거쳐 쿠바로 이주한 한인들의 이야기도 담겼다. 그들은 멀리 떨어진 카리브해의 섬에서도 독립운동 자금을 모으고 보냈다.</p>
-  <p class="classroom-sub">Ⅶ. 고려인 강제이주의 역사</p>
-  <p>1937년, 소련 극동 지역에 살던 고려인들이 중앙아시아로 강제이주 당했다. 약 17만 명의 사람들이 화물열차에 실려 한 달 넘는 여정 끝에 카자흐스탄과 우즈베키스탄의 황무지에 내려졌다. 작가는 그 열차의 경로를 따라가며 고려인들이 어떤 환경에서 새 삶을 시작했는지를 기록했다.</p>
-  <p class="classroom-sub">Ⅷ. 잊힌 이름을 찾아 다시 세우다</p>
-  <p>작가는 홍범도 장군의 이야기를 기록한 고려극장의 극작가 태장춘의 무덤을 찾아 나섰다. 오랜 조사 끝에 우슈토베 공동묘지에서 그의 묘비를 발견했다. 작가는 SNS를 통해 사람들에게 알리고 함께 힘을 모아 새로운 묘비를 세웠다. 잊혀 있던 한 사람의 이름을 다시 세우는 일에 여러 사람이 참여한 것이다.</p>
-  <p class="classroom-sub">Ⅸ. 고려인의 일상과 문화를 기록하다</p>
-  <p>작가의 작업은 독립운동 사적지에만 머물지 않는다. 고려인들이 직접 그림을 그려 만들었던 종이 화투, 고려극장의 배우 김진의 무덤에 새겨진 춘향전의 한 구절 — "떠나더라도 아주 떠나는 것이 아니며, 떠났다고 해서 잊는 것은 아니라는" 의미의 글. 작가는 그 문구가 고려인들이 고향의 우리에게 전하는 이야기처럼 느껴졌다고 했다.</p>
-  <p class="classroom-sub">Ⅹ–Ⅻ. 작가와의 대화, 그리고 기억의 의미</p>
-  <p>강연 후 참석자들과의 대화에서는 사진가에게 빛의 의미, 디아스포라의 풍경, 기록자가 느끼는 무력감, 기억의 연대, 고려인과 조선족의 언어와 정체성에 이르기까지 깊은 이야기가 이어졌다.</p>
-  <p>작가는 무력감에도 불구하고 이 작업을 계속하는 이유에 대해 "아무도 찾아오지 않는 장소들, 돌보는 사람이 없는 무덤들의 외로움을 외면할 수 없었다"고 말했다. 70~80대가 되어서도 한 가지 작업을 꾸준히 이어온 사람으로 기억되고 싶다고 했다.</p>
-  <div class="card card-xmas">
-    <p>마지막 영상에서 작가는 중국 깊은 산속 동굴에서 발견한 태극기와 '대한독립' 글자, 네 사람의 이름을 보여주었다. 사람의 발길이 닿기 어려운 곳에서도 나라의 독립을 염원했던 사람들. 오랜 세월이 흐른 뒤 그들의 흔적을 찾아온 한 사람의 사진가. 그 만남을 통해 잊혀 가던 역사는 다시 오늘을 살아가는 우리에게 다가왔다.</p>
-  </div>
-  <div class="quote-block">
-    기억은 국경을 넘는다. 그리고 그 기억이 우리의 연대와 실천으로 이어질 때, 평화 또한 국경을 넘어 확장될 수 있을 것이다.
-  </div>
-</section>
-
-<div class="divider divider-xmas">🌟 · 🎄 · 🌟</div>
-
-<!-- 7. 후원 감사 · 법인이사 -->
-<section id="donors">
-  <h2>🙏 후원 감사</h2>
-  <p><strong>사단법인 참된 평화를 만드는 사람들을 후원해 주셔서 고맙습니다.</strong></p>
-  <p style="font-size:0.9em; color:var(--muted);">(2026년 3월 후원해 주신 개인과 교회 명단)</p>
-
-  <h4>법인이사</h4>
-  <p style="font-size:0.88em;">이은태 목사(이사장, 제광교회 원로목사), 이근복 목사(한국기독교목회지원네트워크 원장), 임규일 목사(만성교회 은퇴목사), 임대식 목사(평화교회 원로목사), 고현영 목사(수송교회), 김종언 목사(황지교회), 홍인식 목사(스페인개신교대학교 교수), 홍은해 목사(부평소망교회)</p>
-
-  <h4>후원이사 및 기관 회원</h4>
-  <div class="donor-grid">
-    <span>강내교회</span><span>낮은예수마을교회</span><span>등대선교회</span><span>만성교회</span>
-    <span>부평소망교회</span><span>부전교회</span><span>분당가나안교회</span><span>생명살림교회</span>
-    <span>서귀포교회</span><span>수원성교회</span><span>새빛교회</span><span>제주 행복한 집</span>
-    <span>오륙선교회</span><span>운천제일교회</span><span>울산교회</span><span>의정부동부교회</span>
-    <span>제광교회</span><span>제주한림교회</span><span>참좋은우리교회</span><span>포항양학교회</span>
-    <span>파평교회</span><span>평화교회(김재욱)</span><span>평화교회(김주용)</span><span>황지교회 여전도회</span>
-    <span>필그림선교교회(미국)</span><span>만남의교회(미국)</span>
+  <div class="hero">
+    <div class="hero-brand">PEACE WORLD NEWSLETTER</div>
+    <div class="hero-title">평화세상</div>
+    <div class="hero-badge"><span class="dot"></span>통권 177호 · 2026. 11-12.</div>
+    <div class="hero-star">✦ ✦ ✦</div>
+    <div class="hero-xmas">"평화를 위하여 일하는 사람은 행복하다.<br>그들은 하나님의 자녀가 될 것이다!"<br>— 마태복음 5:9</div>
   </div>
 
-  <h4>개인/기업 회원</h4>
-  <div class="donor-grid">
-    <span>구자남</span><span>권수옥</span><span>김석주</span><span>김영미</span><span>김정순</span>
-    <span>김충호</span><span>김혜란</span><span>배순옥</span><span>변금숙</span><span>신계화</span>
-    <span>안홍철</span><span>이고은</span><span>이명신</span><span>장신애</span><span>전은희</span>
-    <span>정정훈</span><span>정진구</span><span>조영부</span><span>최상남</span><span>최성숙</span>
-    <span>최종우</span><span>한덕수</span><span>홍성심</span><span>홍정옥</span><span>황선탁</span>
-    <span>(주)애드스틸</span><span>(주)시터피아</span>
+  <div class="index-box">
+    <div class="index-label">이번 호 목차</div>
+    <ul class="index-list">
+      <li><a href="#article-01"><span class="index-num">01</span><span class="index-text"><span class="index-title">우리가 걸어온 길, 우리가 걸어갈 길</span><span class="index-sub">《평화세상》을 열며 · 김주용 사무총장</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-02"><span class="index-num">02</span><span class="index-text"><span class="index-title">여러분의 마음이 우리의 힘입니다</span><span class="index-sub">이사장의 감사 편지 · 이은태 이사장</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-03"><span class="index-num">03</span><span class="index-text"><span class="index-title">카자흐스탄 평화기행을 다녀와서</span><span class="index-sub">소재웅 목사 · 훈훈책방 대표</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-04"><span class="index-num">04</span><span class="index-text"><span class="index-title">법인 소식</span><span class="index-sub">2026년 9월–12월 주요 일정</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-05"><span class="index-num">05</span><span class="index-text"><span class="index-title">평화를 찾아서</span><span class="index-sub">나선진 · 배낭여행 작가</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-06"><span class="index-num">06</span><span class="index-text"><span class="index-title">평화교실 — 기억은 국경을 넘는다!</span><span class="index-sub">김동우 작가 초청 북토크 · 정리 김주용 사무총장</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-07"><span class="index-num">07</span><span class="index-text"><span class="index-title">후원해 주셔서 감사합니다</span><span class="index-sub">후원자 명단 및 함께 하는 사람들</span></span><span class="index-arrow">→</span></a></li>
+      <li><a href="#article-08"><span class="index-num alt">✦</span><span class="index-text"><span class="index-title">후원 안내 · 지난 호 보기</span><span class="index-sub">평화를 함께 만들어 가는 길</span></span><span class="index-arrow">→</span></a></li>
+    </ul>
   </div>
 
-  <h4>CMS 자동이체 정기회원</h4>
-  <div class="donor-grid" style="font-size:0.8em;">
-    <span>강경민</span><span>강길종</span><span>강수연</span><span>강성민</span><span>강익수</span>
-    <span>고대현</span><span>고현</span><span>고은희</span><span>고연자</span><span>고인숙</span>
-    <span>김경종</span><span>김경원</span><span>김광정</span><span>김미자</span><span>김동미</span>
-    <span>김동옥</span><span>김명신</span><span>김민탁</span><span>김병철</span><span>김복희</span>
-    <span>김봉민</span><span>김삼곤</span><span>김상순</span><span>김석련</span><span>김성식</span>
-    <span>김수경</span><span>김응희</span><span>김영실</span><span>김용진</span><span>김은희</span>
-    <span>김예선</span><span>김진심</span><span>김정옥</span><span>김재숙</span><span>김호남</span>
-    <span>김형숙</span><span>김태희</span><span>모연섭</span><span>문지혜</span><span>박금미</span>
-    <span>박명자</span><span>박성훈</span><span>박영심</span><span>박정주</span><span>박원하</span>
-    <span>박종대</span><span>박지현</span><span>박찬임</span><span>박희경</span><span>부혜영</span>
-    <span>소현정</span><span>송복임</span><span>신성조</span><span>신성은</span><span>신재필</span>
-    <span>안갑식</span><span>안성기</span><span>양광신</span><span>양선화</span><span>양옥희</span>
-    <span>양유진</span><span>엄진용</span><span>오성철</span><span>오웅진</span><span>오치덕</span>
-    <span>유인순</span><span>유희석</span><span>윤미경</span><span>윤성실</span><span>윤무진</span>
-    <span>이남희</span><span>이도숙</span><span>이미숙</span><span>이선경</span><span>이성덕</span>
-    <span>이성철</span><span>이승우</span><span>이은성</span><span>이화자</span><span>이혜린</span>
-    <span>이혜은</span><span>전유진</span><span>전은순</span><span>정순자</span><span>정연희</span>
-    <span>조영랑</span><span>진민경</span><span>진영순</span><span>주혜주</span><span>최인덕</span>
-    <span>허종윤</span><span>한정훈</span><span>한현지</span><span>현혜경</span><span>홍금희</span>
-    <span>홍동희</span><span>홍은실</span><span>홍인선</span><span>황철희</span><span>황희영</span>
-  </div>
-  <p style="font-size:0.8em; color:var(--muted);">* 명단 누락 및 잘못 기재된 경우 연락 주시기 바랍니다.</p>
 
-  <h4>함께 하는 사람들</h4>
-  <div class="board-section">
-    <p class="board-role">이사장</p>
-    <p class="board-names">이은태 (제주제광교회 원로목사)</p>
-    <p class="board-role">부이사장</p>
-    <p class="board-names">이근복 (한국기독교목회지원네트워크 원장) · 홍은해 (부평소망교회 담임목사)</p>
-    <p class="board-role">법인이사</p>
-    <p class="board-names">고현영 (수송교회) · 임광빈 (의주로교회) · 임규일 (만성교회 원로) · 임대식 (평화교회 원로) · 홍인식 (스페인개신교대학교 교수) · 김종언 (황지교회) · 홍상태 (생명살림교회)</p>
-    <p class="board-role">법인감사</p>
-    <p class="board-names">이대성 목사(사업) · 한정훈 공인회계사(회계)</p>
-    <p class="board-role">사무총장</p>
-    <p class="board-names">김주용 목사</p>
-    <p class="board-role">연구실장</p>
-    <p class="board-names">홍상태 목사</p>
-    <p class="board-role">사무간사</p>
-    <p class="board-names">김성국 목사</p>
-    <p class="board-role">법인연구원</p>
-    <p class="board-names">고현영 목사 · 이대성 목사 · 홍인식 목사</p>
-  </div>
-</section>
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
 
-<!-- 8. 후원 안내 -->
-<footer class="footer" id="support">
-  <h3>🕯️ 후원 안내 — 평화를 함께 만들어 가는 길</h3>
-  <p>평화를 위해 일하고 기도하는 일은 주님께서 기뻐하는 사역입니다. 사단법인 참된평화를만드는사람들은 세계 곳곳에 흩어져 살고 있는 동포들(한인 디아스포라)과 한국교회를 위해 평화를 만드는 사역을 하고 있습니다.</p>
-  <p><strong>🔹 북한 나눔사업</strong> — 라진-선봉 지역 쌀, 국수, 오리, 토끼 지원<br>
-  <strong>🔹 고려인 후원사업</strong> — 석탄 지원, 독립운동가 후손 장학금, 청소년 교류<br>
-  <strong>🔹 한국교회 사업</strong> — 평화교실, 설교준비 모임, 대림절·사순절 묵상집</p>
-  <p><strong>후원 방법</strong></p>
-  <p>● 정기후원 — 은행 계좌 자동이체<br>
-  ● 일시후원 — 누구나 언제든 참여 가능<br>
-  ● 물품후원 — 한인 디아스포라 이웃에게 필요한 물품 지원<br>
-  ● 자원봉사 — 우편 발송 작업 외</p>
-  <p><strong>후원계좌</strong></p>
-  <div class="bank-list">
-    <div class="bank-item">국민은행 008601-04-045572</div>
-    <div class="bank-item">우리은행 1005-301-334416</div>
-    <div class="bank-item">하나은행 630-006855-634</div>
-    <div class="bank-item">신한은행 100-024-463530</div>
-    <div class="bank-item">우체국 010793-01-006674</div>
-    <div class="bank-item">농협 027-01-518587</div>
+
+  <!-- ═══ 01. 소식지를 열며 ═══ -->
+  <div class="article" id="article-01">
+    <div class="article-head">
+      <div class="article-num">01</div>
+      <div class="article-heading">
+        <span class="section-label">《평화세상》을 열며</span>
+        <div class="article-title">우리가 걸어온 길,<br>우리가 걸어갈 길</div>
+        <div class="article-subtitle">평화세상 2026년 11·12월호 여는 글</div>
+        <div class="article-byline">김주용 사무총장</div>
+        <button class="tts-btn" data-article="article-01" onclick="toggleTTS('article-01', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
+        <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      </div>
+    </div>
   </div>
-  <p>예금주 / <strong>(사)참된평화를만드는사람들</strong></p>
-  <p style="margin-top:1.5em; opacity:0.7; font-size:0.82em;">
-    기부금영수증 — CMS 기부금영수증은 예금주 명의로 발급됩니다.<br>
-    우편발송을 원하시는 경우 법인으로 신청해 주시기 바랍니다.
-  </p>
-  <p style="margin-top:1.5em; text-align:center; font-size:0.85em;">
-    정기 후원자가 되시면: 소식지 우편 발송 · 기부금영수증 · 행사 참여 · 연말 후원기념품
-  </p>
-  <p style="margin-top:2em; text-align:center; font-size:0.8em; opacity:0.6;">
-    사단법인 참된평화를만드는사람들 · PEACEMAKE<br>
-    평화세상 통권 제177호 · 2026. 11-12.
-  </p>
-</footer>
+  <div class="body-copy">
+    <p class="body-text"><span class="drop-cap">올</span>해를 돌아보며 감사의 마음을 전합니다.</p>
+    <p class="body-text">지난 한 해 동안 법인은 평화교실, 평화기행, 대림절 묵상집 발간, 고려인 석탄 나눔과 장학사업 등을 이어왔습니다. 특별히 올해에는 카자흐스탄 평화기행을 통해 고려인 동포들의 삶을 직접 만날 수 있었고, 김동우 작가님을 모셔서 국외 독립운동 사적지를 기록하는 작업에 대한 깊은 이야기를 나눌 수 있었습니다.</p>
+    <p class="body-text">돌아보면 하나하나의 사역이 여러분의 기도와 후원이 아니었다면 불가능했을 일들이었습니다. 늘 함께해 주시는 여러분께 진심으로 감사드립니다.</p>
+    <p class="body-text">새해에도 한인 디아스포라를 위한 나눔과 연대, 평화를 만들어가는 연구와 교육, 그리고 한국교회가 평화의 사역에 함께할 수 있도록 돕는 일을 계속 이어가겠습니다.</p>
+    <div class="pullquote"><p>평화를 만들어 가는 일은 혼자서 할 수 없는 일입니다.<br>함께 걸어가는 한 걸음 한 걸음이 모여 길이 됩니다.</p></div>
+    <p class="body-text">성탄의 기쁨과 새해의 소망이 여러분의 가정에 가득하기를 기도합니다.</p>
+    <p class="body-text" style="text-align:right;color:var(--text-gray);margin-top:34px">2026년 11월<br>사단법인 참된평화를만드는사람들<br><strong style="color:var(--forest-900);font-size:18px">사무총장 김주용 목사</strong></p>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 02. 이사장의 감사 편지 ═══ -->
+  <div class="article" id="article-02">
+    <div class="article-head">
+      <div class="article-num">02</div>
+      <div class="article-heading">
+        <span class="section-label">이사장의 편지</span>
+        <div class="article-title">여러분의 마음이<br>우리의 힘입니다</div>
+        <div class="article-subtitle">이은태 이사장의 감사 편지</div>
+        <div class="article-byline">이은태 이사장</div>
+        <button class="tts-btn" data-article="article-02" onclick="toggleTTS('article-02', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
+        <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="body-copy">
+    <p class="body-text"><strong>사랑하는 후원자 여러분, 평화와 은혜가 함께하시길 기도합니다.</strong></p>
+    <p class="body-text">올해도 변함없이 법인의 사역에 함께해 주셔서 깊이 감사드립니다. 여러분의 기도와 후원이 없었다면 카자흐스탄 고려인 동포들에게 석탄을 보내는 일도, 독립운동가 후손들에게 장학금을 전하는 일도, 평화기행과 평화교실을 운영하는 일도 가능하지 않았을 것입니다.</p>
+    <p class="body-text">저는 법인의 이사장으로서 여러분이 보내주시는 한 분 한 분의 마음이 고스란히 현장에 전해지고 있음을 말씀드리고 싶습니다. 먼 이국땅에서 추운 겨울을 보내는 고려인 어르신들의 집에 석탄이 도착할 때, 장학금을 받은 학생이 "감사합니다"라고 인사할 때, 그 순간 여러분의 마음이 함께 전해지는 것입니다.</p>
+    <div class="pullquote"><p>&ldquo;여러분의 마음 하나하나가 모여 평화의 길이 됩니다.<br>감사합니다. 그리고 사랑합니다.&rdquo;</p></div>
+    <p class="body-text">새해에도 작지만 의미 있는 걸음을 함께 걸어가길 소망합니다. 여러분의 가정에 하나님의 평화와 기쁨이 넘치기를 기도합니다.</p>
+    <p class="body-text" style="text-align:right;color:var(--text-gray);margin-top:34px">2026년 11월<br>사단법인 참된평화를만드는사람들<br><strong style="color:var(--forest-900);font-size:18px">이사장 이은태 목사</strong></p>
+    <p class="body-text" style="margin-top:26px;font-size:14px;text-align:center"><a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener" style="display:inline-block;padding:13px 30px;border-radius:999px;background:linear-gradient(135deg, #D9692C, #A8461E);color:#fff;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:0.5px;box-shadow:0 6px 16px rgba(168,70,30,0.38)">♥ 후원 신청하기 →</a></p>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 03. 카자흐스탄 평화기행 ═══ -->
+  <div class="article" id="article-03">
+    <div class="article-head">
+      <div class="article-num">03</div>
+      <div class="article-heading">
+        <span class="section-label">평화기행</span>
+        <div class="article-title">카자흐스탄 평화기행을<br>다녀와서</div>
+        <div class="article-subtitle">"우리의 여정은 끝났지만, 우리의 기억은 이제 시작되었습니다."</div>
+        <div class="article-byline">소재웅 목사 (훈훈책방 대표)</div>
+        <button class="tts-btn" data-article="article-03" onclick="toggleTTS('article-03', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
+        <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="body-copy">
+    <p class="body-text"><span class="drop-cap">카</span>자흐스탄 평화기행이라는 이름 아래, 우리 일행은 알마티와 우슈토베를 중심으로 고려인 동포들의 삶과 역사를 만나는 여정을 시작했다. 고려인 역사 기념관에서 박희진 선교사님의 안내를 받으며 강제이주의 역사를 배웠고, 오랜 세월이 지나도 자신들의 뿌리를 기억하며 살아가는 고려인 동포들을 만났다.</p>
+    <p class="body-text">우슈토베에서는 고려인 1세대들이 강제이주 당시 머물렀던 토굴 터를 찾아갔다. 1937년, 연해주에서 열차에 실려 온 사람들이 아무것도 없는 벌판에 내려 가장 먼저 한 일은 땅을 파서 살 곳을 만드는 것이었다. 한겨울의 추위를 토굴 속에서 견뎌야 했던 그들의 삶 앞에서 우리 일행은 한동안 말을 잇지 못했다.</p>
+    <p class="body-text">공동묘지를 방문했을 때, 오래된 무덤들 사이에서 한글이 새겨진 묘비를 발견했다. 이국땅에서 삶을 마감한 사람들이 묘비에 한글로 자신의 이름을 남겼다는 것. 그것은 우리의 역사가 그 먼 곳에까지 흩어져 있다는 사실을 조용히, 그러나 분명하게 말해 주고 있었다.</p>
+    <p class="body-text">고려문화원에서는 고려인 사회의 현재를 만나는 시간을 가졌다. 고려인 사회에서 발행하는 한인일보를 만들고 있는 분들, 한국어 교육에 힘쓰는 분들, 고려인들의 역사를 기록하고 보존하려는 분들과 이야기를 나누었다.</p>
+    <div class="pullquote"><p>우리의 여정은 끝났지만 우리의 기억은 이제 시작되었습니다.<br>잊지 않겠다는 약속이 연대의 첫걸음이 됩니다.</p></div>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 04. 법인 소식 ═══ -->
+  <div class="article" id="article-04">
+    <div class="article-head">
+      <div class="article-num">04</div>
+      <div class="article-heading">
+        <span class="section-label">법인 소식</span>
+        <div class="article-title">2026년 하반기 주요 일정</div>
+        <div class="article-subtitle">9월부터 12월까지</div>
+      </div>
+    </div>
+  </div>
+  <div class="timeline-section">
+    <div class="tl-row"><span class="tl-year">9. 2.</span><span class="tl-desc">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (1) 세례</span></div>
+    <div class="tl-row"><span class="tl-year">9. 23.</span><span class="tl-desc">화요 평화교실 — 한민족 디아스포라를 위한 성례전 (2) 성찬</span></div>
+    <div class="tl-row"><span class="tl-year">10. 7.</span><span class="tl-desc">화요 평화교실 — 김동우 작가 초청 북토크 "기억은 국경을 넘는다!"</span></div>
+    <div class="tl-row"><span class="tl-year">10. 7.</span><span class="tl-desc">법인이사회 — 카자흐스탄 평화기행 보고 외</span></div>
+    <div class="tl-row"><span class="tl-year">10. 28.</span><span class="tl-desc">화요 평화교실 — 한민족 디아스포라 목회 (1)</span></div>
+    <div class="tl-row"><span class="tl-year">11. 4.</span><span class="tl-desc">화요 평화교실 — 한민족 디아스포라 목회 (2)</span></div>
+    <div class="tl-row"><span class="tl-year">11. 18.</span><span class="tl-desc">화요 평화교실 — 한민족 디아스포라 목회 (3)</span></div>
+    <div class="tl-row"><span class="tl-year">11. 25.</span><span class="tl-desc">카자흐스탄 고려인 석탄 나눔 사업</span></div>
+    <div class="tl-row"><span class="tl-year">12. 1.</span><span class="tl-desc">대림절 묵상집 발간 및 배포</span></div>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 05. 평화를 찾아서 ═══ -->
+  <div class="article" id="article-05">
+    <div class="article-head">
+      <div class="article-num">05</div>
+      <div class="article-heading">
+        <span class="section-label">평화를 찾아서</span>
+        <div class="article-title">적은 것으로도 충분한 삶,<br>그곳에 평화가 있었다</div>
+        <div class="article-byline">나선진 · 배낭여행 작가</div>
+        <button class="tts-btn" data-article="article-05" onclick="toggleTTS('article-05', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
+        <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="body-copy">
+    <p class="body-text"><span class="drop-cap">카</span>자흐스탄 평화기행에 참여하기 전, 나는 이미 중앙아시아를 여행한 적이 있었다. 그때의 여행은 혼자였고 목적지도 정해져 있지 않았다. 차른 계곡의 웅장한 절벽 앞에 섰을 때, 망기스타우 사막에서 끝없이 펼쳐진 모래를 바라보았을 때, 나는 자연 앞에서 사람이 얼마나 작은 존재인지를 깨달았다.</p>
+    <p class="body-text">파미르 고원에서 만난 목동들은 해발 4,000m가 넘는 곳에서 소와 양을 돌보며 살고 있었다. 전기도 수도도 없는 곳이었지만 그들의 표정에는 평화가 있었다. 적은 것으로도 충분한 삶. 나는 그곳에서 평화라는 것이 무엇인지 처음으로 생각하게 되었다.</p>
+    <p class="body-text">이후 나는 세계 곳곳을 여행하며 사람들의 삶 속에서 평화의 의미를 찾으려 했다. 인도 갠지스강의 화장터에서 삶과 죽음의 경계를 보았고, 남수단에서는 내전의 상흔 속에서도 아이들이 웃으며 뛰어노는 모습을 만났다.</p>
+    <div class="pullquote"><p>평화는 거창한 것이 아니었다. 돌아올 수 있는 집이 있고, 기다려 주는 사람이 있으며, 내일을 걱정하지 않아도 되는 하루. 그것이 평화였다.</p></div>
+    <p class="body-text">카자흐스탄에서 고려인 동포들을 만났을 때, 나는 여행 작가로서가 아니라 같은 뿌리를 가진 한 사람으로서 그들의 이야기에 귀를 기울였다. 강제이주의 역사를 처음 가까이에서 들었고, 그들이 이국땅에서 어떻게 살아왔는지를 알게 되었다. 나의 여행이 단순한 풍경 감상을 넘어 사람들의 이야기를 듣고 기억하는 일이 될 수 있음을 깨달았다.</p>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 06. 평화교실 ═══ -->
+  <div class="article" id="article-06">
+    <div class="article-head">
+      <div class="article-num">06</div>
+      <div class="article-heading">
+        <span class="section-label">평화교실 with 훈훈책방</span>
+        <div class="article-title">기억은 국경을 넘는다!</div>
+        <div class="article-subtitle">김동우 작가 초청 북토크 · 『뭉우리돌의 광야』</div>
+        <div class="article-byline">정리 김주용 사무총장</div>
+        <button class="tts-btn" data-article="article-06" onclick="toggleTTS('article-06', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
+        <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="body-copy">
+    <p class="body-text">2026년 10월 화요 평화교실에서는 사진작가 김동우 씨를 초청하여 북토크를 진행했습니다. 김동우 작가는 20여 년간 세계 각지의 한인 디아스포라와 국외 독립운동 사적지를 사진으로 기록해 온 인물로, 최근 『뭉우리돌의 광야 — 중앙아시아 고려인의 발자취를 찾아서』를 출간했습니다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅰ. 프롤로그 — 경계에 선 사진가</p>
+    <p class="body-text">작가는 자신을 사진가와 작가 사이에 선 사람으로 소개했다. 처음에는 사진 작업으로 시작했지만 현장의 이야기를 사진만으로 전달하기에는 한계가 있었다. 그래서 사진과 글을 함께 쓰는 작가로서의 길을 걷게 되었다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅱ. '뭉우리돌을 찾아서' 프로젝트</p>
+    <p class="body-text">작가는 2000년대 초반부터 국외 독립운동 사적지를 찾아다니기 시작했다. '뭉우리돌'은 여러 개의 돌이 모여 하나의 큰 바위를 이루는 돌을 뜻하며, 흩어져 있는 독립운동의 역사를 하나로 연결하고자 하는 의미를 담고 있다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅲ. 인도에서 발견한 한인 독립운동의 흔적</p>
+    <p class="body-text">작가는 인도에서 대한민국 임시정부의 승인을 받았던 한인 사회의 흔적을 찾아갔다. 당시 인도에 거주하던 한인들이 독립운동 자금을 모으고 임시정부에 보냈던 역사가 있었다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅳ. 하와이의 한인 이민사</p>
+    <p class="body-text">1903년 첫 이민부터 사탕수수 농장에서 노동하며 독립운동 자금을 모았던 한인들의 이야기. 하와이에는 대한인국민회 하와이지방총회를 비롯한 여러 독립운동 관련 유적이 남아 있다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅴ. 무덤이 말해 주는 역사</p>
+    <p class="body-text">국외 각지에서 발견한 한인들의 무덤. 이국땅에 묻힌 사람들의 묘비에는 한글로 이름이 새겨져 있었다. 고향으로 돌아가지 못하고 머나먼 땅에서 삶을 마감한 사람들의 이야기를 조용히 전하고 있었다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅵ. 미국 본토와 쿠바의 한인들</p>
+    <p class="body-text">샌프란시스코와 로스앤젤레스를 중심으로 활동했던 독립운동가들의 사적지. 멕시코 에네켄 농장을 거쳐 쿠바로 이주한 한인들은 카리브해의 섬에서도 독립운동 자금을 모으고 보냈다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅶ. 고려인 강제이주의 역사</p>
+    <p class="body-text">1937년, 약 17만 명의 고려인이 화물열차에 실려 한 달 넘는 여정 끝에 카자흐스탄과 우즈베키스탄의 황무지에 내려졌다. 작가는 그 열차의 경로를 따라가며 고려인들이 어떤 환경에서 새 삶을 시작했는지를 기록했다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅷ. 잊힌 이름을 찾아 다시 세우다</p>
+    <p class="body-text">홍범도 장군의 이야기를 기록한 고려극장의 극작가 태장춘의 무덤을 찾아 나섰다. 오랜 조사 끝에 우슈토베 공동묘지에서 그의 묘비를 발견하고, SNS를 통해 사람들에게 알리며 함께 힘을 모아 새로운 묘비를 세웠다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅸ. 고려인의 일상과 문화를 기록하다</p>
+    <p class="body-text">고려인들이 직접 그림을 그려 만들었던 종이 화투, 고려극장의 배우 김진의 무덤에 새겨진 춘향전의 한 구절 — "떠나더라도 아주 떠나는 것이 아니며, 떠났다고 해서 잊는 것은 아니라는" 의미의 글. 작가는 그 문구가 고려인들이 고향의 우리에게 전하는 이야기처럼 느껴졌다고 했다.</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;color:var(--forest-700);margin-top:28px">Ⅹ–Ⅻ. 작가와의 대화, 그리고 기억의 의미</p>
+    <p class="body-text">강연 후 참석자들과의 대화에서는 사진가에게 빛의 의미, 디아스포라의 풍경, 기록자가 느끼는 무력감, 기억의 연대, 고려인과 조선족의 언어와 정체성에 이르기까지 깊은 이야기가 이어졌다.</p>
+    <p class="body-text">작가는 무력감에도 불구하고 이 작업을 계속하는 이유에 대해 "아무도 찾아오지 않는 장소들, 돌보는 사람이 없는 무덤들의 외로움을 외면할 수 없었다"고 말했다.</p>
+
+    <div class="pullquote"><p>기억은 국경을 넘는다. 그리고 그 기억이 우리의 연대와 실천으로 이어질 때, 평화 또한 국경을 넘어 확장될 수 있을 것이다.</p></div>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 07. 후원 감사 ═══ -->
+  <div class="article" id="article-07">
+    <div class="article-head">
+      <div class="article-num">07</div>
+      <div class="article-heading">
+        <span class="section-label">후원 감사</span>
+        <div class="article-title">후원해 주셔서<br>감사합니다</div>
+        <div class="article-subtitle">사단법인 참된평화를만드는사람들을 후원해 주신 분들</div>
+      </div>
+    </div>
+  </div>
+  <div class="donor-section">
+    <p class="body-text" style="font-size:14px;color:var(--text-gray);margin-bottom:4px">(2026년 3월 후원해 주신 개인과 교회 명단)</p>
+
+    <div class="sublist-head">법인이사</div>
+    <p class="donor-names">이은태 목사(이사장, 제광교회 원로목사), 이근복 목사(한국기독교목회지원네트워크 원장), 임규일 목사(만성교회 은퇴목사), 임대식 목사(평화교회 원로목사), 고현영 목사(수송교회), 김종언 목사(황지교회), 홍인식 목사(스페인개신교대학교 교수), 홍은해 목사(부평소망교회)</p>
+
+    <div class="sublist-head">후원이사 및 기관 회원</div>
+    <p class="donor-names">강내교회 · 낮은예수마을교회 · 등대선교회 · 만성교회 · 부평소망교회 · 부전교회 · 분당가나안교회 · 생명살림교회 · 서귀포교회 · 수원성교회 · 새빛교회 · 제주 행복한 집 · 오륙선교회 · 운천제일교회 · 울산교회 · 의정부동부교회 · 제광교회 · 제주한림교회 · 참좋은우리교회 · 포항양학교회 · 파평교회 · 평화교회(김재욱) · 평화교회(김주용) · 황지교회 여전도회 · 필그림선교교회(미국) · 만남의교회(미국)</p>
+
+    <div class="sublist-head">개인/기업 회원</div>
+    <p class="donor-names">구자남 · 권수옥 · 김석주 · 김영미 · 김정순 · 김충호 · 김혜란 · 배순옥 · 변금숙 · 신계화 · 안홍철 · 이고은 · 이명신 · 장신애 · 전은희 · 정정훈 · 정진구 · 조영부 · 최상남 · 최성숙 · 최종우 · 한덕수 · 홍성심 · 홍정옥 · 황선탁 · (주)애드스틸 · (주)시터피아</p>
+
+    <div class="sublist-head">CMS 자동이체 정기회원</div>
+    <p class="donor-names-sm">강경민 · 강길종 · 강수연 · 강성민 · 강익수 · 고대현 · 고현 · 고은희 · 고연자 · 고인숙 · 김경종 · 김경원 · 김광정 · 김미자 · 김동미 · 김동옥 · 김명신 · 김민탁 · 김병철 · 김복희 · 김봉민 · 김삼곤 · 김상순 · 김석련 · 김성식 · 김수경 · 김응희 · 김영실 · 김용진 · 김은희 · 김예선 · 김진심 · 김정옥 · 김재숙 · 김호남 · 김형숙 · 김태희 · 모연섭 · 문지혜 · 박금미 · 박명자 · 박성훈 · 박영심 · 박정주 · 박원하 · 박종대 · 박지현 · 박찬임 · 박희경 · 부혜영 · 소현정 · 송복임 · 신성조 · 신성은 · 신재필 · 안갑식 · 안성기 · 양광신 · 양선화 · 양옥희 · 양유진 · 엄진용 · 오성철 · 오웅진 · 오치덕 · 유인순 · 유희석 · 윤미경 · 윤성실 · 윤무진 · 이남희 · 이도숙 · 이미숙 · 이선경 · 이성덕 · 이성철 · 이승우 · 이은성 · 이화자 · 이혜린 · 이혜은 · 전유진 · 전은순 · 정순자 · 정연희 · 조영랑 · 진민경 · 진영순 · 주혜주 · 최인덕 · 허종윤 · 한정훈 · 한현지 · 현혜경 · 홍금희 · 홍동희 · 홍은실 · 홍인선 · 황철희 · 황희영</p>
+    <p style="font-size:12.5px;color:var(--text-gray);margin-top:12px">* 명단 누락 및 잘못 기재된 경우 연락 주시기 바랍니다.</p>
+
+    <div class="sublist-head">함께 하는 사람들</div>
+    <div class="board-row"><div class="board-role">이사장</div><div class="board-desc">이은태 (제주제광교회 원로목사)</div></div>
+    <div class="board-row"><div class="board-role">부이사장</div><div class="board-desc">이근복 (한국기독교목회지원네트워크 원장) · 홍은해 (부평소망교회 담임목사)</div></div>
+    <div class="board-row"><div class="board-role">법인이사</div><div class="board-desc">고현영 (수송교회) · 임광빈 (의주로교회) · 임규일 (만성교회 원로) · 임대식 (평화교회 원로) · 홍인식 (스페인개신교대학교 교수) · 김종언 (황지교회) · 홍상태 (생명살림교회)</div></div>
+    <div class="board-row"><div class="board-role">법인감사</div><div class="board-desc">이대성 목사(사업) · 한정훈 공인회계사(회계)</div></div>
+    <div class="board-row"><div class="board-role">사무총장</div><div class="board-desc">김주용 목사</div></div>
+    <div class="board-row"><div class="board-role">연구실장</div><div class="board-desc">홍상태 목사</div></div>
+    <div class="board-row"><div class="board-role">사무간사</div><div class="board-desc">김성국 목사</div></div>
+    <div class="board-row"><div class="board-role">법인연구원</div><div class="board-desc">고현영 목사 · 이대성 목사 · 홍인식 목사</div></div>
+  </div>
+
+
+  <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+
+  <!-- ═══ 08. 후원 안내 ═══ -->
+  <div class="article" id="article-08">
+    <div class="article-head">
+      <div class="article-num alt" style="background:linear-gradient(135deg, #DCE2C0, #C3CBA0);color:#3F4A22">✦</div>
+      <div class="article-heading">
+        <span class="section-label">후원 안내</span>
+        <div class="article-title">평화를 함께<br>만들어 가는 길</div>
+      </div>
+    </div>
+  </div>
+  <div class="body-copy">
+    <p class="body-text">평화를 위해 일하고 기도하는 일은 주님께서 기뻐하는 사역입니다. 사단법인 참된평화를만드는사람들은 세계 곳곳에 흩어져 살고 있는 동포들(한인 디아스포라)과 한국교회를 위해 평화를 만드는 사역을 하고 있습니다.</p>
+    <p class="body-text"><strong style="color:var(--terracotta)">북한 나눔사업</strong> — 라진·선봉 지역 쌀, 국수, 오리, 토끼 지원<br>
+    <strong style="color:var(--terracotta)">고려인 후원사업</strong> — 석탄 지원, 독립운동가 후손 장학금, 청소년 교류<br>
+    <strong style="color:var(--terracotta)">한국교회 사업</strong> — 평화교실, 설교준비 모임, 대림절·사순절 묵상집</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;margin-top:28px">후원 방법</p>
+    <p class="body-text">● 정기후원 — 은행 계좌 자동이체<br>● 일시후원 — 누구나 언제든 참여 가능<br>● 물품후원 — 한인 디아스포라 이웃에게 필요한 물품 지원<br>● 자원봉사 — 우편 발송 작업 외</p>
+
+    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;margin-top:28px">후원계좌</p>
+    <div class="acct-row"><span>국민은행</span><span>008601-04-045572</span></div>
+    <div class="acct-row"><span>우리은행</span><span>1005-301-334416</span></div>
+    <div class="acct-row"><span>하나은행</span><span>630-006855-634</span></div>
+    <div class="acct-row"><span>신한은행</span><span>100-024-463530</span></div>
+    <div class="acct-row"><span>우체국</span><span>010793-01-006674</span></div>
+    <div class="acct-row"><span>농협</span><span>027-01-518587</span></div>
+    <p class="body-text" style="font-size:14px;margin-top:12px">예금주 / <strong>(사)참된평화를만드는사람들</strong></p>
+    <p class="body-text" style="font-size:13px;color:var(--text-gray)">기부금영수증 — CMS 기부금영수증은 예금주 명의로 발급됩니다. 우편발송을 원하시는 경우 법인으로 신청해 주시기 바랍니다.</p>
+    <p class="body-text" style="text-align:center;margin-top:26px;font-size:14px;color:var(--text-gray)">정기 후원자가 되시면: 소식지 우편 발송 · 기부금영수증 · 행사 참여 · 연말 후원기념품</p>
+    <p class="body-text" style="margin-top:26px;font-size:14px;text-align:center"><a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener" style="display:inline-block;padding:13px 30px;border-radius:999px;background:linear-gradient(135deg, #D9692C, #A8461E);color:#fff;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:0.5px;box-shadow:0 6px 16px rgba(168,70,30,0.38)">♥ 후원 신청하기 →</a></p>
+  </div>
+
+  <!-- 지난 호 보기 -->
+  <div class="past-issues" id="past-issues">
+    <div class="pi-head"><span class="pi-kicker">ARCHIVE</span><span class="pi-heading">지난 호 보기</span></div>
+    <ul class="pi-list">
+      <li><a class="pi-item" href="https://ksk0203-oss.github.io/peacenews176/" target="_blank" rel="noopener">
+        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#5B6A32"/><text x="12" y="27" font-size="18">176</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
+        <span class="pi-text"><strong>잊혀진 기억을 찾아, 다시 평화의 길 위에 서다</strong><small>2026년 9·10월호 · 통권 176호</small></span>
+        <span class="pi-arrow">→</span>
+      </a></li>
+      <li><a class="pi-item" href="https://ksk0203-oss.github.io/peacenews175/" target="_blank" rel="noopener">
+        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#6F7F45"/><text x="12" y="27" font-size="18">175</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
+        <span class="pi-text"><strong>참된 평화를 위한 여정은 계속됩니다</strong><small>2026년 7·8월호 · 통권 175호</small></span>
+        <span class="pi-arrow">→</span>
+      </a></li>
+    </ul>
+  </div>
+
+  <!-- 의견 남기기 -->
+  <div class="body-copy" style="padding-top:32px">
+    <div class="sublist-head" style="border-bottom:none;padding-bottom:0">의견을 남겨 주세요</div>
+    <p style="font-size:14px;color:var(--text-gray);margin-bottom:16px">소식지에 대한 소감이나 법인에 전하고 싶은 이야기를 남겨 주세요.</p>
+    <form class="opinion-form" id="opinion-form">
+      <input class="opinion-input" id="opinion-name" type="text" placeholder="이름 (선택 사항)">
+      <textarea class="opinion-textarea" id="opinion-content" rows="4" placeholder="소식지를 읽고 느낀 점, 법인에 전하고 싶은 말씀을 남겨 주세요." required></textarea>
+      <button class="opinion-submit" type="submit">의견 남기기</button>
+      <p class="opinion-status" id="opinion-status"></p>
+    </form>
+    <div class="opinion-list" id="opinion-list"></div>
+  </div>
+
+
+  <!-- 닫는 말 -->
+  <div class="closing-section">
+    <div class="closing-verse">성탄의 기쁨과 새해의 소망이<br>여러분의 가정에 가득하기를 기도합니다.</div>
+    <p style="font-size:13px;color:var(--text-gray)">✦ Merry Christmas &amp; Happy New Year ✦</p>
+  </div>
+
+
+  <div class="footer-box">
+    <div class="footer-mark">사단법인 참된평화를만드는사람들</div>
+    <p class="footer-info">
+      서울특별시 종로구 대학로 19 한국기독교회관 306호<br>
+      전화 02-742-8981 · 팩스 02-6008-7905<br>
+      이메일 hvap1004@hanmail.net
+    </p>
+  </div>
+  <div class="bottom-bar">
+    평화세상 · 통권 제177호 · 2026. 11-12. · PEACEMAKE
+  </div>
+
+</div><!-- .email-wrap -->
+
+<!-- TTS -->
+<script>
+(function() {
+  var currentId = null, currentBtn = null, currentRate = 1, currentIndex = 0;
+
+  function getArticleText(id) {
+    var article = document.getElementById(id);
+    if (!article) return '';
+    var next = article.nextElementSibling;
+    if (!next || !next.classList.contains('body-copy')) return '';
+    var ps = next.querySelectorAll('.body-text, .pullquote p');
+    var texts = [];
+    ps.forEach(function(p) { var t = p.textContent.trim(); if (t) texts.push(t); });
+    return texts;
+  }
+
+  function speakFrom(id, btn, rate, startIndex) {
+    var sentences = getArticleText(id);
+    if (!sentences.length) return;
+    currentId = id; currentBtn = btn; currentRate = rate; currentIndex = startIndex;
+    btn.classList.add('playing');
+    btn.querySelector('.tts-label').textContent = '읽는 중…';
+
+    function next(i) {
+      if (i >= sentences.length) { stopTTS(btn); return; }
+      currentIndex = i;
+      var u = new SpeechSynthesisUtterance(sentences[i]);
+      u.lang = 'ko-KR'; u.rate = rate;
+      u.onend = function() { next(i + 1); };
+      u.onerror = function() { stopTTS(btn); };
+      window.speechSynthesis.speak(u);
+    }
+    next(startIndex);
+  }
+
+  function stopTTS(btn) {
+    window.speechSynthesis.cancel();
+    if (btn) { btn.classList.remove('playing'); btn.querySelector('.tts-label').textContent = '이 글 듣기'; }
+    currentId = null; currentBtn = null; currentIndex = 0;
+  }
+
+  window.toggleTTS = function(id, btn) {
+    if (currentId === id) { stopTTS(btn); return; }
+    if (currentBtn) stopTTS(currentBtn);
+    speakFrom(id, btn, currentRate, 0);
+  };
+
+  window.onRateChange = function(sel) {
+    currentRate = parseFloat(sel.value);
+    document.querySelectorAll('.tts-rate').forEach(function(s) { s.value = sel.value; });
+    if (currentId && currentBtn) {
+      var resumeId = currentId, resumeBtn = currentBtn, resumeIndex = currentIndex, resumeRate = currentRate;
+      window.speechSynthesis.cancel();
+      setTimeout(function() { speakFrom(resumeId, resumeBtn, resumeRate, resumeIndex); }, 60);
+    }
+  };
+  window.addEventListener('beforeunload', function() { window.speechSynthesis.cancel(); });
+})();
+</script>
+
+<div class="read-progress" id="readProgress"></div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
+  <img id="lightboxImg" src="" alt="사진 확대">
+</div>
+
+<div class="float-controls">
+  <button class="float-btn top-btn" id="topBtn" onclick="scrollToTop()" aria-label="맨 위로">&#8593;</button>
+  <button class="float-btn" id="shareBtn" onclick="sharePage()" aria-label="공유하기" style="background:#FEE500;color:#3C1E1E;font-size:19px">&#128172;</button>
+  <button class="float-btn" id="darkBtn" onclick="toggleDarkMode()" aria-label="다크모드 전환">&#127769;</button>
+  <div class="font-controls">
+    <button class="float-btn" onclick="changeFontSize(1)" aria-label="글자 크게">A+</button>
+    <button class="float-btn" onclick="changeFontSize(-1)" aria-label="글자 작게">A-</button>
+  </div>
+  <button class="float-btn ctrl-toggle" id="ctrlToggle" aria-label="메뉴 열기" onclick="var c=document.querySelector('.float-controls');var o=c.classList.toggle('open');this.textContent=o?'✕':'Aa';this.setAttribute('aria-expanded',o)">Aa</button>
+</div>
+
+<script>
+(function() {
+  var wrap = document.querySelector('.email-wrap');
+  var indexTabs = document.querySelector('.index-tabs');
+  var sizes = ['font-sm', '', 'font-lg'];
+  var sizeIdx = 1;
+
+  function applyFontSize() {
+    wrap.classList.remove('font-sm', 'font-lg');
+    if (sizes[sizeIdx]) wrap.classList.add(sizes[sizeIdx]);
+    if (indexTabs) { indexTabs.classList.remove('font-sm', 'font-lg'); if (sizes[sizeIdx]) indexTabs.classList.add(sizes[sizeIdx]); }
+    try { localStorage.setItem('pw177-fontsize', sizeIdx); } catch(e) {}
+  }
+  window.changeFontSize = function(dir) {
+    sizeIdx = Math.min(2, Math.max(0, sizeIdx + dir));
+    applyFontSize();
+  };
+  try { var s = localStorage.getItem('pw177-fontsize'); if (s !== null) { sizeIdx = parseInt(s, 10); applyFontSize(); } } catch(e) {}
+
+  function applyDark(on) {
+    document.body.classList.toggle('dark-mode', on);
+    document.getElementById('darkBtn').innerHTML = on ? '&#9728;' : '&#127769;';
+    try { localStorage.setItem('pw177-dark', on ? '1' : '0'); } catch(e) {}
+  }
+  window.toggleDarkMode = function() { applyDark(!document.body.classList.contains('dark-mode')); };
+  try { if (localStorage.getItem('pw177-dark') === '1') applyDark(true); } catch(e) {}
+
+  window.scrollToTop = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.addEventListener('scroll', function() {
+    var btn = document.getElementById('topBtn');
+    if (window.scrollY > 400) btn.classList.add('show'); else btn.classList.remove('show');
+  });
+
+  window.sharePage = function() {
+    var shareData = { title: '평화세상 · 통권 177호', text: '사단법인 참된평화를만드는사람들 소식지 177호입니다.', url: 'https://ksk0203-oss.github.io/peace-newsletter-177/' };
+    if (navigator.share) { navigator.share(shareData).catch(function() {}); }
+    else { navigator.clipboard.writeText(shareData.url).then(function() { alert('링크가 복사되었습니다. 카카오톡 등에 붙여넣기 해주세요!'); }).catch(function() { prompt('아래 링크를 복사해서 공유해주세요:', shareData.url); }); }
+  };
+})();
+</script>
+
+<script>
+(function() {
+  var bar = document.getElementById('readProgress');
+  function updateProgress() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  var overlay = document.getElementById('lightboxOverlay');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbClose = document.getElementById('lightboxClose');
+  function openLightbox(src, alt) { lbImg.src = src; lbImg.alt = alt || '사진 확대'; overlay.classList.add('show'); }
+  function closeLightbox() { overlay.classList.remove('show'); lbImg.src = ''; }
+  document.querySelectorAll('.photo-grid img, .photo-single img').forEach(function(img) {
+    img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closeLightbox(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+
+  var photoImgs = document.querySelectorAll('.photo-grid img, .photo-single img');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var img = entry.target;
+          var siblings = Array.prototype.slice.call(img.parentElement.children);
+          var idx = siblings.indexOf(img);
+          setTimeout(function() { img.classList.add('in-view'); }, idx * 120);
+          observer.unobserve(img);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    photoImgs.forEach(function(img) { observer.observe(img); });
+  } else { photoImgs.forEach(function(img) { img.classList.add('in-view'); }); }
+
+  var titleTargets = [];
+  document.querySelectorAll('.article-head').forEach(function(head) {
+    var num = head.querySelector('.article-num');
+    var title = head.querySelector('.article-title');
+    if (num) titleTargets.push(num);
+    if (title) titleTargets.push(title);
+  });
+  if ('IntersectionObserver' in window && titleTargets.length) {
+    var titleObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var delay = el.classList.contains('article-title') ? 120 : 0;
+          setTimeout(function() { el.classList.add('in-view'); }, delay);
+          titleObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -60px 0px' });
+    titleTargets.forEach(function(el) { titleObserver.observe(el); });
+  } else { titleTargets.forEach(function(el) { el.classList.add('in-view'); }); }
+})();
+</script>
+
+<script>
+(function() {
+  var SUPABASE_URL = "https://nutoxezmxupvjmnrxffd.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_3tqe8xHfESAvk1goovkqYg_GaB_X7ou";
+  var ISSUE = 177;
+
+  var form = document.getElementById('opinion-form');
+  var statusEl = document.getElementById('opinion-status');
+  var listEl = document.getElementById('opinion-list');
+  if (!form) return;
+
+  var HEADERS = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY };
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function fmtDate(v) { return new Date(v).toLocaleDateString('ko-KR'); }
+
+  function rpc(fn, args) {
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, HEADERS), body: JSON.stringify(args)
+    }).then(function(res) { if (!res.ok) throw new Error(fn + ' failed'); return res.json(); });
+  }
+
+  function createOpinion(name, content, parentId, password) {
+    return rpc('create_opinion', { p_name: name || null, p_content: content, p_issue: ISSUE, p_parent: parentId || null, p_password: password });
+  }
+
+  function askDelete(item, isReply) {
+    var msg = (isReply ? '이 답글' : '이 의견') + '을 쓸 때 입력한 삭제용 비밀번호를 입력해 주세요.';
+    if (!isReply) msg += '\n(의견을 삭제하면 달린 답글도 함께 삭제됩니다.)';
+    var pw = window.prompt(msg);
+    if (pw === null || pw === '') return;
+    rpc('delete_opinion', { p_id: item.id, p_password: pw })
+      .then(function(ok) { if (ok === true) loadOpinions(); else window.alert('비밀번호가 맞지 않거나, 비밀번호 없이 작성된 글이라 삭제할 수 없습니다.'); })
+      .catch(function(err) { window.alert('삭제 중 오류가 발생했습니다.'); console.error(err); });
+  }
+
+  function buildPasswordInput() {
+    var pw = el('input', 'opinion-input');
+    pw.type = 'password'; pw.required = true; pw.minLength = 4; pw.maxLength = 50;
+    pw.placeholder = '삭제용 비밀번호 (4자 이상)'; pw.autocomplete = 'new-password';
+    return pw;
+  }
+
+  function buildReplyForm(parentId) {
+    var f = el('form', 'reply-form'); f.hidden = true;
+    var name = el('input', 'opinion-input'); name.type = 'text'; name.placeholder = '이름 (선택 사항)';
+    var ta = el('textarea', 'opinion-textarea'); ta.placeholder = '답글을 입력해주세요'; ta.rows = 3; ta.required = true;
+    var pw = buildPasswordInput();
+    var btn = el('button', 'opinion-submit', '답글 남기기'); btn.type = 'submit';
+    var st = el('p', 'opinion-status');
+    f.appendChild(name); f.appendChild(ta); f.appendChild(pw); f.appendChild(btn); f.appendChild(st);
+    f.addEventListener('submit', function(e) {
+      e.preventDefault(); var content = ta.value.trim(); if (!content) return;
+      st.textContent = '제출 중입니다...';
+      createOpinion(name.value.trim(), content, parentId, pw.value)
+        .then(function() { loadOpinions(); })
+        .catch(function(err) { st.textContent = '오류가 발생했습니다.'; console.error(err); });
+    });
+    return f;
+  }
+
+  function addDeleteButton(meta, item, isReply) {
+    var del = el('button', 'delete-btn', '삭제'); del.type = 'button';
+    del.addEventListener('click', function() { askDelete(item, isReply); });
+    meta.appendChild(del);
+  }
+
+  function renderItem(item, replies) {
+    var box = el('div', 'opinion-item');
+    box.appendChild(el('p', 'opinion-item-content', item.content));
+    var meta = el('p', 'opinion-item-meta', (item.name ? item.name : '익명') + ' · ' + fmtDate(item.created_at));
+    box.appendChild(meta);
+    var rf = buildReplyForm(item.id);
+    var toggle = el('button', 'reply-toggle', '답글'); toggle.type = 'button';
+    toggle.addEventListener('click', function() { rf.hidden = !rf.hidden; if (!rf.hidden) rf.querySelector('textarea').focus(); });
+    meta.appendChild(toggle);
+    addDeleteButton(meta, item, false);
+    if (replies && replies.length) {
+      var rl = el('div', 'reply-list');
+      replies.forEach(function(r) {
+        var ri = el('div', 'reply-item');
+        ri.appendChild(el('p', 'opinion-item-content', r.content));
+        var rm = el('p', 'opinion-item-meta', (r.name ? r.name : '익명') + ' · ' + fmtDate(r.created_at));
+        addDeleteButton(rm, r, true);
+        ri.appendChild(rm);
+        rl.appendChild(ri);
+      });
+      box.appendChild(rl);
+    }
+    box.appendChild(rf);
+    return box;
+  }
+
+  function show(data) {
+    listEl.innerHTML = '';
+    if (!data || !data.length) { listEl.appendChild(el('p', 'opinion-empty', '아직 등록된 의견이 없습니다. 첫 의견을 남겨보세요.')); return; }
+    var parents = data.filter(function(d) { return !d.parent_id; });
+    var byParent = {};
+    data.forEach(function(d) { if (d.parent_id) (byParent[d.parent_id] = byParent[d.parent_id] || []).push(d); });
+    parents.forEach(function(p) {
+      var rs = (byParent[p.id] || []).slice().sort(function(a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+      listEl.appendChild(renderItem(p, rs));
+    });
+  }
+
+  function loadOpinions() {
+    fetch(SUPABASE_URL + '/rest/v1/opinions?select=id,parent_id,name,content,created_at&issue=eq.' + ISSUE + '&order=created_at.desc', { headers: HEADERS })
+      .then(function(res) { return res.json(); }).then(show)
+      .catch(function(err) { console.error('의견을 불러오지 못했습니다:', err); });
+  }
+
+  var pwMain = buildPasswordInput(); pwMain.id = 'opinion-password';
+  var submitBtn = form.querySelector('.opinion-submit');
+  form.insertBefore(pwMain, submitBtn);
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('opinion-name').value.trim();
+    var content = document.getElementById('opinion-content').value.trim();
+    if (!content) return;
+    statusEl.textContent = '제출 중입니다...';
+    createOpinion(name, content, null, pwMain.value)
+      .then(function() { statusEl.textContent = '의견이 등록되었습니다. 감사합니다!'; form.reset(); loadOpinions(); })
+      .catch(function(err) { statusEl.textContent = '오류가 발생했습니다. 다시 시도해주세요.'; console.error(err); });
+  });
+
+  loadOpinions();
+})();
+</script>
 
 </body>
 </html>
