@@ -9,16 +9,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
 :root {
-  --forest-900: #3f4a22; --forest-700: #5b6a32; --forest-line: #6f7f45;
-  --sage: #c3cba0; --sage-light: #eef0e0;
-  --terracotta: #c4561f; --terracotta-light: #fbeadf;
-  --white: #FFFFFF; --off-white: #fbfaf3; --footer-gray: #eef0e2;
-  --text-black: #1f2314; --text-gray: #5f6350; --border-light: #e3e4d2;
+  --forest-900: #1e2d3d; --forest-700: #2c4a6e; --forest-line: #4a7a9b;
+  --sage: #c8b88a; --sage-light: #f0ebe0;
+  --terracotta: #b8860b; --terracotta-light: #faf3e0;
+  --white: #FFFFFF; --off-white: #f9f7f2; --footer-gray: #e8e4dc;
+  --text-black: #1a2332; --text-gray: #5a6678; --border-light: #ddd8cc;
 }
 body.dark-mode {
-  --white: #252a19; --off-white: #181c10; --footer-gray: #1f2415;
-  --text-black: #eceee0; --text-gray: #aeb39a; --border-light: #3a4026;
-  --sage-light: #2c3320; --terracotta-light: #3b3a22;
+  --white: #1a2030; --off-white: #111820; --footer-gray: #182028;
+  --text-black: #e0e4ea; --text-gray: #8a98aa; --border-light: #2a3545;
+  --sage-light: #1e2a38; --terracotta-light: #2e2a1a;
 }
 body.dark-mode .closing-logo img { background:#fff; padding:8px; border-radius:8px; }
 body.dark-mode .qr-box img { background:#ffffff !important; }
@@ -27,7 +27,7 @@ body.dark-mode .qr-box img { background:#ffffff !important; }
 body {
   font-family: 'Noto Sans KR', sans-serif;
   color: var(--text-black);
-  background: linear-gradient(180deg, #FBFAF3 0%, #EEF0E2 100%) fixed;
+  background: linear-gradient(180deg, #f9f7f2 0%, #e8e4dc 100%) fixed;
   line-height: 1.8; font-size: 16px; word-break: keep-all;
   -webkit-font-smoothing: antialiased;
   padding-bottom: 0;
@@ -51,20 +51,20 @@ img { max-width: 100%; height: auto; display: block; }
   font-family: 'Noto Sans KR'; font-size: 13px; font-weight: 700;
   letter-spacing: 1px; color: #fff; text-decoration: none;
   border-radius: 0 10px 10px 0;
-  box-shadow: 2px 3px 8px rgba(45,52,22,0.18);
+  box-shadow: 2px 3px 8px rgba(30,45,61,0.18);
   transition: transform 0.15s;
 }
 .index-tab:hover { transform: translateX(4px); }
 .index-tab span { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .index-tab .roman { font-family: 'Noto Serif KR'; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
-.index-tab--01 { background: linear-gradient(160deg, #DA6A2E, #B44B18); }
-.index-tab--02 { background: linear-gradient(160deg, #6A7B3E, #4B5A28); }
-.index-tab--03 { background: linear-gradient(160deg, #4B5A28, #2E3818); }
-.index-tab--04 { background: linear-gradient(160deg, #E38C50, #C4691F); }
-.index-tab--05 { background: linear-gradient(160deg, #92A05A, #6F7F45); }
-.index-tab--06 { background: linear-gradient(160deg, #BC6A3F, #8F4326); }
-.index-tab--07 { background: linear-gradient(160deg, #6A7B3E, #46552A); }
-.index-tab--08 { background: linear-gradient(160deg, #7D8A4A, #566331); }
+.index-tab--01 { background: linear-gradient(160deg, #c49b2e, #9a7a18); }
+.index-tab--02 { background: linear-gradient(160deg, #2c4a6e, #1e3450); }
+.index-tab--03 { background: linear-gradient(160deg, #1e3450, #142538); }
+.index-tab--04 { background: linear-gradient(160deg, #d4a853, #b8860b); }
+.index-tab--05 { background: linear-gradient(160deg, #4a7a9b, #366b8a); }
+.index-tab--06 { background: linear-gradient(160deg, #8b4557, #6b2d3e); }
+.index-tab--07 { background: linear-gradient(160deg, #2c4a6e, #1e3a55); }
+.index-tab--08 { background: linear-gradient(160deg, #3d6b8a, #2a5570); }
 
 @media (max-width: 1040px) {
   .index-tabs {
@@ -72,7 +72,7 @@ img { max-width: 100%; height: auto; display: block; }
     flex-direction: row; transform: none;
     overflow-x: auto; -webkit-overflow-scrolling: touch;
     scrollbar-width: none; gap: 0; max-height: none;
-    background: var(--forest-900);
+    background: var(--forest-900); /* sticky nav bg */
   }
   .index-tabs::-webkit-scrollbar { display: none; }
   .index-tab {
@@ -100,7 +100,7 @@ img { max-width: 100%; height: auto; display: block; }
 .email-wrap {
   max-width: 680px; margin: 0 auto 48px;
   background: var(--white);
-  box-shadow: 0 12px 44px rgba(63,74,34,0.16);
+  box-shadow: 0 12px 44px rgba(30,45,61,0.16);
   overflow: hidden;
 }
 body.dark-mode .email-wrap { box-shadow: 0 12px 44px rgba(0,0,0,0.5); }
@@ -110,7 +110,7 @@ body.dark-mode .email-wrap { box-shadow: 0 12px 44px rgba(0,0,0,0.5); }
 
 /* ── 히어로 ── */
 .hero {
-  background: linear-gradient(155deg, #2E3818 0%, #46552A 48%, #6A7B3E 100%);
+  background: linear-gradient(155deg, #142538 0%, #1e3a55 48%, #2c5577 100%);
   color: #fff; text-align: center;
   padding: 56px 28px 0;
   position: relative;
@@ -188,7 +188,7 @@ body.dark-mode .email-wrap { box-shadow: 0 12px 44px rgba(0,0,0,0.5); }
   letter-spacing: 4px; color: var(--terracotta);
   margin-bottom: 16px;
 }
-body.dark-mode .index-label { color: #F2A06B; }
+body.dark-mode .index-label { color: #e8c47a; }
 .index-list { list-style: none; }
 .index-list li + li { border-top: 1px solid var(--border-light); }
 .index-list a {
@@ -199,12 +199,12 @@ body.dark-mode .index-label { color: #F2A06B; }
 .index-list a:hover { background: var(--sage-light); }
 .index-num {
   flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, #76884A, #3F4A22); color: #fff;
+  background: linear-gradient(135deg, #3d6b8a, #1e2d3d); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-family: 'Noto Serif KR'; font-size: 14px; font-weight: 700;
 }
 .index-num.alt {
-  background: linear-gradient(135deg, #DCE2C0, #C3CBA0); color: #3F4A22;
+  background: linear-gradient(135deg, #e8dcc4, #c8b88a); color: #1e2d3d;
 }
 body.dark-mode .index-num.alt { background: var(--sage); color: var(--forest-900); }
 .index-text { flex: 1; min-width: 0; }
@@ -222,7 +222,7 @@ body.dark-mode .index-title { color: #ECEEE0; }
   transition: transform 0.15s;
 }
 .index-list a:hover .index-arrow { transform: translateX(4px); }
-body.dark-mode .index-arrow { color: #F2A06B; }
+body.dark-mode .index-arrow { color: #e8c47a; }
 
 /* ── 오너먼트 디바이더 ── */
 .ornament-divider {
@@ -231,12 +231,12 @@ body.dark-mode .index-arrow { color: #F2A06B; }
 }
 .ornament-divider .diamond {
   width: 8px; height: 8px; flex-shrink: 0;
-  background: linear-gradient(135deg, #E0763A, #C4561F);
+  background: linear-gradient(135deg, #c49b2e, #b8860b);
   transform: rotate(45deg);
 }
 .ornament-divider .line {
   flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, #D3D6B8);
+  background: linear-gradient(90deg, transparent, #d5cfc0);
 }
 body.dark-mode .ornament-divider .line { background: var(--border-light); }
 
@@ -245,7 +245,7 @@ body.dark-mode .ornament-divider .line { background: var(--border-light); }
 .article-head { display: flex; gap: 18px; align-items: flex-start; padding: 0 0 20px; }
 .article-num {
   flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
-  background: linear-gradient(135deg, #76884A, #3F4A22); color: #fff;
+  background: linear-gradient(135deg, #3d6b8a, #1e2d3d); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-family: 'Noto Serif KR'; font-size: 20px; font-weight: 700;
   opacity: 0; transform: translateY(16px);
@@ -258,7 +258,7 @@ body.dark-mode .ornament-divider .line { background: var(--border-light); }
   letter-spacing: 3px; color: var(--terracotta);
   text-transform: uppercase; margin-bottom: 6px;
 }
-body.dark-mode .section-label { color: #F2A06B; }
+body.dark-mode .section-label { color: #e8c47a; }
 .article-title {
   font-family: 'Noto Serif KR'; font-size: 26px; font-weight: 700;
   line-height: 1.4; color: var(--forest-900);
@@ -271,7 +271,7 @@ body.dark-mode .article-title { color: #ECEEE0; }
 .article-subtitle {
   font-size: 14px; color: var(--text-gray); margin-top: 6px; line-height: 1.5;
 }
-body.dark-mode .article-subtitle { color: #C9D1A6; }
+body.dark-mode .article-subtitle { color: #a8b8c8; }
 .article-byline {
   font-size: 13px; color: var(--text-gray); margin-top: 4px;
 }
@@ -346,7 +346,7 @@ body.dark-mode .timeline-title { color: #ECEEE0; }
 }
 .tl-badge, .month-badge {
   flex-shrink: 0; min-width: 54px; height: 26px; border-radius: 999px;
-  background: linear-gradient(135deg, #76884A, #3F4A22); color: #fff;
+  background: linear-gradient(135deg, #3d6b8a, #1e2d3d); color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: 'Noto Sans KR'; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
   padding: 0 12px;
@@ -548,7 +548,7 @@ body.dark-mode .font-controls { background: var(--terracotta); }
 body.dark-mode .past-issues { background: var(--sage-light); border-color: var(--border-light); border-left-color: var(--forest-line); box-shadow: none; }
 .pi-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
 .pi-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 3px; color: #9A3C10; }
-body.dark-mode .pi-kicker { color: #F2A06B; }
+body.dark-mode .pi-kicker { color: #e8c47a; }
 .pi-heading { font-family: 'Noto Serif KR'; font-size: 17px; font-weight: 700; color: var(--forest-900); word-break: keep-all; }
 body.dark-mode .pi-heading { color: #ECEEE0; }
 .pi-list { list-style: none; }
@@ -562,13 +562,13 @@ body.dark-mode .pi-list li + li { border-top-color: var(--border-light); }
 body.dark-mode .pi-item:hover { background: rgba(255,255,255,0.05); }
 .pi-no { flex-shrink: 0; display: block; width: 70px; height: 40px; filter: drop-shadow(0 2px 3px rgba(47,58,24,0.28)); }
 .pi-no text { font-family: 'Noto Serif KR', serif; font-weight: 700; fill: #fff; }
-.pi-no .pi-ho { font-family: 'Noto Sans KR', sans-serif; font-weight: 500; fill: #DCE2C0; }
+.pi-no .pi-ho { font-family: 'Noto Sans KR', sans-serif; font-weight: 500; fill: #e8dcc4; }
 .pi-text { flex: 1; min-width: 0; }
 .pi-text strong { display: block; font-family: 'Noto Serif KR'; font-size: 15.5px; font-weight: 700; color: var(--forest-900); word-break: keep-all; }
 body.dark-mode .pi-text strong { color: #ECEEE0; }
 .pi-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--text-gray); word-break: keep-all; }
 .pi-arrow { flex-shrink: 0; color: var(--terracotta); font-size: 18px; transition: transform 0.2s; }
-body.dark-mode .pi-arrow { color: #F2A06B; }
+body.dark-mode .pi-arrow { color: #e8c47a; }
 .pi-item:hover .pi-arrow { transform: translateX(4px); }
 
 /* ── 다크모드 텍스트 보정 ── */
@@ -578,8 +578,8 @@ body.dark-mode .news-date, body.dark-mode .corp-ad-title, body.dark-mode .sublis
 body.dark-mode .acct-row span:last-child, body.dark-mode .qr-label,
 body.dark-mode .closing-verse, body.dark-mode .footer-mark, body.dark-mode .next li strong,
 body.dark-mode .tts-btn:not(.playing), body.dark-mode .tts-rate { color: #ECEEE0; }
-body.dark-mode .section-label, body.dark-mode .index-label, body.dark-mode .index-arrow { color: #F2A06B; }
-body.dark-mode .article-subtitle { color: #C9D1A6; }
+body.dark-mode .section-label, body.dark-mode .index-label, body.dark-mode .index-arrow { color: #e8c47a; }
+body.dark-mode .article-subtitle { color: #a8b8c8; }
 
 /* ── 반응형 ── */
 @media (max-width: 640px) {
@@ -920,7 +920,7 @@ body.dark-mode .article-subtitle { color: #C9D1A6; }
   <!-- ═══ 08. 후원 안내 ═══ -->
   <div class="article" id="article-08">
     <div class="article-head">
-      <div class="article-num alt" style="background:linear-gradient(135deg, #DCE2C0, #C3CBA0);color:#3F4A22">✦</div>
+      <div class="article-num alt" style="background:linear-gradient(135deg, #e8dcc4, #c8b88a);color:#1e2d3d">✦</div>
       <div class="article-heading">
         <span class="section-label">후원 안내</span>
         <div class="article-title">평화를 함께<br>만들어 가는 길</div>
@@ -959,12 +959,12 @@ body.dark-mode .article-subtitle { color: #C9D1A6; }
     <div class="pi-head"><span class="pi-kicker">ARCHIVE</span><span class="pi-heading">지난 호 보기</span></div>
     <ul class="pi-list">
       <li><a class="pi-item" href="https://ksk0203-oss.github.io/peacenews176/" target="_blank" rel="noopener">
-        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#5B6A32"/><text x="12" y="27" font-size="18">176</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
+        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#2c4a6e"/><text x="12" y="27" font-size="18">176</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
         <span class="pi-text"><strong>잊혀진 기억을 찾아, 다시 평화의 길 위에 서다</strong><small>2026년 9·10월호 · 통권 176호</small></span>
         <span class="pi-arrow">→</span>
       </a></li>
       <li><a class="pi-item" href="https://ksk0203-oss.github.io/peacenews175/" target="_blank" rel="noopener">
-        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#6F7F45"/><text x="12" y="27" font-size="18">175</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
+        <svg class="pi-no" viewBox="0 0 70 40"><rect rx="4" width="70" height="40" fill="#4a7a9b"/><text x="12" y="27" font-size="18">175</text><text class="pi-ho" x="47" y="27" font-size="11">호</text></svg>
         <span class="pi-text"><strong>참된 평화를 위한 여정은 계속됩니다</strong><small>2026년 7·8월호 · 통권 175호</small></span>
         <span class="pi-arrow">→</span>
       </a></li>
