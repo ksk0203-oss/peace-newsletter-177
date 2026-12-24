@@ -404,8 +404,10 @@ body.dark-mode .sublist-head { color: #ECEEE0; }
 
 /* ── QR · 후원 계좌 ── */
 .qr-box {
-  text-align: center; margin: 20px 0 10px;
+  display: flex; flex-direction: row; justify-content: center; align-items: flex-start;
+  gap: 28px; flex-wrap: wrap; margin: 24px 0 8px;
 }
+.qr-item { display: flex; flex-direction: column; align-items: center; }
 .qr-box img {
   display: inline-block; width: 140px; height: 140px; border-radius: 8px;
   box-shadow: 0 4px 16px rgba(45,52,22,0.12); background: #fff; padding: 8px;
@@ -415,6 +417,16 @@ body.dark-mode .sublist-head { color: #ECEEE0; }
   color: var(--forest-900); margin-top: 10px;
 }
 body.dark-mode .qr-label { color: #ECEEE0; }
+.donate-link {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 140px; height: 140px; padding: 10px;
+  border: 1px solid var(--forest-900); border-radius: 6px;
+  font-family: 'Noto Serif KR'; font-size: 15px; font-weight: 700;
+  line-height: 1.7; color: var(--forest-900); text-decoration: none;
+  background: var(--off-white);
+}
+.donate-link:hover { background: var(--forest-900); color: #fff; }
+body.dark-mode .donate-link { color: var(--text-black); border-color: var(--sage); }
 .acct-row {
   display: flex; gap: 14px; padding: 8px 0;
   font-size: 14.5px; line-height: 1.7;
@@ -1050,8 +1062,14 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <strong style="color:var(--terracotta)">한국교회 사업</strong> — 평화교실, 설교준비 모임, 대림절·사순절 묵상집</p>
 
     <div class="qr-box">
-      <img src="images/177/donate-qr.png" alt="후원 QR코드">
-      <p class="qr-label">후원 신청 QR코드</p>
+      <div class="qr-item">
+        <div class="qr-label">법인 후원 QR코드</div>
+        <a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener"><img src="images/177/donate-qr.png" alt="법인 후원 QR코드"></a>
+      </div>
+      <div class="qr-item">
+        <div class="qr-label">후원 링크</div>
+        <a class="donate-link" href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener">정기후원<br>신청하기 →</a>
+      </div>
     </div>
 
     <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;margin-top:28px">후원 방법</p>
