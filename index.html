@@ -658,6 +658,15 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
   .article-title, .article-num { opacity: 1 !important; transform: none !important; }
   .article, .body-copy, p.body-text { page-break-inside: avoid; }
 }
+
+.news-item{margin:26px 0;padding:18px 18px 16px;border-left:4px solid var(--terracotta);background:rgba(128,128,128,.08);border-radius:6px}
+.news-text{margin:0 0 12px;line-height:1.75}
+.news-date{color:var(--terracotta);font-weight:700}
+.news-photos{display:grid;gap:8px;align-items:start}
+.news-photos.n2{grid-template-columns:1fr 1fr}
+.news-photos.n3{grid-template-columns:1fr 1fr 1fr}
+.news-photos img{width:100%;height:auto;border-radius:6px;display:block}
+@media(max-width:560px){.news-photos.n3{grid-template-columns:1fr 1fr}.news-item{padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -684,7 +693,7 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
   <div class="hero">
     <div class="hero-brand">PEACE WORLD NEWSLETTER</div>
     <div class="hero-title"><img class="hero-animate" src="images/177/hero-logo.png" alt="평화세상"></div>
-    <div class="hero-badge"><span class="dot"></span>통권 177호 · 2026. 11-12.</div>
+    <div class="hero-badge"><span class="dot"></span>통권 제177호 2026. 11-12.</div>
     <div class="hero-star">✦ ✦ ✦</div>
     <div class="hero-xmas">"평화를 위하여 일하는 사람은 행복하다.<br>그들은 하나님의 자녀가 될 것이다!"<br>— 마태복음 5:9</div>
     <div class="cover-illust">
@@ -716,16 +725,15 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="article-head">
       <div class="article-num">01</div>
       <div class="article-heading">
-        <span class="section-label">《평화세상》을 열며</span>
+        <span class="section-label">소식지를 열며</span>
         <div class="article-title">우리가 걸어온 길,<br>우리가 걸어갈 길</div>
-        <div class="article-subtitle">평화세상 2026년 11·12월호 여는 글</div>
-        <div class="article-byline">김주용 사무총장</div>
+        <div class="article-byline">김주용 목사 | 사무총장</div>
         <button class="tts-btn" data-article="article-01" onclick="toggleTTS('article-01', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
         <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
       </div>
     </div>
   </div>
-      <div class="body-copy">
+            <div class="body-copy">
     <p class="body-text"><span class="drop-cap">어</span>느덧 2026년의 마지막 달입니다.</p>
     <p class="body-text">올해 마지막 소식지를 준비하면서 지난 일 년 동안 우리 법인이 해온 일들을 하나씩 돌아보았습니다. 새롭게 시작한 일도 있었고, 오랫동안 해오던 사역의 의미를 다시 생각하게 된 순간도 있었습니다.</p>
     <p class="body-text">돌이켜보면 올해는 만남이 참 풍성했던 한 해였습니다. 평화교실을 통해 한반도의 평화와 북한에 대해 함께 공부했고, 매주 화요일에는 ‘말씀의 잔치’라는 이름으로 모여 성경을 읽고 이야기를 나누었습니다. 지난가을에는 카자흐스탄을 찾아 고려인들을 만나고 독립유공자 후손들에게 장학금을 전달했습니다. 11월에는 김동우 작가를 모시고 평화교실을 열어 우리가 미처 알지 못했던 독립운동의 역사와 사람들의 이야기를 들었습니다.</p>
@@ -749,18 +757,17 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="article-head">
       <div class="article-num">02</div>
       <div class="article-heading">
-        <span class="section-label">이사장의 편지</span>
+        <span class="section-label">이사장의 감사 편지</span>
         <div class="article-title">여러분의 마음이<br>우리의 힘입니다</div>
-        <div class="article-subtitle">이은태 이사장의 감사 편지</div>
-        <div class="article-byline">이은태 이사장</div>
+        <div class="article-byline">이은태 목사 | 이사장</div>
         <button class="tts-btn" data-article="article-02" onclick="toggleTTS('article-02', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
         <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
       </div>
     </div>
   </div>
-      <div class="body-copy">
-    <p class="body-text"><span class="drop-cap">한</span> 해를 마무리하며 우리 법인과 함께해 주신 모든 분께 감사의 인사를 드립니다. 평화의 섬 제주에서 서울의 중심 종로까지 귀한 마음이 전해져 옵니다. 저를 생각하며 제주에서 귤을 보내주시는 분들이 계십니다. 귤도 고맙지만, 저와 우리 법인을 잊지 않고 기억해 주시는 그 마음이 얼마나 감사한지 모릅니다?</p>
-    <p class="body-text">특별히 제광교회 여전도회에 감사의 마음을 전하고 싶습니다. 여전도회 회원들이 떡국을 판매하여 마련한 수익금으로 우리 법인의 선교비에 보태어 주셨습니다. 떡국을 준비하고 판매하기까지 얼마나 많은 손길과 수고가 있었을까요. 그 귀한 정성을 생각하니 더욱 감사한 마음이 듭니다.</p>
+            <div class="body-copy">
+    <p class="body-text"><span class="drop-cap">한</span> 해를 마무리하며 우리 법인과 함께해 주신 모든 분께 감사의 인사를 드립니다. 평화의 섬 제주에서 서울의 중심 종로까지 귀한 마음이 전해져 옵니다. 저를 생각하며 제주에서 귤을 보내주시는 분들이 계십니다. 귤도 고맙지만, 저와 우리 법인을 잊지 않고 기억해 주시는 그 마음이 얼마나 감사한지 모릅니다.</p>
+    <p class="body-text">특별히 제광교회 여전도회에 감사의 마음을 전하고 싶습니다. 여전도회 회원들이 떡국을 판매하여 마련한 수익금으로 우리 법인의 선교비에 보태어 주셨습니다. 떡국을 준비하고 판매하기까지 얼마나 많은 손길과 수고가 있었을까요? 그 귀한 정성을 생각하니 더욱 감사한 마음이 듭니다.</p>
     <p class="body-text">돌이켜보면 우리 법인이 오랜 시간 평화의 길을 걸어올 수 있었던 것도 이렇게 마음을 나누어 주시는 분들이 계셨기 때문입니다. 매달 잊지 않고 후원해 주시는 분들, 우리 법인의 사역을 기억하며 기도해 주시는 교회와 성도들, 귀한 시간과 재능을 나누어 주시는 분들께 깊이 감사드립니다.</p>
     <p class="body-text">여러분이 보내주시는 후원과 격려에는 우리 법인이 평화를 이루는 일에 충실하기를 바라는 마음이 담겨 있다고 생각합니다. 그 마음을 소중히 여기며 법인의 설립 정신을 이어가고, 우리에게 맡겨진 책임을 성실하게 감당하겠습니다.</p>
     <p class="body-text">평화를 이루는 일이 꼭 거창한 일에서 시작되는 것은 아닐 것입니다. 누군가를 생각하며 귤을 보내는 마음, 떡국을 준비하고 판매하여 선교비를 마련하는 수고, 잊지 않고 기도하며 후원하는 정성, 바로 그런 마음들이 모여 세상을 조금씩 평화롭게 만들어가는 것이 아닐까요?</p>
@@ -781,14 +788,14 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <div class="article-heading">
         <span class="section-label">평화기행</span>
         <div class="article-title">카자흐스탄 평화기행을<br>다녀와서</div>
-        <div class="article-subtitle">"우리의 여정은 끝났지만, 우리의 기억은 이제 시작되었습니다."</div>
-        <div class="article-byline">소재웅 목사 (훈훈책방 대표)</div>
+        <div class="article-subtitle">우리의 여정은 끝났지만,<br>우리의 기억은 이제 시작되었습니다.</div>
+        <div class="article-byline">소재웅 목사(훈훈책방 대표)</div>
         <button class="tts-btn" data-article="article-03" onclick="toggleTTS('article-03', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
         <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
       </div>
     </div>
   </div>
-      <div class="body-copy">
+            <div class="body-copy">
     <p class="body-text"><span class="drop-cap">그</span>곳(카자스흐탄)에 다녀온 지 두 달이 흘렀습니다. 여행 혹은 여정의 진짜 즐거움은 일정을 마친 후부터 시작됩니다. 떠나기 전엔 보통 이것저것 챙기느라 묘한 긴장감이 있죠. 실제 일정이 시작되고 나면 시간은 정신없이 흘러갑니다. 내 기대와는 다른 순간이 반드시 발생하죠. 실망감이 밀려옵니다. 그러나 그 실망감을 덮는 희열이 찾아오기도 합니다. 그렇게 오르락내리락하는 마음을 부여잡고 일정을 마치고 나면 ‘안도감’이 밀려옵니다. 이 글을 읽는 독자분들도 그렇지 않나요? 내 기대대로, 내 예상대로, 내가 마음먹은 대로 흘러가는 여정은 어디에도 없습니다.</p>
     <p class="body-text">그런데 일정을 마치고 나서 일상으로 돌아오고 나면 내가 겪은 그 치열했던 여정들은 새롭게 탄생하기 시작합니다. 불순물은 가라앉고 아주 영롱하게 빛나는 핵심 가치들과 장면들이 떠오르는 것이죠. 희한하게도, 아쉬웠던 순간- 내 기대와는 다르게 흘러갔던 순간들은 희미해져 갑니다. 아름다운 순간들만 살아남아 우리들에게 속삭입니다.</p>
     <p class="body-text">“다시, 그곳에 가고 싶지 않아?”</p>
@@ -797,7 +804,7 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <p class="body-text">중간중간 노상에서 파는 과일 가게들에 들르기도 하고 휴게소에 들르기도 하며 지루함을 견디려 했지만, 알마티에서 우슈토베로 가는 길은 만만치 않았어요. 저의 체감으론 4-5시간은 족히 달리고 또 달렸을 겁니다. 그래도 우리는 그 시간을 견딜 수 있는, 견뎌야만 하는 분명한 이유가 있었습니다. 바로 우슈토베는 연해주에 살던 조선인들이 소련 스탈린 정권에 의해 강제로 (기차를 탄 채로) 이주 당하여 처음으로 내린 지역이었기 때문입니다. 이번 여정의 핵심 키워드가 ‘고려인’이라면, 우슈토베는 우리 여정의 심장에 해당하는 지역이었던 겁니다.</p>
     <p class="body-text">‘우슈토베’라는 낯선 지명을 입에서 굴려보고 마음에서 굴리고 굴리다 보니 어느새 그곳에 도착했습니다. 그곳에 세워진 교회와 그곳을 지키고 계신 박희진 선교사님(80세가 넘으셨지만 에너지는 40대 같으셨음)이 군침 도는 국수와 만두를 준비해 놓으셨더군요. 박희진 선교사님 특유의 명랑하고 소녀 같은 음성으로 그녀의 역사를 전해 들었습니다. “한국인이 오면 이렇게 반갑고 할 말이 많아.” 한쪽 귀는 선교사님을 향해 열고 손은 손대로 바삐 움직이며 이 소중한 음식들을 신나게 몸으로 밀어 넣었습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/kz-food.jpg?v=3" alt="선교사님이 준비해주신 음식들" style="width:100%;border-radius:6px">
+      <img src="images/177/kz-food.jpg" alt="선교사님이 준비해주신 음식들" style="width:100%;border-radius:6px">
       <span class="photo-caption">선교사님이 준비해주신 음식들</span>
     </div>
     <p class="body-text">식후 우린 그곳에 세워진 고려인 기념관에 들어갔습니다. 파리의 루브르 박물관, 서울에 있는 국립중앙박물관처럼 거대한 서사와 조형물이 담긴 곳과 비교하자면, 그곳은 동네의 작은 가게 하나를 연상시킬 만큼 아담한 공간이었습니다. 그러나 그 작은 공간에 담긴 역사의 무게는 결코 가볍지 않았습니다. 그곳에 들어가자마자 우린 우리도 모르게 1937년 9월, 그 날의 역사속으로 함께 들어가버렸죠. 그곳에 담긴 고려인의 흔적을 보며 가슴을 쳤습니다. 그들에게 미안했고 그들에게 고마웠습니다. 그들을 잘 몰랐음을 반성했고, 그들을 지금이라도 선명하게 만날 수 있어 안도했습니다.</p>
@@ -809,7 +816,7 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <p class="body-text">이제 열두 명의 일행은 흩어져 고려인 한 명 한 명을 저마다의 호흡으로 만났습니다. 무덤들은 대체로 황량했습니다. 사진을 통해 얼굴을 새겨놓은 무덤도 있었고, 이름만 있는 무덤도 있었습니다. 비석에 새겨진 출생 연도와 사망 연도를 보며 그가 우슈토베에 왔을 때의 나이와 그가 세상을 떠났을 때의 나이를 가늠해보았습니다. 강제이주가 이루어지던 해에 청소년이었던 이도 있었고, 이미 중년에 접어들었던 이도 있었습니다.</p>
     <p class="body-text">우린 그들을 무덤으로 만나고 있었지만, 무덤 앞 비석에 적힌 이름과 년도 정도가 우리가 알 수 있는 유일한 정보였지만, 그들 한 명 한 명의 서사는 실로 다채롭고 풍성했을 겁니다. 저는 매우 의도적으로 무덤 하나하나 앞에서 꽤 오랜 시간 머물렀습니다. 그 속도로 머물다가는, 그 모든 무덤을 다 보려면 24시간은 걸릴 게 분명했지만, 그렇게 하고 싶었습니다. 아주 천천히- 비석 너머에 쌓여 있을 그들의 삶을 가늠해 보았습니다. 우리들의 예상보다 더 고된 삶을 살았을 것이고, 우리들의 예상보다 더 행복한 삶을 살았던 적도 분명 있었을 겁니다. 때론 티격태격 싸웠을 것이고, 때론 서로를 부둥켜안고 사랑을 주고받았을 겁니다. 때론 조국을 눈물 나게 그리워했을 것이고, 때론 새롭게 정착한 곳에서 서서히 조국을 잊어갔을지도 모릅니다. 1세에서 2세, 그리고 3세로 세대가 이어지며 그들의 생각과 마음도 분명 변해갔을 겁니다. ‘고려인’이라는 두루뭉술한 한 단어로는 수많은 무덤에 잠겨 있을 이야기를 가늠할 수 없었습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/kz-cemetery.jpg?v=3" alt="유독 오래 머물렀던, 어느 고려인의 무덤" style="width:100%;border-radius:6px">
+      <img src="images/177/kz-cemetery.jpg" alt="유독 오래 머물렀던, 어느 고려인의 무덤" style="width:100%;border-radius:6px">
       <span class="photo-caption">유독 오래 머물렀던, 어느 고려인의 무덤</span>
     </div>
     <p class="body-text">바슈토베에 갔던 날, 바람이 꽤나 불었습니다. 언덕 앞 들판이 거대하게 펼쳐져 있었습니다. 그 거대한 들판과 언덕 중간에 고려인들의 무덤이 있었습니다. 그곳의 역사를 알지 못하는 이들에게는 그저 황량한 들판에 놓인 낯선 무덤들로 보일 수도 있었습니다. 그러나 적어도 우리에게 그 무덤들은 하나의 ‘역사적 실체’로 다가왔습니다.</p>
@@ -822,13 +829,13 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <p class="body-text">카자흐스탄 일정 중 우린 그를 만나 함께 점심 식사를 하고 레스토랑에 남아 한 시간 넘게 대화를 나누었습니다. 미디어를 통해 접하는 중앙아시아 국가들은 그리 입체적으로 와닿지 않습니다. 저 역시 ‘스탄’으로 끝나는 나라들을 막연히 비슷한 나라로 생각했던 적이 있습니다. 저마다 얼마나 다른 역사와 문화를 지니고 있는지도 모른 채 말이죠. 역시나 우린 질문했고, 그는 대답을 했죠. 질문과 대답이 오가는 중, 점점 더 카자흐스탄이라는 나라에 가까이 다가갈 수 있었습니다.</p>
     <p class="body-text">대화를 마치고 드디어 ‘알마티 고려문화원’으로 향했습니다. 카자흐스탄 내 고려인들의 ‘마실’ 역할을 하고 있다고 하는 그곳으로 천천히 걸어갔습니다. 와우, 이런. 제가 상상했던 알마티 고려문화원에 대한 모습과 실제 모습은 조금 차이가 있었습니다. 뭐랄까요, 제 예상보다 더 아날로그적이었고, 제 예상보다 더 소박했습니다. 이래서 직접 와봐야 하는 겁니다. 뭐든 상상하면, 제멋대로 그림을 그리게 되거든요.</p>
     <p class="body-text">이곳에서 김상욱 원장님과의 2차 대화가 시작되었습니다. 이곳에서도 우린 질문했고, 그는 답했습니다. 무엇보다 이곳이 카자흐스탄 내 고려인들에게 포근한 마실 역할을 하고 있다는 게 좋았습니다. 그렇게 생각해보니, 이곳의 시설이 굳이 화려할 필요도, 이곳의 규모가 굳이 웅장할 필요도 없겠다 싶더군요. 고려인들에게 ‘포근한 쿠션’ 역할을 하고, 때론 비빌 언덕이 되어준다면, 그것으로 족하겠다 싶었어요.</p>
-    <p class="body-text">김상욱 원장님은 우리들의 모든 질문에 풍성한 답을 주었습니다. 그런데 한 가지 인상적인 건, 그는 우리들의 모든 질문에 신중하게 반응했다는 겁니다. 저는 그러한 태도가 좋았습니다. 한 나라에 대한 설명도, 한 민족에 대한 설명도, 어떻게 쉽게 던질 수 있겠습니까. 모든 나라와 민족에겐 그들만의 다채로운 서사가 존재하잖아요. 카자흐스탄이든, 대한민국이든, 고려인이든, 쉽게 범주화할 수 없는 복잡한 서사가 존재하죠. 김상욱 원장님을 통해서 그 부분을 배웠습니다. 그는 고려인들에 대해서도 단편적인 결론을 내리지 않더군요. 그러나 한 가지는 분명해 보였습니다. 고려인들이 자신들의 역사적 뿌리를 잘 보존하며, 카자흐스탄에서 한 명의 시민으로서 그 역할을 충실히 감당하며 살아갈 수 있도록 돕는 것, 그 사명에 그는 삶을 헌신하고 있었습니다.</p>
+    <p class="body-text">김상욱 원장님은 우리들의 모든 질문에 풍성한 답을 주었습니다. 그런데 한 가지 인상적인 건, 그는 우리들의 모든 질문에 신중하게 반응했다는 겁니다. 저는 그러한 태도가 좋았습니다. 한 나라에 대한 설명도, 한 민족에 대한 설명도, 어떻게 쉽게 던질 수 있겠습니까? 모든 나라와 민족에겐 그들만의 다채로운 서사가 존재하잖아요. 카자흐스탄이든, 대한민국이든, 고려인이든, 쉽게 범주화할 수 없는 복잡한 서사가 존재하죠. 김상욱 원장님을 통해서 그 부분을 배웠습니다. 그는 고려인들에 대해서도 단편적인 결론을 내리지 않더군요. 그러나 한 가지는 분명해 보였습니다. 고려인들이 자신들의 역사적 뿌리를 잘 보존하며, 카자흐스탄에서 한 명의 시민으로서 그 역할을 충실히 감당하며 살아갈 수 있도록 돕는 것, 그 사명에 그는 삶을 헌신하고 있었습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/kz-history-class.jpg" alt="고려문화원에서 양질의 대화를 마치고" style="width:100%;border-radius:6px">
       <span class="photo-caption">고려문화원에서 양질의 대화를 마치고</span>
     </div>
     <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/kz-newspaper.jpg?v=3" alt="카자흐스탄 고려인들에게 빛과 소금의 역할을 하는 &lt;한인일보&gt;" style="width:100%;border-radius:6px">
+      <img src="images/177/kz-newspaper.jpg" alt="카자흐스탄 고려인들에게 빛과 소금의 역할을 하는 &lt;한인일보&gt;" style="width:100%;border-radius:6px">
       <span class="photo-caption">카자흐스탄 고려인들에게 빛과 소금의 역할을 하는 &lt;한인일보&gt;</span>
     </div>
     <p class="body-text">이번 여정을 이끌었던 &lt;참된 평화를 만드는 사람들&gt;도 김상욱 원장님께 마음을 전했습니다. 그 마음이 카자흐스탄 내 고려인들에게 실질적인 도움이 되기를 바라는 간절한 염원을 담아서….</p>
@@ -841,7 +848,6 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <p class="body-text">우리는 그곳에 가서 보고, 들었습니다. 애당초 몰랐는지, 망각한 건지는 모르겠으나 어찌 됐든 잊고 있던 고려인들의 이야기를 ‘다시’ 기억하게 되었습니다. 망각은 본능이지만, 기억에는 치열한 수고가 들어갑니다. 그 수고는 그곳을 다녀왔다고 해서 끝나는 것이 아닐 겁니다.</p>
     <p class="body-text">우리의 여정은 끝났지만, 우리의 기억은 이제 시작되었습니다. 그 기억을 위한 치열한 수고가 우리의 일상에서도 이어지길 기도합니다.</p>
     <p class="body-text">다시, 그곳에 가고 싶습니다.</p>
-    <p class="body-text">법인 소식</p>
   </div>
 
 
@@ -855,106 +861,117 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <div class="article-heading">
         <span class="section-label">법인 소식</span>
         <div class="article-title">법인 소식</div>
-        <div class="article-subtitle">2026년 하반기 주요 활동</div>
       </div>
     </div>
   </div>
-      <div class="body-copy">
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0034.jpg" alt="사진" style="width:100%;border-radius:6px">
+            <div class="body-copy">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">매주 화요일</strong> 법인 사무실에서 말씀의 잔치로 모이다. 김성국 간사가 지난 8월부터 웹페이지 형식으로 말씀의 잔치 자료를 만들어 어디서든 언제든지 말씀 연구를 할 수 있도록 하다. 이하 사진은 첫 화면.</p>
+      <div class="news-photos n2">
+        <img src="images/177/hwp/BIN0034.jpg" alt="매주 화요일 법인 사무실에서 말씀의 잔치로 모이다. 김성국 간사가 지난 8월부터 웹페이지 형식으로 말씀의 잔치 자료를 만들어 어디서든 언제든지 말씀 연구를 할 수 있도록 하다. 이하 사진은 첫 화면." loading="lazy">
+        <img src="images/177/hwp/BIN0033.jpg" alt="매주 화요일 법인 사무실에서 말씀의 잔치로 모이다. 김성국 간사가 지난 8월부터 웹페이지 형식으로 말씀의 잔치 자료를 만들어 어디서든 언제든지 말씀 연구를 할 수 있도록 하다. 이하 사진은 첫 화면." loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0033.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">9월 18~19일</strong> 강원대학교에서 열린 “2026 과거사 연구자‧활동가 대회”에 사무총장 참여하다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/hwp/BIN002D.jpg" alt="9월 18~19일 강원대학교에서 열린 “2026 과거사 연구자‧활동가 대회”에 사무총장 참여하다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">9월 18~19일 강원대학교에서 열린 “2026 과거사 연구자‧활동가 대회”에 사무총장 참여하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN002D.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">10월 8일</strong> 법인 사무실 방문한 김대만 목사(함성소리연구소 대표), 30일 김대만 목사와 우리 법인과의 협력 사업을 논의하기 위해 함성소리연구소 방문하다. 향후 장신대 동아리 모임을 위해 사용할 것을 협의했다.</p>
+      <div class="news-photos n2">
+        <img src="images/177/hwp/BIN002C.jpg" alt="10월 8일 법인 사무실 방문한 김대만 목사(함성소리연구소 대표), 30일 김대만 목사와 우리 법인과의 협력 사업을 논의하기 위해 함성소리연구소 방문하다. 향후 장신대 동아리 모임을 위해 사용할 것을 협의했다." loading="lazy">
+        <img src="images/177/hwp/BIN002B.jpg" alt="10월 8일 법인 사무실 방문한 김대만 목사(함성소리연구소 대표), 30일 김대만 목사와 우리 법인과의 협력 사업을 논의하기 위해 함성소리연구소 방문하다. 향후 장신대 동아리 모임을 위해 사용할 것을 협의했다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">10월 8일 법인 사무실 방문한 김대만 목사(함성소리연구소 대표), 30일 김대만 목사와 우리 법인과의 협력 사업을 논의하기 위해 함성소리연구소 방문하다. 향후 장신대 동아리 모임을 위해 사용할 것을 협의했다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN002C.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">10월 26일</strong>, 나선진 청년 법인 사무실 방문, 30일 나철수 목사님(밀양 시민교회) 법인 사무실 방문하다.</p>
+      <div class="news-photos n2">
+        <img src="images/177/hwp/BIN002F.jpg" alt="10월 26일, 나선진 청년 법인 사무실 방문, 30일 나철수 목사님(밀양 시민교회) 법인 사무실 방문하다." loading="lazy">
+        <img src="images/177/hwp/BIN002E.jpg" alt="10월 26일, 나선진 청년 법인 사무실 방문, 30일 나철수 목사님(밀양 시민교회) 법인 사무실 방문하다." loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN002B.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 14일</strong> 강원대학교 평화학과 캠퍼스데이 참석하여 우리 법인 사업을 “국경을 넘어 이어지는 평화”라는 제목으로 소개 발표하다.</p>
+      <div class="news-photos n2">
+        <img src="images/177/hwp/BIN0031.jpg" alt="11월 14일 강원대학교 평화학과 캠퍼스데이 참석하여 우리 법인 사업을 “국경을 넘어 이어지는 평화”라는 제목으로 소개 발표하다." loading="lazy">
+        <img src="images/177/hwp/BIN0030.jpg" alt="11월 14일 강원대학교 평화학과 캠퍼스데이 참석하여 우리 법인 사업을 “국경을 넘어 이어지는 평화”라는 제목으로 소개 발표하다." loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN002F.jpg?v=3" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 16일</strong> 고려문화원(카자흐스탄 알마티) 김상욱 원장 법인 사무실 방문하여 고려인 석탄지원금 전달하다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/news-coal-support.jpg" alt="11월 16일 고려문화원(카자흐스탄 알마티) 김상욱 원장 법인 사무실 방문하여 고려인 석탄지원금 전달하다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">10월 26일, 나선진 청년 법인 사무실 방문, 30일 나철수 목사님(밀양 시민교회) 법인 사무실 방문하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN002E.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 19일</strong> 임규일 이사 임시 이사회 참석 위해 종로5가 방문, 교생연(한국 교회생태계 네트워크) 대표 한경균 목사와 함께.</p>
+      <div class="news-photos n1">
+        <img src="images/177/hwp/BIN0029.jpg" alt="11월 19일 임규일 이사 임시 이사회 참석 위해 종로5가 방문, 교생연(한국 교회생태계 네트워크) 대표 한경균 목사와 함께." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 14일 강원대학교 평화학과 캠퍼스데이 참석하여 우리 법인 사업을 “국경을 넘어 이어지는 평화”라는 제목으로 소개 발표하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0031.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 19일</strong> 홍인식 이사(스페인개신교신학교 교수) 법인 사무실 방문하여 최근 번역한 책을 기증하다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/news-imago-book.jpg" alt="11월 19일 홍인식 이사(스페인개신교신학교 교수) 법인 사무실 방문하여 최근 번역한 책을 기증하다." loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0030.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 24일</strong> 말씀의 잔치 책거리하다.</p>
+      <div class="news-photos n3">
+        <img src="images/177/hwp/BIN0025.jpg" alt="11월 24일 말씀의 잔치 책거리하다." loading="lazy">
+        <img src="images/177/hwp/BIN0026.jpg" alt="11월 24일 말씀의 잔치 책거리하다." loading="lazy">
+        <img src="images/177/news-study.jpg" alt="11월 24일 말씀의 잔치 책거리하다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 16일 고려문화원(카자흐스탄 알마티) 김상욱 원장 법인 사무실 방문하여 고려인 석탄지원금 전달하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-coal-support.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 24일</strong> 장신대 신대원 동기 목사들 법인 사무실 방문하다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/news-kcmc-men.jpg" alt="11월 24일 장신대 신대원 동기 목사들 법인 사무실 방문하다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 19일 임규일 이사 임시 이사회 참석 위해 종로5가 방문, 교생연(한국 교회생태계 네트워크) 대표 한경균 목사와 함께.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0029.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 28일</strong> 평화교실 일산 훈훈글방과 함께하다</p>
+      <div class="news-photos n2">
+        <img src="images/177/booktalk-poster.jpg" alt="11월 28일 평화교실 일산 훈훈글방과 함께하다" loading="lazy">
+        <img src="images/177/booktalk-group.jpg" alt="11월 28일 평화교실 일산 훈훈글방과 함께하다" loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 19일 홍인식 이사(스페인개신교신학교 교수) 법인 사무실 방문하여 최근 번역한 책을 기증하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-imago-book.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">11월 29일</strong> 법인 대림절 온라인 묵상집을 웹페이지 형식으로 발간하다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/hwp/BIN0032.jpg" alt="11월 29일 법인 대림절 온라인 묵상집을 웹페이지 형식으로 발간하다." loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 24일 말씀의 잔치 책거리하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0025.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">12월 4일</strong> 법인 사무실에서 사람들교회 권능 목사 만나다. 향후 평화운동 위해 첫 모임을 갖다.</p>
+      <div class="news-photos n1">
+        <img src="images/177/hwp/BIN0023.jpg" alt="12월 4일 법인 사무실에서 사람들교회 권능 목사 만나다. 향후 평화운동 위해 첫 모임을 갖다." loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0026.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">12월 14일</strong> 교생연 송년 모임에 사무총장 참석하다</p>
+      <div class="news-photos n2">
+        <img src="images/177/hwp/BIN0020.jpg" alt="12월 14일 교생연 송년 모임에 사무총장 참석하다" loading="lazy">
+        <img src="images/177/hwp/BIN001F.jpg" alt="12월 14일 교생연 송년 모임에 사무총장 참석하다" loading="lazy">
+      </div>
     </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-study.jpg" alt="사진" style="width:100%;border-radius:6px">
+    <div class="news-item">
+      <p class="news-text"><strong class="news-date">12월 26일</strong> 2026 대한예수교장로회총회 에큐메니칼 송년의 밤에 사무총장 참석하다</p>
+      <div class="news-photos n2">
+        <img src="images/177/news-ecumenical.jpg" alt="12월 26일 2026 대한예수교장로회총회 에큐메니칼 송년의 밤에 사무총장 참석하다" loading="lazy">
+        <img src="images/177/news-kcmc-gathering.jpg" alt="12월 26일 2026 대한예수교장로회총회 에큐메니칼 송년의 밤에 사무총장 참석하다" loading="lazy">
+      </div>
     </div>
-    <p class="body-text">11월 24일 장신대 신대원 동기 목사들 법인 사무실 방문하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-kcmc-men.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">11월 28일 평화교실 일산 훈훈글방과 함께하다</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/booktalk-poster.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/booktalk-group.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">11월 29일 법인 대림절 온라인 묵상집을 웹페이지 형식으로 발간하다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0032.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">12월 4일 법인 사무실에서 사람들교회 권능 목사 만나다. 향후 평화운동 위해 첫 모임을 갖다.</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0023.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">12월 14일 교생연 송년 모임에 사무총장 참석하다</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN0020.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/hwp/BIN001F.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">12월 26일 2026 대한예수교장로회총회 에큐메니칼 송년의 밤에 사무총장 참석하다</p>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-ecumenical.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <div class="photo-single" style="margin:20px 0;text-align:center">
-      <img src="images/177/news-kcmc-gathering.jpg" alt="사진" style="width:100%;border-radius:6px">
-    </div>
-    <p class="body-text">카자흐스탄 청소년 평화기행에서 만난 인연</p>
     <div style="margin-top:40px;border-top:2px solid var(--forest-300);padding-top:24px">
-    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;color:var(--forest-700);font-size:1.15em;margin-bottom:16px">4월 평화교실/  4월 7일(화) 평화교실이 열렸습니다. “북한 선교”를 주제로, 논문 「1970년대 조선그리스도교연맹의 재부상과 그 요인에 관한 연구」의 저자인 김기찬 목사(높은뜻정의교회 교육목사, 한국회복적정의협회 홍보팀장)의 발표와 질의 응답이 있었습니다. 소식지에 발표자의 글을 간략하게 공유합니다.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;color:var(--forest-700);font-size:1.15em;margin-bottom:16px">참된평화를만드는사람들 소식</p>
+    <p class="body-text">4월 평화교실/  4월 7일(화) 평화교실이 열렸습니다. “북한 선교”를 주제로, 논문 「1970년대 조선그리스도교연맹의 재부상과 그 요인에 관한 연구」의 저자인 김기찬 목사(높은뜻정의교회 교육목사, 한국회복적정의협회 홍보팀장)의 발표와 질의 응답이 있었습니다. 소식지에 발표자의 글을 간략하게 공유합니다.</p>
     <p class="body-text">법인이사 봄 나들이/  4월 13일(월)~14일(화), 부여에 계신 임규일 이사의 초대로 법인 이사들이 1박 2일로 봄 나들이를 다녀왔습니다. 임규일 목사님과 함께 참여한 목사님들이 서로 대접하며 잘 나누고 돌아왔습니다.</p>
     <p class="body-text">말씀의 잔치 설교준비 모임 및 5월 안내/ 법인 사무실에서는 매주 화요일 오후 2시에 성경공부 모임이 있습니다. 법인연구원들이 번역한 “말씀의 잔치-교회력에 따른 복음서 설교”를 교재로 하여, 생활나눔, 설교준비 및 성경공부를 합니다. 올해는 교회력으로 마태의 해로 복음서 중 마태복음을 중심으로 읽고 나눕니다. 평신도, 목회자 모두 환영합니다.</p>
     <p class="body-text">6월 평화교실 예정/  6월 9일(화) 있을 평화교실을 안내합니다. 지난 4월에 이어 계속“북한 선교”를 다룹니다. 논문 저자인 이우성 목사(수원성교회 청년교구 교육목사)의 통일운동사 발표가 예정되어 있습니다. 6월 소식지 평화세상에 자세히 소개해드립니다.</p>
     <p class="body-text">9월 카자흐스탄 평화기행 예정/  9월 중 있을 카자흐스탄 평화기행팀을 모집합니다.</p>
     <p class="body-text">후원 감사/  2025년 년말부터 지난 4월 22일까지, 온라인으로 후원 작성하여 등록해 주셨습니다. 차례대로 김예선님, 박정주님, 김동미님, 진민경님, 주혜주님! 감사합니다. 보내주신 후원금을 목적대로 잘 사용하겠습니다.</p>
-    <p class="body-text">평화교실</p>
     </div>
   </div>
   
@@ -971,23 +988,24 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
         <span class="section-label">평화를 찾아서</span>
         <div class="article-title">카자흐스탄 청소년 평화기행에서 만난 인연</div>
         <div class="article-subtitle">나선진 작가의 평화를 찾아서</div>
-        <div class="article-byline">나선진 · 배낭여행 작가</div>
+        <div class="article-byline">나선진 | 배낭여행 작가</div>
         <button class="tts-btn" data-article="article-05" onclick="toggleTTS('article-05', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
         <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
       </div>
     </div>
   </div>
-      <div class="body-copy">
+            <div class="body-copy">
+    <p class="body-text"><span class="drop-cap">지</span>난해 7월 19일, 중앙아시아를 여행하던 중, 저는 당시 '평화기행'으로 카자흐스탄을 찾은 '참된 평화를 만드는 사람들'의 사무총장 김주용 목사님과 몇 명의 청소년을 만났습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/kz-charyn.jpg" alt="차른 계곡(협곡)" style="width:100%;border-radius:6px">
       <span class="photo-caption">차른 계곡(협곡)</span>
     </div>
-    <p class="body-text"><span class="drop-cap">그</span>날로부터 며칠 전, 알마티에 먼저 도착해 차린 협곡을 비롯한 인근 지역을 여행하고, 카자흐스탄 서쪽에 있는 망기스타우 사막으로 가기 위해 악타우행 비행기를 기다리던 중이었습니다. 목사님이 청소년들을 데리고 카자흐스탄에 오신다는 사실은 알고 있었지만, 일정이 달라 뵙게 되리라고는 생각하지 못했습니다. 그런데 목사님이 말씀해 주신 비행기 도착 시간을 계산해 보니, 마침 제가 악타우행 비행기를 타기 직전이었습니다. 빠듯한 시간에 틈을 내어 국내선 터미널에서 짐을 먼저 부치고 국제선 도착동으로 넘어가 목사님을 기다렸습니다. 한국에서 출발한 비행기가 연착해 하마터면 만나지 못하고 떠날 뻔했지만, 다행히 몇 분 차이로 목사님과 평화기행팀을 만났습니다. 짧은 만남이었습니다. 아이들에게 조금의 용돈을 건네고 급히 뛰어 악타우행 비행기에 겨우 올라탔습니다.</p>
+    <p class="body-text">그날로부터 며칠 전, 알마티에 먼저 도착해 차린 협곡을 비롯한 인근 지역을 여행하고, 카자흐스탄 서쪽에 있는 망기스타우 사막으로 가기 위해 악타우행 비행기를 기다리던 중이었습니다. 목사님이 청소년들을 데리고 카자흐스탄에 오신다는 사실은 알고 있었지만, 일정이 달라 뵙게 되리라고는 생각하지 못했습니다. 그런데 목사님이 말씀해 주신 비행기 도착 시간을 계산해 보니, 마침 제가 악타우행 비행기를 타기 직전이었습니다. 빠듯한 시간에 틈을 내어 국내선 터미널에서 짐을 먼저 부치고 국제선 도착동으로 넘어가 목사님을 기다렸습니다. 한국에서 출발한 비행기가 연착해 하마터면 만나지 못하고 떠날 뻔했지만, 다행히 몇 분 차이로 목사님과 평화기행팀을 만났습니다. 짧은 만남이었습니다. 아이들에게 조금의 용돈을 건네고 급히 뛰어 악타우행 비행기에 겨우 올라탔습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/hwp/BIN0008.jpg" alt="망기스타우 사막" style="width:100%;border-radius:6px">
       <span class="photo-caption">망기스타우 사막</span>
     </div>
-    <p class="body-text">김주용 목사님을 알게 된 것은 &#x27;한국교회생태계연구네트워크(교생연)&#x27;라고 부르는 독서모임 덕분이었습니다. 여러 훌륭한 어른들이 함께하는 모임이었지만, 그중에서도 저는 김주용 목사님에게 평화에 관한 이야기를 듣는 것을 즐겼습니다. 제가 아는 사람 중 가장 평화에 진심인 어른이었습니다. 목사님이 속한 &#x27;참된 평화를 만드는 사람들&#x27;의 주제의식은 제가 그동안 늘 고민하고 찾아왔던 이야기였습니다. 특히 고려인과 조선족을 비롯해 세계 곳곳에 흩어져 살아가는 한국인 디아스포라를 만나고, 제가 궁금했던 중앙아시아 고려인들의 삶을 더 깊이 이해하며, 이를 청소년들에게 전하기 위해 먼 길을 떠나온 평화기행단의 여정에 관심이 갔습니다. 그래서 잠깐이지만 틈을 내어 응원과 연대의 목소리를 전하고 싶었습니다. 무리해서라도 공항에서 평화기행단을 기다린 이유입니다. 하마터면 비행기를 놓칠 뻔했습니다. 정말 저를 두고 떠나려는 비행기를 붙잡고 사정사정한 끝에, 카자흐스탄의 서쪽 끝 악타우를 향해 떠날 수 있었습니다. 평화를 찾아온 사람들을 만난 후 떠난 여정이어서였을까요. 이후 제게 벌어진 일들은 무척 분명하게 참된 평화를 찾아가는 여정이었습니다.</p>
+    <p class="body-text">김주용 목사님을 알게 된 것은 '한국교회생태계연구네트워크(교생연)'라고 부르는 독서모임 덕분이었습니다. 여러 훌륭한 어른들이 함께하는 모임이었지만, 그중에서도 저는 김주용 목사님에게 평화에 관한 이야기를 듣는 것을 즐겼습니다. 제가 아는 사람 중 가장 평화에 진심인 어른이었습니다. 목사님이 속한 '참된 평화를 만드는 사람들'의 주제의식은 제가 그동안 늘 고민하고 찾아왔던 이야기였습니다. 특히 고려인과 조선족을 비롯해 세계 곳곳에 흩어져 살아가는 한국인 디아스포라를 만나고, 제가 궁금했던 중앙아시아 고려인들의 삶을 더 깊이 이해하며, 이를 청소년들에게 전하기 위해 먼 길을 떠나온 평화기행단의 여정에 관심이 갔습니다. 그래서 잠깐이지만 틈을 내어 응원과 연대의 목소리를 전하고 싶었습니다. 무리해서라도 공항에서 평화기행단을 기다린 이유입니다. 하마터면 비행기를 놓칠 뻔했습니다. 정말 저를 두고 떠나려는 비행기를 붙잡고 사정사정한 끝에, 카자흐스탄의 서쪽 끝 악타우를 향해 떠날 수 있었습니다. 평화를 찾아온 사람들을 만난 후 떠난 여정이어서였을까요? 이후 제게 벌어진 일들은 무척 분명하게 참된 평화를 찾아가는 여정이었습니다.</p>
     <p class="body-text">아무것도 없는 황량한 태초의 풍경을 그대로 간직한 망기스타우 사막과 파미르 고원을 여행하며, 그곳에서 평화롭게 살아가는 사람들을 만났습니다. 망기스타우 사막과 악타우에서는 현지 친구들을 많이 만났습니다. 공군 헬기 조종사로 일하는 친구에게 밥을 얻어먹고, 동갑내기 친구로서 따뜻한 환대를 받기도 했습니다. 제게는 이미 수많은 무슬림 친구가 있었지만, 처음 찾은 중앙아시아에서 경험한 환대는 독특하면서도 뜨거웠습니다. 이후 쉼켄트라는 도시에서도, 저를 만난 지 며칠도 채 되지 않았지만 따뜻한 환대를 건네던 한 형님은 쉼켄트 공항에서부터 키르기스스탄으로 떠나는 기차역까지 저를 데려다주었습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/peace-river.jpg" alt="파미르 고원 목동들" style="width:100%;border-radius:6px">
@@ -998,7 +1016,7 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <span class="photo-caption">파미르 고원 숙소</span>
     </div>
     <p class="body-text">키르기스스탄에서도 며칠의 여행을 한 뒤 파미르 고원을 찾았습니다. 날것의 풍경이 가득하면서도 비어 있는, 지구상 그 어느 곳보다 가혹한 환경을 가진 그 땅에서 제가 만난 것도 결국 사람, 사람이었습니다. 당시 저는 지쳐 있었습니다. 한국에서 산다는 것이, 직장 생활을 하며 수많은 사람을 만난다는 것이 무척 피곤해 타인이 귀찮고 힘겨운 존재로 느껴지던 때였습니다. 사람이 귀한 그곳, 인기척이라고는 느껴지지 않는 황량한 풍경 위에서 저는 이유 없이 미소 지으며 환대하는 파미르의 사람들을 만났습니다. 해발 4,000미터를 훌쩍 넘는 고산지대, 먹을 것도 입을 것도, 심지어 씻을 물조차 귀한 그 땅에서 만난 사람들은 제가 지구의 어느 곳에서 만난 사람들보다 더 여유롭고 따뜻했습니다. 그곳에서 저는 타인이라는 가능성을 믿게 되었습니다. 연대의 가치, 우리가 함께 살아가야 하는 이유를 전 세계에서 가장 인구 밀도가 낮은 지역 중 하나인 척박한 땅 파미르에서 깨닫게 된 것입니다. 현지 주민들의 따스한 미소에서도, 열악한 환경에서 함께 여행한 친구들의 작은 도움에서도 공통적으로 발견할 수 있는 것이 있었습니다. 바로 우리가 함께 살아가야 할 이유였습니다.</p>
-    <p class="body-text">『관광객의 철학』이라는 책을 쓴 일본의 철학자 아즈마 히로키는 나와 다른 상대를 만나고 낯섦을 희석해 가는 과정에서 개개인은 찰나의 연결감을 느낀다고 말합니다. 이 연결은 엄밀히 말해 &#x27;연결되었다는 착각&#x27;이지만, 그 착각이 우리를 계속해서 시도하게 만든다고 합니다. 관광을 통한 연대란 &#x27;착각의 축적이 만들어 내는 연대&#x27;라고도 말합니다. 흔히 여행에서 낯선 이들의 친절에 쉽게 감동합니다. 어쩌면 그러한 친절은 우리의 일상에도 많이 있을 텐데 말입니다. &#x27;관광&#x27; 혹은 &#x27;여행&#x27;이라는 특수한 상태는 &#x27;낯섦&#x27;을 기피하거나 어려워해야 할 대상으로 보는 것이 아니라, 기꺼이 받아들이고 마땅히 감내해야 할 하나의 경험으로 해석하게 합니다. 그렇게 마음의 문을 열고 타자를 대했을 때, 타자는 더 이상 우리가 경계해야 할 존재도, 지옥도 아닌 하나의 가능성으로 다가옵니다. 여행이라는 &#x27;약한 연결&#x27;이 우리에게 선물하는 가장 큰 가치이기도 합니다. 저는 여행을 통해 타인이라는 존재를 한 번 더 믿어 보게 되었습니다.</p>
+    <p class="body-text">『관광객의 철학』이라는 책을 쓴 일본의 철학자 아즈마 히로키는 나와 다른 상대를 만나고 낯섦을 희석해 가는 과정에서 개개인은 찰나의 연결감을 느낀다고 말합니다. 이 연결은 엄밀히 말해 '연결되었다는 착각'이지만, 그 착각이 우리를 계속해서 시도하게 만든다고 합니다. 관광을 통한 연대란 '착각의 축적이 만들어 내는 연대'라고도 말합니다. 흔히 여행에서 낯선 이들의 친절에 쉽게 감동합니다. 어쩌면 그러한 친절은 우리의 일상에도 많이 있을 텐데 말입니다. '관광' 혹은 '여행'이라는 특수한 상태는 '낯섦'을 기피하거나 어려워해야 할 대상으로 보는 것이 아니라, 기꺼이 받아들이고 마땅히 감내해야 할 하나의 경험으로 해석하게 합니다. 그렇게 마음의 문을 열고 타자를 대했을 때, 타자는 더 이상 우리가 경계해야 할 존재도, 지옥도 아닌 하나의 가능성으로 다가옵니다. 여행이라는 '약한 연결'이 우리에게 선물하는 가장 큰 가치이기도 합니다. 저는 여행을 통해 타인이라는 존재를 한 번 더 믿어 보게 되었습니다.</p>
     <p class="body-text">여기서부터 평화는 시작됩니다. 갈등 상황에는 이권 다툼이나 해결하기 어려운 분쟁의 원인도 있지만, 많은 경우 오해에서 비롯됩니다. 종교 간, 부족 간, 나라 간 깊은 오해의 골이 크게 벌어진 나머지 상대를 더 이상 이해하려 들지도, 문제를 해결하려 하지도 않습니다. 교류가 끊어지고 대화와 소통의 창구가 닫힐 때 평화는 멀어집니다. 평화의 가장 큰 위협은 총도 폭탄도 아니었습니다. 상대를 속단하고, 나에게 위협이 되는지 도움이 되는지를 따지며, 상대를 도구화하고 타자화하는 일이야말로 가장 위협적인 평화의 적이었습니다.</p>
     <p class="body-text">여행 중 수많은 갈등과 그 갈등이 해소되는 과정을 지켜보며 이런 생각이 제 안에 자리 잡게 되었습니다. 고등학교를 다니는 대신 떠났던 인도는 무척 혼돈스럽고 복잡한 사회였습니다. 제가 많은 시간을 보낸 남인도의 하이데라바드라는 도시는 오랜 기간 무슬림들이 지배하던 곳이었습니다. 인도는 힌두교의 나라로 알려져 있지만, 이슬람교와 시크교, 기독교, 불교 등 다양한 종교의 흔적과 현재가 사람들의 일상에 스며들어 있는 나라입니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
@@ -1006,18 +1024,17 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <span class="photo-caption">갠지스강 화장터</span>
     </div>
     <p class="body-text">한창 가치관이 형성될 청소년 시기에 그런 나라, 그것도 무슬림과 힌두교인들이 매일 갈등 상황에 놓여 있는 하이데라바드라는 도시에서 짧지 않은 시간을 보냈습니다. 뉴스에서, 혹은 시장에 가는 길목에서 종교 간 갈등을 직접 목격했습니다. 일상의 공간과 비일상의 공간 모두에서 종교 간 갈등은 제 삶 가까이에 있었습니다. 그러나 그곳에서 제가 더 많이 고민하고 떠올렸던 것은 평화로운 공존이란 어떤 모습인가 하는 질문이었습니다. 평생 다른 종교를 갖고, 다른 사고 체계를 가졌으며, 전혀 다른 형태의 삶을 살아가는 사람들이 어떻게 싸우지 않고, 어떻게 서로를 멸하지 않으며 살아갈 수 있는 것일까요? 그것은 제게 세계사 책에나 등장하는 먼 이야기가 아니었습니다. 일상의 공간에서 매일같이 나와 다른 이들과 어떻게 살아갈 것인가 하는 실존적이고 현재적인 고민이었습니다.</p>
-    <p class="body-text">제가 찾은 답은 앞서 말한 아즈마 히로키의 &#x27;착각을 통한 연대&#x27;였습니다. 우리는 서로를 결코 완전히 이해할 수 없습니다. 하지만 꼭 모든 것을 낱낱이 이해해야만 연결될 수 있는 것은 아닐 것입니다. 낯섦을 조금씩 희석해 나가며 서로가 연결되었다는 착각 정도만 하더라도, 그 착각의 축적이 우리가 연대할 수 있도록 만든다는 철학적 정의가 제게는 무척 신선하고 가깝게 느껴졌습니다.</p>
-    <p class="body-text">&#x27;희석&#x27;이라는 표현이 정확합니다. 낯선 존재를 처음 대하면 당연히 나의 시선으로 재단하고, 나의 경험으로 생각하고 판단하기 바쁩니다. 하지만 어떤 태도로 접근하느냐에 따라 나의 생각을 확고하게 하는 경험이 될 수도 있고, 혹은 그 낯섦을 희석해 나가는 방향이 될 수도 있을 것입니다. 평화의 방향은 후자에 있습니다. 내가 이해하지 못한다고 하더라도 상대가 무슨 말을 하는지 들어보고, 그 낯섦을 조금씩 희석해 나가는 과정만 있다면 평화는 분명 한층 더 가까워질 것입니다.</p>
-    <p class="body-text">네팔이라는 나라에서도 꽤 오랜 시간 지냈습니다. 네팔의 종교적 지형은 조금 더 독특합니다. 인도보다도 훨씬 더 힌두교인의 비율이 높은 나라였습니다. 그곳에서 저는 &#x27;나마스떼&#x27; 대신 &#x27;자이 마시&#x27;라고 인사하는 기독교인들과 꽤 가까이 지냈습니다. 우리나라에서는 다수이자 사회적 권력을 가진 종교에 가까운 기독교가, 그곳에서는 소수이자 억압받는 종교였습니다. 네팔의 그런 상황은 제가 기독교를 다시 바라보는 데 큰 도움을 주었습니다. 우리가 전도하고 포교한다는 것의 의미를 다시 생각할 수 있었고, 공존과 연대, 평화라는 가치들을 새롭게 질문할 수 있었습니다. 내가 가진 상식을 해체하고, 내가 알고 있는 언어와 지식을 벗어난 익숙하지 않고 낯선 것들과 더불어 사는 방법을 어린 시절부터 고민할 수 있었습니다.</p>
+    <p class="body-text">제가 찾은 답은 앞서 말한 아즈마 히로키의 '착각을 통한 연대'였습니다. 우리는 서로를 결코 완전히 이해할 수 없습니다. 하지만 꼭 모든 것을 낱낱이 이해해야만 연결될 수 있는 것은 아닐 것입니다. 낯섦을 조금씩 희석해 나가며 서로가 연결되었다는 착각 정도만 하더라도, 그 착각의 축적이 우리가 연대할 수 있도록 만든다는 철학적 정의가 제게는 무척 신선하고 가깝게 느껴졌습니다.</p>
+    <p class="body-text">'희석'이라는 표현이 정확합니다. 낯선 존재를 처음 대하면 당연히 나의 시선으로 재단하고, 나의 경험으로 생각하고 판단하기 바쁩니다. 하지만 어떤 태도로 접근하느냐에 따라 나의 생각을 확고하게 하는 경험이 될 수도 있고, 혹은 그 낯섦을 희석해 나가는 방향이 될 수도 있을 것입니다. 평화의 방향은 후자에 있습니다. 내가 이해하지 못한다고 하더라도 상대가 무슨 말을 하는지 들어보고, 그 낯섦을 조금씩 희석해 나가는 과정만 있다면 평화는 분명 한층 더 가까워질 것입니다.</p>
+    <p class="body-text">네팔이라는 나라에서도 꽤 오랜 시간 지냈습니다. 네팔의 종교적 지형은 조금 더 독특합니다. 인도보다도 훨씬 더 힌두교인의 비율이 높은 나라였습니다. 그곳에서 저는 '나마스떼' 대신 '자이 마시'라고 인사하는 기독교인들과 꽤 가까이 지냈습니다. 우리나라에서는 다수이자 사회적 권력을 가진 종교에 가까운 기독교가, 그곳에서는 소수이자 억압받는 종교였습니다. 네팔의 그런 상황은 제가 기독교를 다시 바라보는 데 큰 도움을 주었습니다. 우리가 전도하고 포교한다는 것의 의미를 다시 생각할 수 있었고, 공존과 연대, 평화라는 가치들을 새롭게 질문할 수 있었습니다. 내가 가진 상식을 해체하고, 내가 알고 있는 언어와 지식을 벗어난 익숙하지 않고 낯선 것들과 더불어 사는 방법을 어린 시절부터 고민할 수 있었습니다.</p>
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/hwp/BIN000C.jpg" alt="2013년 네팔에서 오른쪽 저자 나선진" style="width:100%;border-radius:6px">
       <span class="photo-caption">2013년 네팔에서 오른쪽 저자 나선진</span>
     </div>
-    <p class="body-text">그렇게 10년이 흘렀습니다. 많은 나라를 여행했고, 길었던 회사 생활을 마친 후 오랜만에 찾은 곳은 거친 배낭여행의 땅이자 태초의 풍경을 간직한 중앙아시아였습니다. 그곳을 여행하며 저는 다시금 타인이라는 소중한 가치를 발견했습니다. 앞서 말했듯, 어쩌면 이 발견은 제가 알마티 공항에서 &#x27;참된 평화를 만드는 사람들&#x27;의 평화기행단을 만나며 시작된 여정일 수도 있겠습니다. 한 달이 조금 안 되는 시간 동안 수많은 사람을 만났습니다. 사람의 수는 중요하지 않았습니다. 다만 제가 만났던 사람들 모두 한결같이 제 마음속에 평화를 남겼습니다. 이것은 꼭 그 사람들이 모두 평화로운 사람들이어서만은 아니었을 것입니다. 다만 제가 먼저 평화로운 마음으로 그들에게 다가갔기 때문에, 타인이라는 가능성은 제게 평화로 화답한 것입니다. 참 놀라운 일입니다. 평화란 결국 내 마음이 평화를 향할 때 제게 다가오는 것이었습니다.</p>
-    <p class="body-text">중앙아시아 여행은 낯설고도 익숙한, 근원적 향수를 충족하는 여행이었습니다. 하지만 무엇보다 제게는 평화를 찾는 여정으로 기억됩니다. 그 시작점에서 &#x27;평화기행단&#x27;이라는 이름으로 찾아와 평화를 제 마음속에 남겨준 &#x27;참된 평화를 만드는 사람들&#x27;에게 이 기회를 빌려 감사 인사를 드립니다. 돌이켜보면 저는 평화를 찾아 여행을 떠났지만, 여행에서 만난 사람들은 이미 저보다 먼저 평화를 살아내고 있었습니다. 이름도 모르는 사람에게 내어준 한 끼의 식사, 낯선 이를 위해 기꺼이 내어준 시간과 친절. 그런 작고 사소한 환대가 세상을 지탱하고 있었습니다. 평화는 어쩌면 특별한 곳에서만 발견되는 것이 아닐지도 모릅니다. 나와 다른 사람에게 마음을 열고, 서로를 이해하려는 작은 시도 속에서 시작되는 것일수도 있겠습니다.</p>
+    <p class="body-text">그렇게 10년이 흘렀습니다. 많은 나라를 여행했고, 길었던 회사 생활을 마친 후 오랜만에 찾은 곳은 거친 배낭여행의 땅이자 태초의 풍경을 간직한 중앙아시아였습니다. 그곳을 여행하며 저는 다시금 타인이라는 소중한 가치를 발견했습니다. 앞서 말했듯, 어쩌면 이 발견은 제가 알마티 공항에서 '참된 평화를 만드는 사람들'의 평화기행단을 만나며 시작된 여정일 수도 있겠습니다. 한 달이 조금 안 되는 시간 동안 수많은 사람을 만났습니다. 사람의 수는 중요하지 않았습니다. 다만 제가 만났던 사람들 모두 한결같이 제 마음속에 평화를 남겼습니다. 이것은 꼭 그 사람들이 모두 평화로운 사람들이어서만은 아니었을 것입니다. 다만 제가 먼저 평화로운 마음으로 그들에게 다가갔기 때문에, 타인이라는 가능성은 제게 평화로 화답한 것입니다. 참 놀라운 일입니다. 평화란 결국 내 마음이 평화를 향할 때 제게 다가오는 것이었습니다.</p>
+    <p class="body-text">중앙아시아 여행은 낯설고도 익숙한, 근원적 향수를 충족하는 여행이었습니다. 하지만 무엇보다 제게는 평화를 찾는 여정으로 기억됩니다. 그 시작점에서 '평화기행단'이라는 이름으로 찾아와 평화를 제 마음속에 남겨준 '참된 평화를 만드는 사람들'에게 이 기회를 빌려 감사 인사를 드립니다. 돌이켜보면 저는 평화를 찾아 여행을 떠났지만, 여행에서 만난 사람들은 이미 저보다 먼저 평화를 살아내고 있었습니다. 이름도 모르는 사람에게 내어준 한 끼의 식사, 낯선 이를 위해 기꺼이 내어준 시간과 친절. 그런 작고 사소한 환대가 세상을 지탱하고 있었습니다. 평화는 어쩌면 특별한 곳에서만 발견되는 것이 아닐지도 모릅니다. 나와 다른 사람에게 마음을 열고, 서로를 이해하려는 작은 시도 속에서 시작되는 것일수도 있겠습니다.</p>
     <p class="body-text">저는 그 평화를 조금 더 가까이에서 만나고 싶어 남수단으로 향했습니다. 세상에서 가장 평화롭지 못한 나라 중 하나인 아프리카 남수단에 가겠다는 마음은 결국 참된 평화를 찾아가는 마음이었습니다. 전쟁과 가난, 오랜 갈등으로 평화가 무너진 곳에서 사람들은 어떻게 살아가고 있을까요? 그곳에서도 서로를 향한 환대와 연대는 가능할까요? 저는 그 질문을 안고 남수단으로 향했습니다. 다음 소식지에서는 보다 더 평화가 시급한 상황에서 평화를 찾는 여정, 아프리카 남수단에서 있었던 이야기를 증언하려 합니다.</p>
     <p class="body-text">이른 메리 크리스마스와 해피 뉴 이어를 전합니다. 감사합니다.</p>
-    <p class="body-text">참된평화를만드는사람들 소식</p>
   </div>
 
 
@@ -1029,18 +1046,18 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="article-head">
       <div class="article-num">06</div>
       <div class="article-heading">
-        <span class="section-label">평화교실 with 훈훈책방</span>
-        <div class="article-title">기억은 국경을 넘는다!</div>
-        <div class="article-subtitle">김동우 작가 초청 북토크 · 『뭉우리돌의 광야』</div>
-        <div class="article-byline">정리 김주용 사무총장</div>
+        <span class="section-label">평화교실</span>
+        <div class="article-title">기억은 국경을 넘는다!<br>바다에서 들녘을 지나,<br>광야에 이르기까지!</div>
+        <div class="article-subtitle">김동우 작가 초청 평화교실, 북토크 기록으로 남기다.</div>
+        <div class="article-subtitle">2026년 11월 28일 토요일 오후 5시</div>
+        <div class="article-subtitle">훈훈글방 × 참된평화를만드는사람들 × 평화교회</div>
+        <div class="article-byline">김주용 | 사무총장</div>
         <button class="tts-btn" data-article="article-06" onclick="toggleTTS('article-06', this)"><span class="tts-icon">🔊</span><span class="tts-label">이 글 듣기</span></button>
         <select class="tts-rate" onchange="onRateChange(this)"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
       </div>
     </div>
   </div>
-      <div class="body-copy">
-    <p class="body-text">훈훈글방 × 참된평화를만드는사람들 × 평화교회</p>
-    <hr style="border:none;border-top:1px solid var(--forest-300);margin:28px 0">
+            <div class="body-copy">
     <div class="photo-single" style="margin:20px 0;text-align:center">
       <img src="images/177/booktalk-poster.jpg" alt="사진" style="width:100%;border-radius:6px">
     </div>
@@ -1466,7 +1483,6 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <p class="body-text">서로 다른 자리에서 살아가는 사람들이 하나의 기억을 중심으로 만나고 연결될 때, 우리는 조금씩 더 넓은 평화의 공동체를 만들어갈 수 있을 것이다.</p>
     <p class="body-text">기억은 국경을 넘는다.</p>
     <p class="body-text">그리고 그 기억이 우리의 연대와 실천으로 이어질 때, 평화 또한 국경을 넘어 확장될 수 있을 것이다.</p>
-    <p class="body-text">사단법인 참된 평화를 만드는 사람들을 후원해 주셔서 고맙습니다.</p>
   </div>
 
 
@@ -1479,36 +1495,55 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <div class="article-num">07</div>
       <div class="article-heading">
         <span class="section-label">후원 감사</span>
-        <div class="article-title">후원해 주셔서<br>감사합니다</div>
-        <div class="article-subtitle">사단법인 참된평화를만드는사람들을 후원해 주신 분들</div>
+        <div class="article-title">사단법인 참된 평화를 만드는 사람들을 후원해 주셔서 고맙습니다.</div>
+        <div class="article-subtitle">(2026년 3월 후원해 주신 개인과 교회 명단)</div>
       </div>
     </div>
   </div>
-  <div class="donor-section">
-
-
+        <div class="donor-section">
     <div class="sublist-head">법인이사</div>
-    <p class="donor-names">이은태 목사(이사장, 제광교회 원로목사), 이근복 목사(한국기독교목회지원네트워크 원장), 임규일 목사(만성교회 은퇴목사), 임대식 목사(평화교회 원로목사), 고현영 목사(수송교회), 김종언 목사(황지교회), 홍인식 목사(스페인개신교대학교 교수), 홍은해 목사(부평소망교회)</p>
-
+    <p class="donor-names" style="white-space:pre-wrap">이은태 목사(이사장, 제광교회 원로목사), 이근복 목사 (한국기독교목회지원네트워크 원장), 임규일 목사(만성교회 은퇴목사), 임대식 목사(평화교회 원로목사), 고현영 목사(수송교회), 김종언 목사(황지교회), 홍인식 목사(스페인개신교대학교 교수), 홍은해 목사(부평소망교회)</p>
     <div class="sublist-head">후원이사 및 기관 회원</div>
-    <p class="donor-names">강내교회(이은철 목사) · 낮은예수마을교회(김영식 목사) · 등대선교회(권봉길 목사) · 만성교회(전광현 목사) · 부평소망교회(홍은해 목사) · 부전교회 · 분당가나안교회(장경덕 목사) · 생명살림교회(홍상태 목사) · 서귀포교회(박동국 목사) · 수원성교회(이경희 목사) · 새빛교회(김용일 목사) · 제주 행복한 집(배순옥 목사) · 오륙선교회(최태순 목사) · 운천제일교회(이세호 목사) · 울산교회(이호상 목사) · 의정부동부교회(강 철 목사) · 제광교회(유병택 목사) · 제주한림교회(김효근 목사) · 참좋은우리교회(한성주 목사) · 포항양학교회(황병기 목사) · 파평교회 · 평화교회(김재욱 목사) · 평화교회(김주용 목사) · 황지교회 여전도회(김종언 목사) · 필그림선교교회(미국, 권희창 목사) · 만남의교회(미국, 이정현 목사)</p>
-
+    <p class="donor-names" style="white-space:pre-wrap">강내교회(이은철 목사), 낮은예수마을교회(김영식 목사), 등대선교회(권봉길 목사), 만성교회(전광현 목사), 부평소망교회(홍은해 목사), 부전교회, 분당가나안교회(장경덕 목사), 생명살림교회(홍상태 목사), 서귀포교회(박동국 목사), 수원성교회(이경희 목사), 새빛교회(김용일 목사), 제주 행복한 집(배순옥 목사), 오륙선교회(최태순 목사), 운천제일교회(이세호 목사), 울산교회(이호상 목사), 의정부동부교회(강 철 목사), 제광교회(유병택 목사), 제주한림교회(김효근 목사), 참좋은우리교회(한성주 목사), 포항양학교회(황병기 목사), 파평교회, 평화교회(김재욱 목사), 평화교회(김주용 목사), 황지교회 여전도회(김종언 목사), 필그림선교교회(미국, 권희창 목사), 만남의교회(미국, 이정현 목사)</p>
     <div class="sublist-head">개인/기업 회원</div>
-    <p class="donor-names">구자남 · 권수옥 · 김석주 · 김영미 · 김정순 · 김충호 · 김혜란 · 배순옥 · 변금숙 · 신계화 · 안홍철 · 이고은 · 이명신 · 장신애 · 전은희 · 정정훈 · 정진구 · 조영부 · 최상남 · 최성숙 · 최종우 · 한덕수 · 홍성심 · 홍정옥(강대은) · 황선탁(조성희) · (주)애드스틸 · (주)시터피아</p>
-
+    <p class="donor-names" style="white-space:pre-wrap">구자남, 권수옥, 김석주, 김영미, 김정순, 김충호, 김혜란, 배순옥, 변금숙, 신계화</p>
+    <p class="donor-names" style="white-space:pre-wrap">안홍철, 이고은, 이명신, 장신애, 전은희, 정정훈, 정진구, 조영부, 최상남, 최성숙</p>
+    <p class="donor-names" style="white-space:pre-wrap">최종우, 한덕수, 홍성심, 홍정옥(강대은), 황선탁(조성희), (주)애드스틸, (주)시터피아</p>
     <div class="sublist-head">CMS 자동이체 정기회원</div>
-    <p class="donor-names-sm">강경민 · 강길종 · 강수연 · 강성민 · 강익수(김진심) · 고대현 · 고현 · 고은희(허종윤) · 고연자 · 고인숙 · 김경종 · 김경원 · 김광정 · 김미자 · 김동미 · 김동옥 · 김명신 · 김민탁 · 김병철 · 김복희 · 김봉민 · 김삼곤 · 김상순 · 김석련 · 김성식 · 김수경 · 김응희(현영실) · 김영실 · 김용진 · 김은희 · 김예선 · 김진심 · 김정옥 · 김재숙(이주영) · 김호남 · 김형숙 · 김태희 · 모연섭 · 문지혜 · 박금미 · 박명자 · 박성훈 · 박영심 · 박정주 · 박원하(변금숙) · 박종대 · 박지현 · 박찬임 · 박희경 · 부혜영 · 소현정 · 송복임 · 신성조(현은선) · 신성은(오유미) · 신재필 · 안갑식 · 안성기 · 양광신 · 양선화 · 양옥희 · 양유진 · 엄진용 · 오성철 · 오웅진 · 오치덕 · 유인순 · 유희석 · 윤미경 · 윤성실 · 윤무진(송혜경) · 이남희 · 이도숙 · 이미숙 · 이선경(김재근) · 이성덕 · 이성철 · 이승우 · 이은성(김양숙) · 이화자 · 이혜린(양수용) · 이혜은 · 전유진 · 전은순 · 정순자 · 정연희 · 조영랑 · 진민경 · 진영순 · 주혜주 · 최인덕 · 허종윤 · 한정훈 · 한현지 · 현혜경 · 홍금희 · 홍동희 · 홍은실(김광정) · 홍인선 · 황철희 · 황희영</p>
+    <p class="donor-names-sm" style="white-space:pre-wrap">강경민, 강길종, 강수연, 강성민, 강익수(김진심), 고대현, 고현, 고은희(허종윤), 고연자, 고인숙, 김경종, 김경원, 김광정, 김미자, 김동미, 김동옥, 김명신, 김민탁, 김병철, 김복희, 김봉민, 김삼곤, 김상순, 김석련, 김성식, 김수경, 김응희(현영실), 김영실, 김용진, 김은희,</p>
+    <p class="donor-names-sm" style="white-space:pre-wrap">김예선, 김진심, 김정옥, 김재숙(이주영), 김호남, 김형숙, 김태희, 모연섭, 문지혜, 박금미, 박명자, 박성훈, 박영심, 박정주, 박원하(변금숙), 박종대, 박지현, 박찬임, 박희경, 부혜영, 소현정, 송복임, 신성조(현은선), 신성은(오유미), 신재필, 안갑식, 안성기, 양광신, 양선화, 양옥희, 양유진, 엄진용, 오성철, 오웅진, 오치덕, 유인순, 유희석, 윤미경, 윤성실, 윤무진(송혜경), 이남희, 이도숙, 이미숙, 이선경(김재근), 이성덕, 이성철, 이승우, 이은성(김양숙), 이화자, 이혜린(양수용), 이혜은, 전유진, 전은순, 정순자, 정연희, 조영랑, 진민경, 진영순, 주혜주, 최인덕, 허종윤, 한정훈, 한현지, 현혜경, 홍금희, 홍동희, 홍은실(김광정), 홍인선, 황철희, 황희영</p>
     <p style="font-size:12.5px;color:var(--text-gray);margin-top:12px">* 명단 누락 및 잘못 기재된 경우 연락 주시기 바랍니다.</p>
-
+    <div class="sublist-head">사단법인 참된평화를만드는사람들 사역 소개</div>
+    <p class="body-text">사단법인 참된평화를만드는사람들은 기독교 관점에서 평화 사역을 하기 위해서 설립된 NGO입니다. 평화를 만들기 위한 연구, 교육, 사업이 균형을 이룰 수 있도록 한국 사회와 한인 디아스포라 거주 지역에 나눔과 봉사를 통해서 평화를 만들어 가고 있습니다.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">1. 평화를 만드는 연구와 교육</p>
+    <p class="body-text" style="font-weight:700;margin:14px 0 4px">1) 평화연구</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">평화와 통일을 위한 연구</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">평화 세미나</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">평화를 만드는 기독교와 교회 연구</p>
+    <p class="body-text" style="font-weight:700;margin:14px 0 4px">2) 평화교육</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">한민족 평화와 화해 교육</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">평화 기행을 통한 평화 만들기 교육</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">평화를 위한 회복적 정의 교육</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">2. 평화를 만드는 사역과 사업</p>
+    <p class="body-text" style="font-weight:700;margin:14px 0 4px">1) 한인 디아스포라 지원 사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">중국 연변 조선족 장학 지원 사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">카자흐스탄 고려인 석탄 지원 사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">고려인 독립운동가 후손 장학사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">고려인 청소년 교류 사업</p>
+    <p class="body-text" style="font-weight:700;margin:14px 0 4px">2) 북한 나눔 사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">라진-선봉 지역 주민 쌀, 토끼, 오리 지원사업</p>
+    <p class="body-text" style="margin:0 0 2px;padding-left:1em">북한 오리농장 지원 사업</p>
     <div class="sublist-head">함께 하는 사람들</div>
-    <div class="board-row"><div class="board-role">이사장</div><div class="board-desc">이은태 (제주제광교회 원로목사)</div></div>
-    <div class="board-row"><div class="board-role">부이사장</div><div class="board-desc">이근복 (한국기독교목회지원네트워크 원장) · 홍은해 (부평소망교회 담임목사)</div></div>
-    <div class="board-row"><div class="board-role">법인이사</div><div class="board-desc">고현영 (수송교회) · 임광빈 (의주로교회) · 임규일 (만성교회 원로) · 임대식 (평화교회 원로) · 홍인식 (스페인개신교대학교 교수) · 김종언 (황지교회) · 홍상태 (생명살림교회)</div></div>
-    <div class="board-row"><div class="board-role">법인감사</div><div class="board-desc">이대성 목사(사업) · 한정훈 공인회계사(회계)</div></div>
-    <div class="board-row"><div class="board-role">사무총장</div><div class="board-desc">김주용 목사</div></div>
-    <div class="board-row"><div class="board-role">연구실장</div><div class="board-desc">홍상태 목사</div></div>
-    <div class="board-row"><div class="board-role">법인간사</div><div class="board-desc">김성국 목사(소식지 편집 및 디자인)</div></div>
-    <div class="board-row"><div class="board-role">법인연구원</div><div class="board-desc">고현영 목사 · 이대성 목사 · 홍인식 목사</div></div>
+    <p class="donor-names" style="white-space:pre-wrap">이 사 장/ 이은태 제주제광교회 원로목사</p>
+    <p class="donor-names" style="white-space:pre-wrap">부이사장/ 이근복 한국기독교목회지원네트워크 원장</p>
+    <p class="donor-names" style="white-space:pre-wrap">홍은해 부평소망교회 담임목사</p>
+    <p class="donor-names" style="white-space:pre-wrap">법인이사/ 고현영 수송교회 담임목사/  임광빈 의주로교회 담임목사/</p>
+    <p class="donor-names" style="white-space:pre-wrap">임규일 만성교회 원로목사/  임대식 평화교회 원로목사/</p>
+    <p class="donor-names" style="white-space:pre-wrap">홍인식 스페인개신교대학교(SETU)교수/ 김종언 황지교회 담임목사/</p>
+    <p class="donor-names" style="white-space:pre-wrap">홍상태 생명살림교회 담임목사</p>
+    <p class="donor-names" style="white-space:pre-wrap">법인감사/ 이대성 목사(사업)/ 한정훈 공인회계사(회계)</p>
+    <p class="donor-names" style="white-space:pre-wrap">사무총장/ 김주용 목사             연구실장/ 홍상태 목사</p>
+    <p class="donor-names" style="white-space:pre-wrap">사무간사/ 김성국 목사           법인연구원/ 고현영 목사, 이대성 목사, 홍인식 목사</p>
   </div>
 
 
@@ -1521,41 +1556,48 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
       <div class="article-num alt" style="background:linear-gradient(135deg, #e8dcc4, #c8b88a);color:#1e2d3d">✦</div>
       <div class="article-heading">
         <span class="section-label">후원 안내</span>
-        <div class="article-title">평화를 함께<br>만들어 가는 길</div>
+        <div class="article-title">사단법인 참된 평화를 만드는 사람들 후원 안내</div>
+        <div class="article-subtitle">평화를 위하여 일하는 사람은 행복하다. 그들은 하나님의 자녀가 될 것이다!</div>
+        <div class="article-byline">마태복음 5장 9절</div>
       </div>
     </div>
   </div>
-  <div class="body-copy">
-    <p class="body-text">평화를 위해 일하고 기도하는 일은 주님께서 기뻐하는 사역입니다. 사단법인 참된평화를만드는사람들은 세계 곳곳에 흩어져 살고 있는 동포들(한인 디아스포라)과 한국교회를 위해 평화를 만드는 사역을 하고 있습니다.</p>
-    <p class="body-text"><strong style="color:var(--terracotta)">북한 나눔사업</strong> — 라진·선봉 지역 쌀, 국수, 오리, 토끼 지원<br>
-    <strong style="color:var(--terracotta)">고려인 후원사업</strong> — 석탄 지원, 독립운동가 후손 장학금, 청소년 교류<br>
-    <strong style="color:var(--terracotta)">한국교회 사업</strong> — 평화교실, 설교준비 모임, 대림절·사순절 묵상집</p>
-
-    <div class="qr-box">
-      <div class="qr-item">
-        <div class="qr-label">법인 후원 QR코드</div>
-        <a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener"><img src="images/177/donate-qr.png" alt="법인 후원 QR코드"></a>
-      </div>
-      <div class="qr-item">
-        <div class="qr-label">후원 링크</div>
-        <a class="donate-link" href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener">정기후원<br>신청하기 →</a>
-      </div>
-    </div>
-
-    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;margin-top:28px">후원 방법</p>
-    <p class="body-text">● 정기후원 — 은행 계좌 자동이체<br>● 일시후원 — 누구나 언제든 참여 가능<br>● 물품후원 — 한인 디아스포라 이웃에게 필요한 물품 지원<br>● 자원봉사 — 우편 발송 작업 외</p>
-
-    <p class="body-text" style="font-family:'Noto Serif KR';font-weight:700;margin-top:28px">후원계좌</p>
+        <div class="body-copy">
+    <p class="body-text">평화를 위해 일하고 기도하는 일은 주님께서 기뻐하는 사역입니다. 사단법인 참된평화를만드는사람들은(이하 법인)은 세계 곳곳에 흩어져 살고 있는 동포들 (한인 디아스포라)과 한국교회를 위해 평화를 만드는 사역을 하고 있습니다. 법인은 다음과 같은 일들을 하고 있습니다. 법인 혼자 힘으로는 감당하기 어렵지만 함께하는 기도와 후원을 통하여 평화를 만드는 주님의 사역을 함께 할 수 있습니다.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">1. 북한 나눔사업 후원</p>
+    <p class="body-text">법인은 연변 조선족 단체와 협력하여 북한 라진-선봉지역에 사는 동포들에게 쌀, 국수, 오리, 토끼 등을 지원하고 있습니다. 우리는 가지 못하지만 우리가 보내는 후원금과 기도로 도울 수 있습니다. 이 사역을 위해서 기도하고 후원해 주십시오.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">2. 고려인 후원사업</p>
+    <p class="body-text">법인은 중앙아시아 카자흐스탄에 거주하는 열악한 형편의 고려인들을 후원하기 위해, 겨울철 난방용 석탄지원, 독립운동가 후손 장학금 지원, 그리고 고려인- 한국 청소년 교류활동을 하고 있습니다. 후원을 통해 나라의 독립을 위해 희생했던 고려인들에 대한 감사와 작은 보답이 되길 바라는 마음입니다.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">3. 한국교회를 위한 사업</p>
+    <p class="body-text">법인은 한국교회가 하나님의 평화를 위해 일하는 것을 돕기 위해 월례 평화교실, 설교준비 모임 등을 진행하고 있고 이 내용을 법인에서 발간하는 소식지를 통해 배포하고 있습니다. 아울러 매년 대림절과 사순절에 묵상집을 출간하여 한국 교회 그리스도인들이 평화를 위해 일하는 것을 돕고 있습니다.</p>
+    <p class="body-text">후원자님의 소중한 후원금은 한인 디아스포라와 함께 전 세계 평화를 위해 일할 수 있게 합니다.</p>
+    <p class="body-text" style="margin-bottom:4px"><strong>● 정기후원</strong><br>-후원자님의 은행 계좌에서 지정하신 날짜에 자동이체됩니다.</p>
+    <p class="body-text" style="margin-bottom:4px"><strong>● 일시후원</strong><br>-정기후원자를 포함한 모든 분들이 언제든 참여 가능합니다.</p>
+    <p class="body-text" style="margin-bottom:4px"><strong>● 물품후원</strong><br>-도움이 절실히 필요한 한인 디아스포라 이웃에게 꼭 필요한 물품을 지원합니다.</p>
+    <p class="body-text" style="margin-bottom:4px"><strong>● 자원봉사</strong><br>-우편 발송 작업 외</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">후원계좌</p>
     <div class="acct-row"><span>국민은행</span><span>008601-04-045572</span></div>
     <div class="acct-row"><span>우리은행</span><span>1005-301-334416</span></div>
     <div class="acct-row"><span>하나은행</span><span>630-006855-634</span></div>
     <div class="acct-row"><span>신한은행</span><span>100-024-463530</span></div>
     <div class="acct-row"><span>우체국</span><span>010793-01-006674</span></div>
     <div class="acct-row"><span>농협</span><span>027-01-518587</span></div>
-    <p class="body-text" style="font-size:14px;margin-top:12px">예금주 / <strong>(사)참된평화를만드는사람들</strong></p>
-    <p class="body-text" style="font-size:13px;color:var(--text-gray)">기부금영수증 — CMS 기부금영수증은 예금주 명의로 발급됩니다. 우편발송을 원하시는 경우 법인으로 신청해 주시기 바랍니다.</p>
-    <p class="body-text" style="text-align:center;margin-top:26px;font-size:14px;color:var(--text-gray)">정기 후원자가 되시면: 소식지 우편 발송 · 기부금영수증 · 행사 참여 · 연말 후원기념품</p>
-    <p class="body-text" style="margin-top:26px;font-size:14px;text-align:center"><a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener" style="display:inline-block;padding:13px 30px;border-radius:999px;background:linear-gradient(135deg, #D9692C, #A8461E);color:#fff;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:0.5px;box-shadow:0 6px 16px rgba(168,70,30,0.38)">♥ 후원 신청하기 →</a></p>
+    <p class="body-text" style="font-size:14px;margin-top:12px">예금주/ (사)참된평화를만드는사람들</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">기부금영수증 안내</p>
+    <p class="body-text" style="margin-bottom:4px">-CMS 기부금영수증은 예금주 명의로 발급됩니다.</p>
+    <p class="body-text" style="margin-bottom:4px">-우편발송을 원하시는 경우 사단법인 참된평화를만드는사람들로 신청해 주시기 바랍니다.</p>
+    <p class="body-text" style="margin-bottom:4px">-국세청 홈텍스(www.hometax.go.kr)를 통해 직접 확인, 출력할 수 있습니다.</p>
+    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">정기 후원자가 되시면,</p>
+    <p class="body-text" style="margin-bottom:4px">-정기 우편물(소식지 평화세상)</p>
+    <p class="body-text" style="margin-bottom:4px">-기부금 영수증 발행</p>
+    <p class="body-text" style="margin-bottom:4px">-행사 참여기회 제공(매주 화요일 성서정과 말씀의 잔치, 신학 서적 읽기 모임 등)</p>
+    <p class="body-text" style="margin-bottom:4px">-연말 후원기념품 발송(연구도서, 묵상집 등)</p>
+    <div class="qr-box">
+      <div class="qr-item">
+        <div class="qr-label">법인 후원 QR코드</div>
+        <a href="https://v3.ngocms.co.kr/system/member_signup/join_option_select_03.html?id=hvap1004" target="_blank" rel="noopener"><img src="images/177/donate-qr.png" alt="법인 후원 QR코드"></a>
+      </div>
+    </div>
   </div>
 
   <!-- 지난 호 보기 -->
