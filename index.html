@@ -668,6 +668,30 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
 .news-photos img{width:100%;height:auto;border-radius:6px;display:block}
 @media(max-width:560px){.news-photos.n3{grid-template-columns:1fr 1fr}.news-item{padding:14px 12px}}
 </style>
+<style>
+/* 기부금영수증 안내 */
+.receipt { margin: 36px 0 8px; padding: 28px 26px 24px; background: #f6f2e8; border-top: 4px solid #b8860b; border-radius: 6px; color: #333; word-break: keep-all; scroll-margin-top: 70px; }
+.receipt-kicker { font-size: 13px; font-weight: 700; color: #8a6408; }
+.receipt h3 { margin: 6px 0 12px; font-family: 'Noto Serif KR', serif; font-size: 23px; line-height: 1.4; color: #1e3a5f; }
+.receipt h4 { margin: 26px 0 8px; font-family: 'Noto Serif KR', serif; font-size: 18px; color: #1e3a5f; }
+.receipt p, .receipt dd { font-size: 16px; line-height: 1.9; }
+.receipt-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.receipt-ways div { padding: 14px 16px; background: #fff; border-radius: 6px; font-size: 16px; line-height: 1.7; }
+.receipt-ways b { display: block; color: #1e3a5f; }
+.receipt-ways a { color: #8a6408; font-weight: 700; }
+.receipt dt { margin-top: 12px; font-size: 16px; font-weight: 700; line-height: 1.7; }
+.receipt ul { list-style: none; }
+.receipt li { padding: 10px 0; border-top: 1px solid #ddd3bb; font-size: 16px; line-height: 1.7; }
+.receipt li b { display: block; color: #9c2f22; }
+.receipt .receipt-note { margin-top: 18px; padding-top: 14px; border-top: 2px solid #1e3a5f; }
+body.dark-mode .receipt { background: #26313f; color: #e6e9ee; }
+body.dark-mode .receipt h3, body.dark-mode .receipt h4, body.dark-mode .receipt-ways b { color: #f0d9a0; }
+body.dark-mode .receipt-kicker, body.dark-mode .receipt-ways a { color: #e6b84a; }
+body.dark-mode .receipt-ways div { background: #1b2430; }
+body.dark-mode .receipt li { border-top-color: #435063; }
+body.dark-mode .receipt li b { color: #f2a097; }
+@media (max-width: 640px) { .receipt { padding: 24px 18px 20px; } .receipt h3 { font-size: 21px; } .receipt-ways { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1576,10 +1600,34 @@ body.dark-mode .article-subtitle { color: #a8b8c8; }
     <div class="acct-row"><span>우체국</span><span>010793-01-006674</span></div>
     <div class="acct-row"><span>농협</span><span>027-01-518587</span></div>
     <p class="body-text" style="font-size:14px;margin-top:12px">예금주/ (사)참된평화를만드는사람들</p>
-    <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">기부금영수증 안내</p>
-    <p class="body-text" style="margin-bottom:4px">-CMS 기부금영수증은 예금주 명의로 발급됩니다.</p>
-    <p class="body-text" style="margin-bottom:4px">-우편발송을 원하시는 경우 사단법인 참된평화를만드는사람들로 신청해 주시기 바랍니다.</p>
-    <p class="body-text" style="margin-bottom:4px">-국세청 홈텍스(www.hometax.go.kr)를 통해 직접 확인, 출력할 수 있습니다.</p>
+    <div class="receipt" id="receipt">
+      <span class="receipt-kicker">연말정산 안내</span>
+      <h3>2026년 기부금영수증 발급 안내</h3>
+      <p>한 해 동안 보내 주신 후원에 감사드립니다. 2026년 1월 1일부터 12월 31일까지 보내 주신 후원금의 기부금영수증은 <strong>국세청 홈택스를 통해 전자로만 발급</strong>합니다. 종이 영수증은 발급하지 않습니다.</p>
+      <div class="receipt-ways">
+        <div><b>CMS 정기후원</b><span>예금주 명의로 발급됩니다.</span></div>
+        <div><b>계좌이체 후원</b><span>입금하신 분 명의로 발급됩니다. CMS 회원이 아니시면 사무실로 신청해 주세요.</span></div>
+        <div><b>확인과 출력</b><span>발급된 영수증은 국세청 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>에서 직접 확인하고 출력하실 수 있습니다.</span></div>
+        <div><b>종이 영수증</b><span>종이 발급과 우편 발송은 하지 않습니다.</span></div>
+      </div>
+      <h4>자주 하는 질문</h4>
+      <dl>
+        <dt>CMS 회원이 아닌데 영수증을 받을 수 있나요?</dt>
+        <dd>네. 후원계좌로 보내 주신 분도 받으실 수 있습니다. 전자 발급에는 이름과 주민등록번호가 필요하므로 개인정보 수집·이용에 동의해 주셔야 합니다.</dd>
+        <dt>자녀 이름으로 후원했습니다.</dt>
+        <dd>자녀 이름으로 발급됩니다. 자녀가 14세 미만이면 부모님(법정대리인)의 동의가 필요합니다.</dd>
+        <dt>입금자 이름이 실제 이름과 다릅니다.</dt>
+        <dd>영수증의 이름은 주민등록상 이름과 같아야 합니다. 별칭이나 단체 이름으로 보내셨다면 사무실로 알려 주세요.</dd>
+      </dl>
+      <h4>이렇게는 발급할 수 없습니다</h4>
+      <ul>
+        <li><b>금액 일부만 발급</b>후원금 100만 원 가운데 50만 원만 발급</li>
+        <li><b>다른 사람 이름으로 발급</b>A의 후원금을 B의 이름으로 발급</li>
+        <li><b>부부 후원금 합산·분할</b>두 분의 후원금을 합치거나, 한 건을 두 분으로 나누어 발급</li>
+        <li><b>개인과 법인 사이의 변경</b>개인 이름의 후원금을 법인 이름으로 발급</li>
+      </ul>
+      <p class="receipt-note">신청과 문의는 이 페이지 맨 아래의 법인 사무실 연락처로 해 주세요. 주민등록번호 같은 개인정보는 아래 의견란에 적지 말아 주세요. 의견란은 누구나 볼 수 있습니다.</p>
+    </div>
     <p class="body-text" style="font-family:'Noto Serif KR',serif;font-weight:700;margin-top:28px">정기 후원자가 되시면,</p>
     <p class="body-text" style="margin-bottom:4px">-정기 우편물(소식지 평화세상)</p>
     <p class="body-text" style="margin-bottom:4px">-기부금 영수증 발행</p>
