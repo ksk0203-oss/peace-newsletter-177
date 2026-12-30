@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>평화세상 · 통권 177호</title>
 <meta name="description" content="사단법인 참된평화를만드는사람들 소식지 평화세상 통권 제177호 (2026년 11-12월)">
@@ -710,11 +710,15 @@ body.dark-mode .receipt li b { color: #f2a097; }
   .index-tab .roman { font-size: 12px; margin-bottom: 0; }
 }
 /* 핀치로 글자 크기 조절 */
-.email-wrap { touch-action: pan-x pan-y; overflow-anchor: none; }
+html:not(.native-zoom) body { touch-action: pan-x pan-y; }
+.email-wrap { overflow-anchor: none; }
 .email-wrap a, .email-wrap p { overflow-wrap: anywhere; }
-.email-wrap.page-zoomed { touch-action: auto; }
 .size-badge { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 900; padding: 12px 22px; border-radius: 24px; background: rgba(20,37,56,0.88); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .size-badge.show { opacity: 1; }
+@media (max-width: 640px) { .size-badge { font-size: 22px; } }
+.size-badge { text-align: center; }
+.size-badge i { display: block; width: 130px; height: 5px; margin-top: 9px; border-radius: 3px; background: rgba(255,255,255,0.25); overflow: hidden; }
+.size-badge b { display: block; height: 100%; border-radius: 3px; background: #e8c47a; }
 @media print { .size-badge { display: none; } }
 /* 휴대폰: 176호처럼 탭 사이를 띄움 */
 @media (max-width: 1040px) {
@@ -1833,7 +1837,16 @@ body.dark-mode .receipt li b { color: #f2a097; }
   var SKIP = '.hero, .article-num, .index-num, .tts-btn, .tts-rate, button, input, textarea, select, script, style, svg';
   var badge = document.createElement('div');
   badge.className = 'size-badge'; badge.setAttribute('role', 'status');
+  badge.innerHTML = '<span></span><i><b></b></i>';
+  var badgeText = badge.querySelector('span'), badgeBar = badge.querySelector('b');
   document.body.appendChild(badge);
+  function haptic(strong) { /* 처음 크기와 양 끝에서는 조금 길게 */
+    try { if (navigator.vibrate) navigator.vibrate(strong ? 30 : 12); } catch(e) {}
+    if (badge.animate) badge.animate([
+      { transform: 'translate(-50%, -50%) scale(' + (strong ? 1.2 : 1.1) + ')' },
+      { transform: 'translate(-50%, -50%) scale(1)' }
+    ], { duration: strong ? 220 : 140, easing: 'ease-out' });
+  }
 
   function collect() {
     items.forEach(function(it) { it.el.style.fontSize = it.inline; });
@@ -1854,11 +1867,13 @@ body.dark-mode .receipt li b { color: #f2a097; }
   function save() { try { localStorage.setItem('pw177-fontscale', scale); } catch(e) {} }
   function setScale(v, y) {
     v = Math.round(Math.min(MAX, Math.max(MIN, v)) * 20) / 20;
-    badge.textContent = '글자 ' + Math.round(v * 100) + '%';
+    badgeText.textContent = '글자 ' + Math.round(v * 100) + '%';
+    badgeBar.style.width = ((v - MIN) / (MAX - MIN) * 100) + '%';
     badge.classList.add('show');
     clearTimeout(badgeTimer);
     badgeTimer = setTimeout(function() { badge.classList.remove('show'); }, 900);
     if (v === scale) return;
+    haptic(v === MIN || v === MAX || v === 1);
     /* 보던 줄이 제자리에 있도록 기준 글을 잡아 둠 */
     var a = null, f = 0, r;
     for (var i = 0; i < items.length; i++) {
@@ -1867,7 +1882,7 @@ body.dark-mode .receipt li b { color: #f2a097; }
     }
     var gap = a ? Math.max(0, r.top - y) : 0;
     scale = v; render();
-    if (a) { r = a.getBoundingClientRect(); window.scrollBy(0, r.top + r.height * f - gap - y); }
+    if (a) { r = a.getBoundingClientRect(); window.scrollBy({ top: r.top + r.height * f - gap - y, behavior: 'instant' }); }
   }
   window.changeFontSize = function(dir) { setScale(scale + dir * 0.1, window.innerHeight / 3); save(); };
 
@@ -1887,29 +1902,38 @@ body.dark-mode .receipt li b { color: #f2a097; }
     new MutationObserver(function() { collect(); render(); }).observe(opinions, { childList: true });
   }
 
-  /* 핀치. 사진을 크게 연 화면과 이미 확대된 화면에서는 브라우저 기본 확대를 그대로 씀 */
+  /* 핀치로 글자 크기 조절. 브라우저 기본 확대는 막고, 사진을 크게 연 동안에만 허용 */
+  var root = document.documentElement, meta = document.querySelector('meta[name="viewport"]');
+  var LOCKED = meta.content, FREE = LOCKED.replace('maximum-scale=1.0', 'maximum-scale=5.0').replace('user-scalable=no', 'user-scalable=yes');
+  var photo = document.getElementById('lightboxOverlay');
   var startDist = 0, startScale = 1, frame = 0, pending = null;
-  function zoomed() { return window.visualViewport && window.visualViewport.scale > 1.01; }
+  function native() {
+    return (photo && photo.classList.contains('show')) || !!(window.visualViewport && window.visualViewport.scale > 1.01);
+  }
+  function syncZoom() {
+    root.classList.toggle('native-zoom', native());
+    var want = photo && photo.classList.contains('show') ? FREE : LOCKED;
+    if (meta.content !== want) meta.content = want;
+  }
+  if (photo && window.MutationObserver) new MutationObserver(syncZoom).observe(photo, { attributes: true, attributeFilter: ['class'] });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncZoom);
   function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
-  wrap.addEventListener('touchstart', function(e) {
-    if (e.touches.length !== 2 || zoomed()) { startDist = 0; return; }
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches.length !== 2 || native()) { startDist = 0; return; }
     if (e.cancelable) e.preventDefault();
     startDist = dist(e.touches); startScale = scale;
   }, { passive: false });
-  wrap.addEventListener('touchmove', function(e) {
+  document.addEventListener('touchmove', function(e) {
     if (!startDist || e.touches.length !== 2) return;
     if (e.cancelable) e.preventDefault();
     pending = { v: startScale * dist(e.touches) / startDist, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 };
     if (!frame) frame = requestAnimationFrame(function() { frame = 0; setScale(pending.v, pending.y); });
   }, { passive: false });
   function endPinch(e) { if (startDist && e.touches.length < 2) { startDist = 0; setTimeout(save, 50); } }
-  wrap.addEventListener('touchend', endPinch);
-  wrap.addEventListener('touchcancel', endPinch);
+  document.addEventListener('touchend', endPinch);
+  document.addEventListener('touchcancel', endPinch);
   ['gesturestart', 'gesturechange'].forEach(function(n) {
-    wrap.addEventListener(n, function(e) { if (!zoomed()) e.preventDefault(); }, { passive: false });
-  });
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', function() {
-    wrap.classList.toggle('page-zoomed', zoomed());
+    document.addEventListener(n, function(e) { if (!native()) e.preventDefault(); }, { passive: false });
   });
 
   function applyDark(on) {
